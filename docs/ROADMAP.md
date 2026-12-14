@@ -98,3 +98,8 @@ See [VISION.md](VISION.md) for agreed commerce-first principles, the complete li
 ## v0.15 Discovery universe — first integrated prototype
 - Added Explore hub, local Style DNA tags, positive percentage sliders, source/activity/type filters, Style Circle, sample Match ranking, Rising profiles, free Spotlight campaign drafts and dismissible sample introduction; Gossips tab with fictional polls, battle and local confessions; Wanted request and sample wardrobe panels; Personal Studio preset/typography/accent/alignment/cover preview applied to own profile header.
 - Many future concepts consolidated in VISION.md; planned modules are explicitly marked. No real campaign distribution, recommendation quota enforcement, server publishing, media uploads, payment, moderation or persistent accounts. Small sample catalogue and local-only state. Full profile section styling, navigation polish and browser QA remain pending.
+
+## v0.16 Style Connections and discovery integration
+- Product detail connects visible lookbooks, picks and posts to creator profiles and complementary products; preserves original listing/trade methods. Favourite creators can be added from profile/product connections; feed has Style Circle tab.
+- Match now derives actual demo activity signals from existing posts and visible showcase entries, filters matching source/activity pairs, deduplicates by listing and explains results. Weighted greedy interleaving uses positive preferences with available buckets; exact quotas not promised. Product/auction results only, no simulated store results. Hidden/scheduled-future showcase entries excluded.
+- No real recommendation backend, repost/review events, account persistence or verified endorsements. UI and sample catalogue only.
