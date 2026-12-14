@@ -212,3 +212,6 @@ Prototype integration: product-to-creator and product-to-lookbook links, related
 
 ### Revision 6 — Personal Studio (v0.17)
 Prototype now covers full own-profile showroom presentation, actual local content preview, section ordering/visibility, editable display name/bio, preset artwork, avatar shapes, layouts/frames and local design library/scheduling. Owner visual identity stays independent of the visitor's world and Style DNA. Production uploads, persistent designs, public profile routes, permissions and server scheduling remain deferred. Hiding a presentation section is not deletion of underlying public content.
+
+### Revision 7 — navigation continuity (v0.18)
+Agreed UX: preserve exact previous browsing context when returning from a product, profile, lookbook or nested overlay; never force refresh for normal back navigation. Full profiles are immersive viewport screens, quick seller previews remain sheets. Prototype adds overlay stack, mounted previous frames, scroll/gallery restoration, back button and left-edge touch gesture. Browser history integration, dedicated shareable routes, tab-level scroll restoration and real-device QA remain planned.

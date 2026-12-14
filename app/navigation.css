@@ -1,0 +1,17 @@
+/* v0.18: stacked modal navigation and full viewport profiles */
+.site #sheet .sheet-content[hidden]{display:none!important}
+.site #sheet .sheet-nav{position:sticky;top:0;z-index:10;background:var(--panel);padding:5px 0 10px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.site #sheet .sheet-nav h2{font-size:clamp(17px,4.5vw,24px);margin:0;flex:1;min-width:0;overflow-wrap:anywhere}
+.site #sheet .sheet-back{display:grid;place-items:center;min-width:44px;padding:8px}
+.site #sheet[data-fullscreen=true]{position:fixed;inset:0;margin:0;width:100%;max-width:none;height:100dvh;max-height:100dvh;border:0;border-radius:0;padding:0 max(16px,calc((100vw - 900px)/2)) calc(20px + env(safe-area-inset-bottom));overscroll-behavior:contain;touch-action:pan-y}
+.site #sheet[data-fullscreen=true] .sheet-grip{display:none}
+.site #sheet[data-fullscreen=true] .sheet-nav{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:12px}
+.site #sheet[data-fullscreen=true][open]:not([data-phase=closing]){animation:profile-enter var(--motion-enter) var(--motion-ease) both}
+.site #sheet[data-fullscreen=true][data-phase=closing]{animation:profile-exit var(--motion-exit) ease-in both}
+@keyframes profile-enter{from{opacity:.6;transform:translateX(20px)}to{opacity:1;transform:none}}
+@keyframes profile-exit{from{opacity:1;transform:none}to{opacity:0;transform:translateX(20px)}}
+.site[data-effects=Minimal] #sheet[data-fullscreen=true][open]{animation:veil-in 140ms ease both}
+.site[data-effects=Minimal] #sheet[data-fullscreen=true][data-phase=closing]{animation:veil-out 110ms ease both}
+.site #sheet[data-fullscreen=true] .community-cover{min-height:clamp(150px,30vw,260px)}
+.site #sheet[data-fullscreen=true] .community-pieces{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:760px){.site #sheet[data-fullscreen=true] .community-pieces{grid-template-columns:repeat(3,minmax(0,1fr))}}
