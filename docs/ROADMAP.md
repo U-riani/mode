@@ -48,3 +48,9 @@ UI/UX remains the exclusive active scope; defer database schema, backend archite
 - Theme-specific easing and durations; Cyber clipped entrance; lightweight catalogue, carousel, selection, favorite and toast feedback.
 - Escape and outside-click dismiss, scroll lock, accessible modal semantics; Clean and reduced-motion skip decorative animation, Minimal uses brief fades.
 - No backend changes. Browser/device validation and photography remain pending.
+
+## v0.6 interaction refinement
+- Theme reveal overlay and smooth background transition; Cyber sweep, slower Japan reveal. Overlay is noninteractive and below native dialogs.
+- Mobile bottom sheet drag handle with pointer capture, distance threshold, snap-back and cancel handling; keyboard and close button remain available.
+- Bag feedback, shuffle re-entry animation, and useful empty states for saved items, filtered results and cart. Reduced-motion and visual effects settings retained.
+- UI only. Real-device testing, photography and detailed artistic assets remain outstanding.
