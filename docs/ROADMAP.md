@@ -54,3 +54,8 @@ UI/UX remains the exclusive active scope; defer database schema, backend archite
 - Mobile bottom sheet drag handle with pointer capture, distance threshold, snap-back and cancel handling; keyboard and close button remain available.
 - Bag feedback, shuffle re-entry animation, and useful empty states for saved items, filtered results and cart. Reduced-motion and visual effects settings retained.
 - UI only. Real-device testing, photography and detailed artistic assets remain outstanding.
+
+## v0.7 Japanese world and hero carousel
+- Retain sakura branch and drifting petals; add locally rendered SVG torii gate and muted red sun to hero, theme-specific card/sheet details, responsive artwork placement. Clean hides decorative art; reduced motion respects user preference.
+- Three functional promotional campaigns with 6.5-second autoplay, desktop arrows, mobile touch swipe, always-visible direct slide selectors and pause/play control, keyboard arrow support. Pause during hover, focus, gestures, open dialogs, offscreen/hidden document; no autoplay in Clean or reduced motion. Campaign CTA selects the relevant marketplace section. Image crossfade; current SVG assets remain placeholders pending photography.
+- UI/UX only; no database or backend changes.
