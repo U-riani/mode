@@ -195,3 +195,6 @@ Initial decisions:
 
 ### Revision 2 — v0.13 implementation note
 Fashion Feed is now a frontend prototype: curated posts inside Discover, linked marketplace pieces, local reactions, comments, following and post composition. Personalization, real media uploads and delivery remain proposed. Commerce-first navigation is unchanged. Next planned milestone: Lookbook.
+
+### Revision 3 — universal fashion identity and content control
+Agreed: one account can buy, sell, create, influence and collaborate, with verification for eligible commercial capabilities. Personal public showroom: product picks, favourite brands, lookbooks, shop, posts and reputation; keep private preferences separate from endorsements. Users control what appears: show, hide, draft, schedule, reorder, pin, archive and preview; future per-section visibility, audience settings and expiry. Hiding a showcase recommendation must not hide another seller's actual listing, erase transaction reputation or override moderation. Scheduling needs explicit timezone and authoritative backend later. v0.14 prototypes picks, brands, lookbooks, visibility and local scheduled appearance; other profile sections, post scheduling, pinning and durable publication are proposed. Next: emerging sellers and stores, then Style Match.

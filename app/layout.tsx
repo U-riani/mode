@@ -11,6 +11,7 @@ import './living-worlds.css';
 import './radio.css';
 import './community.css';
 import './fashion-feed.css';
+import './showcase.css';
 import '@fontsource-variable/manrope';
 import '@fontsource-variable/playfair-display';
 import '@fontsource-variable/space-grotesk';

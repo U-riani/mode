@@ -90,3 +90,7 @@ See [VISION.md](VISION.md) for agreed commerce-first principles, the complete li
 - Discover opens a separate feed while Trade, Stores, Auction, Random and Trending remain unchanged. Four fictional fashion posts, product-tag moodboards and direct links to existing product/auction flows.
 - For You (curated, not personalized), Following, New Creators and Saved Posts tabs; local likes, saves, comments and seller follows. Create menu offers listing onboarding placeholder and local fashion post composer with up to three product tags and five style tags.
 - No uploads, real publishing, recommendations, advertising, or persistence. UI only; visual assets and browser QA pending.
+
+## v0.14 Universal showcase and lookbooks
+- Added profile showroom tabs for product picks, brands and lookbooks, shared account concept, local showcase editor, hidden drafts, public visibility, device-clock scheduling, removal and public preview. New picks/brands begin hidden. Lookbook composition uses 2–4 existing products with order controls, individual shopping links and illustrative disclosure labels.
+- Discover switches between fashion feed and lookbooks; Create includes lookbook builder. No backend or actual scheduled publishing; state resets on reload. Existing posts/listings are not yet managed by showcase visibility controls. No actual affiliate tracking or payout.
