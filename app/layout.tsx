@@ -2,6 +2,7 @@ import './globals.css';
 import './visual.css';
 import './experience.css';
 import './worlds.css';
+import './motion.css';
 import '@fontsource-variable/manrope';
 import '@fontsource-variable/playfair-display';
 import '@fontsource-variable/space-grotesk';

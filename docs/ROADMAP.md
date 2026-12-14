@@ -42,3 +42,9 @@ UI/UX remains the exclusive active scope; defer database schema, backend archite
 - Theme chooser shows themed emblem previews, palettes and selected check marks; saved preferences retained.
 - Lightweight drifting sakura petals respect reduced motion, Minimal and Clean modes.
 - Still pending: photographic product and hero assets, more detailed artistic foreground decorations and visual browser review. No backend work.
+
+## v0.5 motion design
+- Native modal opening and closing animations, backdrop fade, mobile rise and desktop scale, content transitions without closing between related panels.
+- Theme-specific easing and durations; Cyber clipped entrance; lightweight catalogue, carousel, selection, favorite and toast feedback.
+- Escape and outside-click dismiss, scroll lock, accessible modal semantics; Clean and reduced-motion skip decorative animation, Minimal uses brief fades.
+- No backend changes. Browser/device validation and photography remain pending.
