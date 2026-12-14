@@ -1,0 +1,30 @@
+# mode. roadmap v0.2
+## Product vision
+Mobile-first fashion marketplace for individual sellers and stores. One account can buy and activate selling. Temporary name mode.; demo currency GEL.
+## Experience
+- Admin-managed promotional slider; Trade, Stores, Auction, Random, Trending.
+- Fixed price, offers and counteroffers, cart, checkout, favorites.
+- Storefront pages, collections and reviews.
+- Auctions: atomic bids, minimum increments, optional reserve/buy-now, auto-bids, server clock, outbid notices, optional anti-sniping, payment deadlines.
+- Random shuffle with size/category/budget filters.
+- Buyer and seller ratings, completed-transaction reviews, profile quick view and full profile.
+- Six themes: Hybrid default, Editorial, Urban, Social, Japan, Cyber. CSS frames, environmental layers (sakura, metallic geometry, graffiti, ribbons), immersive/minimal/clean effects, reduced-motion, accessible controls and saved preferences.
+- Listing moderation: draft, pending, approved, changes requested, rejected; reasons and notifications.
+## Architecture proposal
+Next.js App Router, TypeScript, CSS tokens, eventually Tailwind/Radix/Motion; PostgreSQL, Supabase Auth/Realtime, R2/CDN, Sharp. Zod, Vitest, Playwright; Docker/Linux. Modular monolith; queue only as needed.
+## Image performance
+Direct authorized uploads; validate type/dimensions, strip EXIF, responsive 320/640/1600 variants, WebP/AVIF, CDN, lazy-load below fold, first hero priority, original preserved, crop preview, no misleading retouching. Same images across themes. Private pending assets.
+## Phases
+1. Mobile-first visual design, themes, desktop adaptation.
+2. Foundation, reusable components, routing, tests.
+3. Public marketplace, stores, random, trending, details, filters.
+4. Accounts, profiles, roles.
+5. Seller tools, uploads, moderation.
+6. Cart, checkout, orders, delivery, payments.
+7. Negotiation, expiry and inventory reservation.
+8. Auctions, concurrency, realtime, winner and payment rules.
+9. Community, verified reviews, messages, disputes.
+10. Admin expansion, CMS, finance, audit.
+11. Production security, accessibility, performance, backups and monitoring.
+## Open decisions
+Brand, launch languages/market, payments, commission, delivery, returns, deposits, moderation rules and launch scope. All prototype data fictional.

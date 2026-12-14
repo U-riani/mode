@@ -1,0 +1,5 @@
+import './globals.css';
+import type {Metadata} from 'next';
+import type {ReactNode} from 'react';
+export const metadata:Metadata={title:'mode. — Style has no rules',description:'Buy, sell and discover independent fashion.'};
+export default function Layout({children}:{children:ReactNode}){return <html lang="en"><body>{children}</body></html>}
