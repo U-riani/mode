@@ -82,3 +82,6 @@ UI/UX remains the exclusive active scope; defer database schema, backend archite
 - Expanded in-catalog storefront views with cover, collections, follow controls and fictional ratings/reviews; full seller profile panels with wardrobe, reviews and about tabs; personal demo profile and following list.
 - Header inbox and local message composition, clearly labeled as fictional and not delivered. Store and profile shortcuts connect the experiences. Follow/message state is session-only; dedicated URL routes, accounts, real messaging and persistence remain deferred.
 - Existing sound worlds and environmental effects preserved. Browser/device verification pending.
+
+## Product vision reference (15 December 2026)
+See [VISION.md](VISION.md) for agreed commerce-first principles, the complete living idea register, creator and seller opportunities, thematic design and proposed v0.13–v1.0 UI milestones. This roadmap remains the implementation history; proposed milestones are not shipped features.

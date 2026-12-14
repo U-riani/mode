@@ -1,0 +1,194 @@
+# mode. — Product Vision & Living Ideas
+> Fashion is alive. Your style. Your world. Your community.
+ 
+**Document status:** Living product reference, revision 1 — 15 December 2026  
+**Current prototype baseline:** v0.12.0 (frontend, fictional data).  
+**Product name:** mode. (working name).  
+**Principle:** Commerce first. Community makes commerce better.
+
+## 1. North star
+Build a mobile-first independent fashion marketplace that feels like a living fashion community. Buyers discover and shop, sellers find audiences and grow, and creators inspire and earn. Social content, entertainment and personalization support commerce rather than turning mode. into a general-purpose social network or a TikTok/Facebook copy.
+
+The experience combines a fashion magazine's visual quality, a marketplace's usability, a collector's auction room, personal fashion discovery, and a community where independent businesses and creative people can thrive.
+
+Brand language under consideration: “Fashion is alive”, “Your fashion. Your community”, “One community. Six living worlds”, “Your fashion. Your frequency.” These are working copy, not final branding.
+
+## 2. Product principles
+- Commerce first: keep buying, selling, product discovery and trading easy to find.
+- Community with purpose: fashion posts, recommendations, outfits and creator partnerships connect back to products, sellers or fashion knowledge.
+- Opportunity for everyone: independent and new sellers, small stores and emerging creators deserve meaningful discovery without having to buy ads.
+- Individuality: six visual worlds, each with distinctive typography, atmosphere, symbols, motion and optional sound.
+- Delight without friction: expressive art never blocks a control, hides a defect, slows checkout or obscures important information.
+- User control: opt-in audio; accessible controls; Immersive, Minimal and Clean settings; reduced motion; transparent recommendation preferences.
+- Trust: clearly disclosed sponsorship and affiliate relationships, genuine reviews, fair trading and moderation.
+- Mobile first, desktop considered: responsive controls and decoration rather than simply shrinking a desktop website.
+- UI/UX first: agree on the experience before finalizing database columns, backend architecture, payments or production infrastructure.
+
+## 3. Participants and value exchange
+| Participant | Value |
+|---|---|
+| Buyers | Relevant pieces, inspiration, trustworthy sellers, offers, auctions and convenient shopping |
+| Individual sellers | Visibility, simple listing tools, negotiation, reputation and new audiences |
+| Stores and designers | Branded storefronts, collections, promotion, partnerships and growth insights |
+| Influencers / fashion creators | Followers, shoppable compositions, recommendations, partnerships and potential earnings |
+| Community members | Share outfits and fashion knowledge without needing to sell |
+| Platform | Sustainable commerce and optional business services, with commercial terms to be decided |
+
+One account should be able to participate in multiple roles; creator is a capability, not necessarily a separate account. Role and identity rules are still a design decision.
+
+## 4. Commerce foundation
+- Main marketplace navigation: Trade, Stores, Auction, Random, Trending. Saved items and cart remain readily accessible.
+- Home: hero campaigns, 6.5-second prototype carousel, desktop arrows, mobile swipe, indicators, play/pause, progress and relevant calls to action. Pause during interaction, dialogs, offscreen and background tabs; respect reduced motion.
+- Product discovery: category, size, price, condition, brand, colour, selling method, verification, sort, search and category-specific attributes. More filters such as materials, delivery and location are proposed.
+- Product cards and product details: honest imagery, responsive frames, gallery/zoom, specifications, condition/defects, seller shortcuts and clear purchase actions.
+- Fixed-price purchase: bag, checkout, orders, delivery, payment and returns. Real checkout is not implemented.
+- Negotiation: offers, counteroffers, accept/decline, expiry and agreement state; eventual reservation rules and notifications.
+- Auctions: countdown, current bid, increments, leading/outbid states, history, maximum bids; eventual authoritative clock, atomic concurrency, reserve, optional buy now, anti-sniping, winner/payment deadlines and failure rules.
+- Stores: covers, collections, follow, reviews, contact and dedicated shareable pages.
+- Seller profile: quick popup plus full profile; wardrobe, buyer and seller reputation, reviews, following and messaging.
+- Listing administration: draft, pending approval, approved, changes requested, rejected; clear reasons, notifications and moderation. Reviews tied to completed transactions in production.
+
+## 5. Commerce-led social discovery
+Social features belong primarily in Discover, creator profiles and relevant product/store surfaces. Marketplace navigation and purchase paths remain prominent.
+
+| Concept | Purpose | Proposed experience |
+|---|---|---|
+| mode. Feed | Fashion posts and product discovery | For You, Following, New Creators; photos, captions, likes, comments, saves, product tags |
+| mode. Lookbook | Shoppable outfit compositions | Select items from multiple sellers, create an outfit, publish, save and explore individual pieces |
+| mode. Clips | Optional short-form fashion video | Vertical styling clips, collection reveals, auction previews and product sheets; not a full-screen default homepage |
+| mode. Journal | Fashion blog and editorial | Styling guides, interviews, trends, sustainability, designer stories, creator spotlights, searchable articles |
+| mode. Stories | Temporary fashion updates | Optional collection announcements, behind the scenes and styling inspiration |
+| mode. Drops | Collection launches | New releases and relevant reminders |
+| mode. Events | Fashion community experiences | Optional fashion events and shopping livestreams |
+| mode. Collections | Personal inspiration | Saved outfits, moodboards and favourite pieces |
+
+Create action may offer listing, post, lookbook, video or story. Avoid overloading navigation. A shoppable outfit must distinguish fixed-price items, negotiable items and auctions; no fake bundle price or one-click purchase of an auction. Preserve browsing position when opening a product.
+
+## 6. mode. Match — fair discovery and recommendations
+Match buyers with products, stores, sellers, creators, lookbooks and fashion articles. Match sellers and creators with relevant partnership opportunities.
+
+Inputs may include explicitly chosen fashion interests, size, price range, brands, colour, categories, saves, follows and shopping interactions. Visual theme is NOT a proxy for clothing preferences. Give users control to edit/reset interests and understand recommendations. Seller insights should be aggregated, not expose private buyer details.
+
+Discovery surfaces: New Faces, Rising Stores, First Drop, Hidden Gems, Creator Spotlight, Fresh Finds, Local Talent and Style Match. Random supports unexpected discoveries and should respect user filters.
+
+Illustrative starting feed mix (not implemented, not a guaranteed allocation):
+| Source | Share |
+|---|---:|
+| Relevant style matches | 35% |
+| Followed sellers and stores | 25% |
+| New and emerging sellers | 20% |
+| Trending community content | 10% |
+| Unexpected discoveries | 10% |
+
+Test relevance and exposure fairness; avoid popularity feedback loops, spam, artificial engagement and repeated listings. Give approved, relevant new sellers a fair chance even without paid promotion. Organic discovery and advertising must remain distinct. Consider diversity caps and user feedback before production ranking decisions.
+
+## 7. Creators, influencers and partnerships
+Creator profiles: cover, avatar, interests, followers, lookbooks, product picks and disclosed partners. Creators can recommend products without owning a store.
+
+Creator Studio proposals: composition builder, trackable product links/codes, partnership opportunities, content management, audience insights, eligible sales, commission and earnings summaries.
+
+Potential revenue opportunities: affiliate commissions on qualifying sales; sponsored posts and lookbooks; clearly disclosed paid reviews; brand ambassador agreements; collaborative collections; discount campaigns; shopping livestreams. No commission rates or eligibility rules are approved. Returns, cancellations, attribution, payout, taxes, disputes and disclosure requirements need explicit decisions.
+
+mode. Connect: relevant brand–creator matching based on style, audience fit, location if appropriate, content quality, budget, engagement and previous partnership outcomes. A smaller relevant audience can be more valuable than a large unrelated one. No fake matching percentages in production.
+
+## 8. Seller growth and advertising
+Help new stores and individual sellers improve listings and find audiences. Proposed seller dashboard: product and collection performance, aggregated demand insights, photography/description suggestions, relevant creator partnerships, complementary products and campaign management.
+
+Advertising opportunities: sponsored hero campaigns, featured stores, promoted listings, sponsored lookbooks and creator collaborations. Clearly label all paid placements and affiliate relationships. Keep advertising relevant to fashion, frequency-limited and nonintrusive. No unrelated banners or automatic promotional popups. Do not make paid promotion a requirement for organic visibility.
+
+## 9. Six living visual worlds
+The following palettes and symbols are the design vocabulary; expanded symbol lists are ideas, not a claim that every effect exists.
+
+| World | Palette (background / ink / accent) | Typography | Signature |
+|---|---|---|---|
+| Hybrid / The Signature (default) | #FAF9F6 / #191919 / #DDF568, burgundy #76283F | Space Grotesk + Manrope | Geometric stars, interlocking rings, abstract art |
+| Editorial / The Gallery | #F5F1E9 / #24221F / #B1A18A | Playfair Display + Manrope | Silk ribbons, golden butterfly, marble arches, jewellery, perfume mist, magazine pages, wax seal |
+| Urban / The Underground | #161616 / #FFFFFF / #DDF568 | Space Grotesk | Graffiti, torn posters, skateboard, lightning, chains, safety pins, barcode |
+| Social / The Club | #FFF8F6 / #76283F / #EAB7C3 | Manrope | Hearts, Polaroids, butterflies, envelopes, friendship bracelets, ribbons |
+| Japan / Tokyo Dreams | #F1EEE5 / #20201E / #BD302A, sakura #EAB7C3 | Playfair Display + Manrope | Sakura, drifting petals, torii, Fuji, red sun, wagasa, origami crane, koi, paper fan |
+| Cyber / Future Protocol | #151719 / #C5CBCE / #65F5FF | Space Grotesk | Cybertruck-inspired angles, metallic panels, holographic sphere/drone, mechanical iris, microchip, circuits and scanner |
+
+Preserve the loved Japanese sakura and falling flowers. Torii and wagasa are additions, not replacements. Japan is a fashion world, not a tourist site.
+
+### Living environment layers
+1. Background textures, architecture and scenery.
+2. Ambient environment (petals, ribbons, circuitry, abstract accents).
+3. Functional marketplace interface.
+4. Noninteractive foreground visitors, preferably occasional and varied.
+5. Interaction effects, menus and dialogs above the other layers.
+
+Desktop may have richer side artwork; mobile uses smaller, less frequent effects. Animate inexpensive transforms/opacity where possible. Pause ambient motion when obscured; avoid repeated interruptions. Effects modes: Immersive, Minimal, Clean; respect reduced motion. Keep controls, focus, text contrast and product visibility intact.
+
+### Thematic interaction vocabulary
+| Interaction | Japan | Cyber | Editorial | Urban | Social | Hybrid |
+|---|---|---|---|---|---|---|
+| Filter | Fuji blossom | Mechanical iris / scan | Silk curtain | Torn paper | Scrapbook | Shape expansion |
+| Loading | Sakura bloom | Scanner | Golden ring | Graffiti | Heart | Signature dot |
+| Message | Origami letter | Hologram | Wax seal | Sticker | Envelope | Floating card |
+| Favourite | Sakura stamp | Energy pulse | Butterfly | Lightning | Heart burst | Sparkle |
+| Agreement / purchase | Red seal | System complete | Gold seal | Street stamp | Ribbon | Checkmark |
+| Auction win | Rising sun | Digital trophy | Golden emblem | Graffiti crown | Celebration | Starburst |
+
+Current filter implementation is a first CSS approximation. Expanded motion signatures, realistic transparent assets and randomized visitors require further design and testing. Top-left theme emblem stays elegant and consistent with its world.
+
+## 10. mode. Radio — fashion has a frequency
+Opt-in header headphones control, ambient mode following the visual theme, independent radio/stream selection, volume and mute, continued playback while browsing and visual playback feedback. No automatic audio on page load.
+
+| World | Atmosphere direction | Proposed station |
+|---|---|---|
+| Japan | Rain, wind, chimes | MODE. TOKYO — ambient / Japanese lo-fi |
+| Cyber | Electronic pulses and synth textures | MODE. FUTURE — synthwave / electronic |
+| Editorial | Warm quiet ambience | MODE. LUXE — jazz / piano / lounge |
+| Urban | Rhythmic textures | MODE. STREET — hip-hop / underground |
+| Social | Dreamy warm ambience | MODE. SOCIAL — indie / chill |
+| Hybrid | Balanced electronic ambience | MODE. MIX — deep house / fashion lounge |
+
+Current implementation uses simple procedural Web Audio profiles and a custom HTTPS direct-stream input. No real curated station catalogue or professional recordings are bundled. Future: licensed music, independent DJs/musicians, fashion-week programming and station switching. Verify rights, stream formats, mobile background playback, audio quality and performance before launch.
+
+## 11. Imagery, accessibility and trust
+- Professional fashion photography and transparent decorative art are a priority; current SVGs are placeholders. Gallery crops are not separate photographs.
+- Preserve original images; validate uploads, strip sensitive EXIF, make responsive variants (e.g. 320/640/1600), WebP/AVIF, CDN, lazy loading, first hero priority. Do not retouch away defects.
+- Theme frames should make seller imagery feel consistent without distorting or misleading.
+- Readable fonts, contrast, keyboard navigation, accessible dialogs, touch targets, responsive layouts, clear status feedback and reduced-motion support.
+- Clear product condition, seller identity, moderation, verified transaction reviews, reporting, privacy, and dispute handling.
+- Paid content disclosures, creator attribution and media rights; safety policies for listings, posts, videos, comments and messages.
+- Real browser/device QA, accessibility review, performance budgets and localization checks remain required.
+
+## 12. Prototype baseline and next milestones
+As of v0.12.0, the feature branch includes six themes, typography, hero carousel, search/filters, sample catalogue, saved items, bag, product details, seller popup, demo auctions and negotiations, living-world effects, ambient/radio controls, in-catalog storefronts, expanded profiles, follow and local messages. Automated build passed. These are frontend prototypes with fictional data; no actual transactions, delivered messages, durable account state or production recommendation engine. Dedicated URLs and browser-level QA remain outstanding.
+
+Proposed design sequence (versions are flexible, not release promises):
+| Milestone | UI/UX focus |
+|---|---|
+| v0.13 | Fashion posts and shoppable feed |
+| v0.14 | Lookbook and composition builder |
+| v0.15 | Emerging sellers and stores |
+| v0.16 | Style Match / recommendation controls |
+| v0.17 | Optional shoppable clips |
+| v0.18 | Fashion Journal |
+| v0.19 | Creator profiles and Creator Studio |
+| v0.20 | Brand partnerships and affiliate interfaces |
+| v0.21 | Seller growth dashboard |
+| v0.22 | Sponsored campaigns and advertising |
+| v0.23 | Advanced thematic artwork, motion and notifications |
+| v0.24 | Checkout and account experience |
+| v0.25 | Administration and moderation |
+| v1.0 design milestone | UI/UX review, accessibility, responsive testing and scope approval |
+
+Do not confuse design milestone v1.0 with production readiness. Phase scope can be reprioritized, particularly checkout, seller onboarding and moderation, which are essential to launching a commerce business.
+
+## 13. Deferred decisions
+Final name/brand, launch market and languages, currency and taxation, payment provider, checkout and delivery, commissions and affiliate rates, payouts, returns, auction deposits and rules, verification and moderation, privacy and consent, recommendation ranking, media/music rights, hosting and performance budgets.
+
+Architecture ideas (not approved decisions) are recorded in [ROADMAP.md](ROADMAP.md). Database schema, columns and project architecture are deferred until UI/UX review. Current stack is Next.js/React/TypeScript with CSS and Lucide icons.
+
+## 14. Living idea register and change discipline
+Status vocabulary: **Agreed direction**, **Prototype**, **Proposed**, **Deferred**, **Rejected**. Keep a distinction between agreed product principles and implementation claims. For new ideas record the date, user problem, commerce connection, intended UI, risks/dependencies, status and next milestone. Add to this document when an idea changes the vision; update the implementation history in ROADMAP.md when code lands. Do not silently overwrite an earlier design decision.
+
+Initial decisions:
+- Agreed: commerce-first living fashion community, six distinct worlds, sakura retained, optional sound, opportunity for new sellers, influencers and creators.
+- Prototype: v0.12 catalogue, community and sound features listed above.
+- Proposed: Feed, Lookbook, Clips, Journal, Match, Connect, creator monetization, fair discovery allocation and sponsored campaigns.
+- Deferred: production architecture, database, security, commercial terms and actual integrations.
+
+**Decision test for future features:** Does this help people discover fashion, shop, sell, create relevant inspiration or grow a fashion business? If not, keep it outside the core experience.
