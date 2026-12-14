@@ -103,3 +103,8 @@ See [VISION.md](VISION.md) for agreed commerce-first principles, the complete li
 - Product detail connects visible lookbooks, picks and posts to creator profiles and complementary products; preserves original listing/trade methods. Favourite creators can be added from profile/product connections; feed has Style Circle tab.
 - Match now derives actual demo activity signals from existing posts and visible showcase entries, filters matching source/activity pairs, deduplicates by listing and explains results. Weighted greedy interleaving uses positive preferences with available buckets; exact quotas not promised. Product/auction results only, no simulated store results. Hidden/scheduled-future showcase entries excluded.
 - No real recommendation backend, repost/review events, account persistence or verified endorsements. UI and sample catalogue only.
+
+## v0.17 Personal Studio — designed profiles
+- Full own-profile showroom now uses a separate owner palette, typography, avatar shape, thematic vector cover, alignment, frame, grid/editorial/mosaic and visible section order. Preview uses actual local visible picks, brands, looks and posts; no hidden showcase leakage. Profile section hiding does not remove marketplace listings or posts elsewhere.
+- Studio has Style, Layout, Identity and Designs tabs, visitor preview, suggested style combinations, draft library, duplication, deletion and local scheduled design application; previous scheduled design remains in library as a draft after activation. Own profile remains session-only, no upload or public route. Viewer theme, radio and fashion preferences remain independent.
+- No backend, server scheduling or production permissions. Browser verification pending.

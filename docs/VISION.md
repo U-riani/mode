@@ -209,3 +209,6 @@ Agreed: one account can buy, sell, create, influence and collaborate, with verif
 
 ### Revision 5 — Style Connections (v0.16)
 Prototype integration: product-to-creator and product-to-lookbook links, related pieces, Style Circle feed, explainable source/activity matching and weighted discovery ordering. Actual source signals come from local posts and visible showcase entries plus explicitly fictional listing/Spotlight metadata. Production ranking, full entity/activity filters, campaign distribution and saved preferences remain proposed. Explicit filters take priority and sparse catalogues cannot guarantee exposure quotas.
+
+### Revision 6 — Personal Studio (v0.17)
+Prototype now covers full own-profile showroom presentation, actual local content preview, section ordering/visibility, editable display name/bio, preset artwork, avatar shapes, layouts/frames and local design library/scheduling. Owner visual identity stays independent of the visitor's world and Style DNA. Production uploads, persistent designs, public profile routes, permissions and server scheduling remain deferred. Hiding a presentation section is not deletion of underlying public content.

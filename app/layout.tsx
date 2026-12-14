@@ -14,6 +14,7 @@ import './fashion-feed.css';
 import './showcase.css';
 import './universe.css';
 import './connections.css';
+import './personal-studio.css';
 import '@fontsource-variable/manrope';
 import '@fontsource-variable/playfair-display';
 import '@fontsource-variable/space-grotesk';
