@@ -77,3 +77,8 @@ UI/UX remains the exclusive active scope; defer database schema, backend archite
 
 ## v0.11 mode. Radio
 - Opt-in header headphones control, persistent playback while browsing, six procedural ambient sound profiles following visual theme, volume/mute, and custom HTTPS direct-stream mode. No autoplay on page load; no bundled commercial tracks or verified station catalogue. Stream rights, CORS/format/device compatibility and production audio design remain pending. No backend changes.
+
+## v0.12 Fashion Community
+- Expanded in-catalog storefront views with cover, collections, follow controls and fictional ratings/reviews; full seller profile panels with wardrobe, reviews and about tabs; personal demo profile and following list.
+- Header inbox and local message composition, clearly labeled as fictional and not delivered. Store and profile shortcuts connect the experiences. Follow/message state is session-only; dedicated URL routes, accounts, real messaging and persistence remain deferred.
+- Existing sound worlds and environmental effects preserved. Browser/device verification pending.
