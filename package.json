@@ -1,6 +1,6 @@
 {
   "name": "mode-marketplace",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -14,7 +14,8 @@
     "react-dom": "^19.2.0",
     "@fontsource-variable/manrope": "^5",
     "@fontsource-variable/playfair-display": "^5",
-    "@fontsource-variable/space-grotesk": "^5"
+    "@fontsource-variable/space-grotesk": "^5",
+    "lucide-react": "^0.468.0"
   },
   "devDependencies": {
     "typescript": "^5.9.0",

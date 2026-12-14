@@ -33,3 +33,6 @@ Brand, launch languages/market, payments, commission, delivery, returns, deposit
 - Manrope for readable UI; Playfair Display for editorial/Japanese headlines; Space Grotesk for Hybrid/Urban/Cyber. Local variable fonts, stable fallback stacks; Georgian and Japanese language coverage still needs testing before localization.
 - Theme-specific hero copy, palette previews, price typography, edge decoration layers and reduced-motion support.
 - Remaining: approved photography, detailed decoration artwork, mobile/browser testing, expanded filters, lockfile and accessibility audit.
+
+## v0.3 mobile UX
+UI/UX remains the exclusive active scope; defer database schema, backend architecture and payment implementation until design approval. Added icon navigation, catalogue quick filters, price range, condition, colour, selling method and verified-seller filters, storefront previews, distinct slide art and sticky filter actions. Demo assets and data only. Remaining: professional photography, richer decorative artwork, full visual testing, accessible contrast review, product and auction detail flows.
