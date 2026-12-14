@@ -192,3 +192,6 @@ Initial decisions:
 - Deferred: production architecture, database, security, commercial terms and actual integrations.
 
 **Decision test for future features:** Does this help people discover fashion, shop, sell, create relevant inspiration or grow a fashion business? If not, keep it outside the core experience.
+
+### Revision 2 — v0.13 implementation note
+Fashion Feed is now a frontend prototype: curated posts inside Discover, linked marketplace pieces, local reactions, comments, following and post composition. Personalization, real media uploads and delivery remain proposed. Commerce-first navigation is unchanged. Next planned milestone: Lookbook.

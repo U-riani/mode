@@ -85,3 +85,8 @@ UI/UX remains the exclusive active scope; defer database schema, backend archite
 
 ## Product vision reference (15 December 2026)
 See [VISION.md](VISION.md) for agreed commerce-first principles, the complete living idea register, creator and seller opportunities, thematic design and proposed v0.13–v1.0 UI milestones. This roadmap remains the implementation history; proposed milestones are not shipped features.
+
+## v0.13 Commerce-led fashion feed
+- Discover opens a separate feed while Trade, Stores, Auction, Random and Trending remain unchanged. Four fictional fashion posts, product-tag moodboards and direct links to existing product/auction flows.
+- For You (curated, not personalized), Following, New Creators and Saved Posts tabs; local likes, saves, comments and seller follows. Create menu offers listing onboarding placeholder and local fashion post composer with up to three product tags and five style tags.
+- No uploads, real publishing, recommendations, advertising, or persistence. UI only; visual assets and browser QA pending.
