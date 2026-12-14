@@ -6,6 +6,7 @@ import './motion.css';
 import './delight.css';
 import './campaign.css';
 import './premium.css';
+import './trade-rooms.css';
 import '@fontsource-variable/manrope';
 import '@fontsource-variable/playfair-display';
 import '@fontsource-variable/space-grotesk';

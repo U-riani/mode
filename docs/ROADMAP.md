@@ -64,3 +64,8 @@ UI/UX remains the exclusive active scope; defer database schema, backend archite
 - Carousel active indicator animates over the same 6.5s interval; resets when rotation restarts after interaction, and displays a static selected marker while paused.
 - Product detail layout with responsive two-column desktop view, swipe/arrow/thumbnail crop selection, zoom, item attributes, seller preview, disclosure sections and sticky actions. Crops explicitly identified as demo illustrations, not multiple real photographs.
 - Seller preview cover, rating tiles and return-to-item action. UI only; photography, full profile, browser QA and backend deferred.
+
+## v0.9 auction and negotiation UI
+- Interactive demo auction room: three-minute local deadline, bid history, minimum increments, manual simulated competing bidder and maximum auto-bid response, leading/outbid/end states.
+- Negotiation room: fictional seller responses, offer presets, counteroffer expiry, accept/decline, counteroffer entry and animated agreement. No real transaction or backend. Demo state lives in memory and resets on refresh.
+- Theme-specific motion, Cyber auction visual treatment and Japan negotiation styling; reduced motion supported. Real concurrency, payment, reserve, anti-sniping and server validation are deferred.
