@@ -36,3 +36,9 @@ Brand, launch languages/market, payments, commission, delivery, returns, deposit
 
 ## v0.3 mobile UX
 UI/UX remains the exclusive active scope; defer database schema, backend architecture and payment implementation until design approval. Added icon navigation, catalogue quick filters, price range, condition, colour, selling method and verified-seller filters, storefront previews, distinct slide art and sticky filter actions. Demo assets and data only. Remaining: professional photography, richer decorative artwork, full visual testing, accessible contrast review, product and auction detail flows.
+
+## v0.4 visual identity — first increment
+- Moved the theme selector beside the top-left brand mark; six distinct emblem icons and frame treatments, accessible labels, 44px tap target.
+- Theme chooser shows themed emblem previews, palettes and selected check marks; saved preferences retained.
+- Lightweight drifting sakura petals respect reduced motion, Minimal and Clean modes.
+- Still pending: photographic product and hero assets, more detailed artistic foreground decorations and visual browser review. No backend work.
