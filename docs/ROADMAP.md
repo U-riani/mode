@@ -74,3 +74,6 @@ UI/UX remains the exclusive active scope; defer database schema, backend archite
 - Position mode. as a fashion community; update brand metadata and catalogue microcopy. Community profiles, following and messaging remain future UI milestones.
 - Six lightweight vector ambient effects: Japan wagasa parasol opens/drifts/exits while existing sakura, petals and torii remain; Cyber wireframe/scanner, Editorial ribbon, Urban sticker, Social hearts, Hybrid rings. Occasional visits rather than constant prominent motion.
 - Filter opening signatures: Fuji-inspired expanding sheet and blooming sakura illustration, editorial silk reveal, urban angled reveal, social spring and cyber scan; Hybrid retains smooth base motion. Effects are decorative, noninteractive, respect reduced-motion and Minimal/Clean, and ambient motion pauses behind modal dialogs. Browser/device visual validation pending.
+
+## v0.11 mode. Radio
+- Opt-in header headphones control, persistent playback while browsing, six procedural ambient sound profiles following visual theme, volume/mute, and custom HTTPS direct-stream mode. No autoplay on page load; no bundled commercial tracks or verified station catalogue. Stream rights, CORS/format/device compatibility and production audio design remain pending. No backend changes.
