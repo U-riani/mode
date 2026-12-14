@@ -59,3 +59,8 @@ UI/UX remains the exclusive active scope; defer database schema, backend archite
 - Retain sakura branch and drifting petals; add locally rendered SVG torii gate and muted red sun to hero, theme-specific card/sheet details, responsive artwork placement. Clean hides decorative art; reduced motion respects user preference.
 - Three functional promotional campaigns with 6.5-second autoplay, desktop arrows, mobile touch swipe, always-visible direct slide selectors and pause/play control, keyboard arrow support. Pause during hover, focus, gestures, open dialogs, offscreen/hidden document; no autoplay in Clean or reduced motion. Campaign CTA selects the relevant marketplace section. Image crossfade; current SVG assets remain placeholders pending photography.
 - UI/UX only; no database or backend changes.
+
+## v0.8 premium product experience
+- Carousel active indicator animates over the same 6.5s interval; resets when rotation restarts after interaction, and displays a static selected marker while paused.
+- Product detail layout with responsive two-column desktop view, swipe/arrow/thumbnail crop selection, zoom, item attributes, seller preview, disclosure sections and sticky actions. Crops explicitly identified as demo illustrations, not multiple real photographs.
+- Seller preview cover, rating tiles and return-to-item action. UI only; photography, full profile, browser QA and backend deferred.

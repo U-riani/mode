@@ -5,6 +5,7 @@ import './worlds.css';
 import './motion.css';
 import './delight.css';
 import './campaign.css';
+import './premium.css';
 import '@fontsource-variable/manrope';
 import '@fontsource-variable/playfair-display';
 import '@fontsource-variable/space-grotesk';
