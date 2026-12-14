@@ -215,3 +215,15 @@ Prototype now covers full own-profile showroom presentation, actual local conten
 
 ### Revision 7 — navigation continuity (v0.18)
 Agreed UX: preserve exact previous browsing context when returning from a product, profile, lookbook or nested overlay; never force refresh for normal back navigation. Full profiles are immersive viewport screens, quick seller previews remain sheets. Prototype adds overlay stack, mounted previous frames, scroll/gallery restoration, back button and left-edge touch gesture. Browser history integration, dedicated shareable routes, tab-level scroll restoration and real-device QA remain planned.
+
+## The Five Golden Rules of mode.
+
+Agreed 15 December 2026. Every proposed feature and significant design decision must answer these five questions:
+
+1. Does it belong naturally in a fashion community?
+2. Does it benefit our users, creators or businesses?
+3. Can we give it a distinctive mode. identity?
+4. Is it beautiful, intuitive and easy to use?
+5. Does it respect user freedom, privacy and fair opportunity?
+
+If a feature fails these principles, reconsider or redesign it instead of adding it simply because another platform has it. These rules are our standing product and design decision checklist, not a claim that existing prototypes already meet every requirement. Learn from other platforms without copying their identity. We are mode.
