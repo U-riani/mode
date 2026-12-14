@@ -1,0 +1,45 @@
+/* v0.2: typography and environmental design. All faces are bundled, no runtime font CDN. */
+.site{--body-font:'Manrope Variable',system-ui,sans-serif;--display-font:'Playfair Display Variable',Georgia,serif;--heading-weight:750;--display-tracking:-.045em;font-family:var(--body-font);font-size:14px;line-height:1.5;font-optical-sizing:auto}
+.site[data-theme=Hybrid]{--display-font:'Space Grotesk Variable',system-ui,sans-serif;--heading-weight:700}
+.site[data-theme=Urban],.site[data-theme=Cyber]{--body-font:'Space Grotesk Variable',system-ui,sans-serif;--display-font:'Space Grotesk Variable',system-ui,sans-serif;--heading-weight:700;--display-tracking:-.055em}
+.site[data-theme=Social]{--display-font:'Manrope Variable',system-ui,sans-serif;--heading-weight:800}
+.site[data-theme=Japan]{--heading-weight:650;--display-tracking:-.025em}
+.site h1,.site h2,.site h3{font-family:var(--display-font);font-weight:var(--heading-weight);letter-spacing:var(--display-tracking);line-height:1.06}
+.site h1{font-size:clamp(38px,8vw,88px);max-width:760px;text-wrap:balance}
+.site h2{font-size:clamp(22px,4vw,34px)}
+.site .brand{font-family:var(--display-font);font-weight:var(--heading-weight);letter-spacing:-.075em}
+.site[data-theme=Hybrid] .brand,.site[data-theme=Editorial] .brand{font-family:'Playfair Display Variable',Georgia,serif}
+.site[data-theme=Editorial] .brand{font-style:italic}
+.site[data-theme=Cyber] .brand{text-transform:uppercase;letter-spacing:-.06em}
+.site button{font-weight:650}
+.site .hero-copy small,.listing-type{font-size:10px;font-weight:750;letter-spacing:.12em}
+.site .hero-copy p{font-size:15px;max-width:35ch}
+.site .hero{border-radius:var(--radius);isolation:isolate}
+.site .hero-copy{background:linear-gradient(180deg,transparent 5%,#000b 100%)}
+.site .hero-copy .dots button{font-variant-numeric:tabular-nums}
+.site .info{gap:4px;padding:12px}
+.site .info strong{font-family:var(--body-font);font-size:24px;letter-spacing:-.045em;font-variant-numeric:tabular-nums;font-weight:800}
+.site .plain{font-weight:750;line-height:1.3;font-size:14px}
+.site .seller{font-weight:500;font-size:12px}
+.listing-type{color:var(--ink);opacity:.85}
+.site .product{transition:box-shadow .2s,transform .2s}
+.site .photo img{transition:transform .35s}
+@media(hover:hover){.site .product:hover{box-shadow:0 8px 24px #0002;transform:translateY(-2px)}.site .photo:hover img{transform:scale(1.035)}}
+.site .tabs button{font-size:12px;letter-spacing:-.02em}
+.site .theme-choice{display:grid;text-align:left;gap:5px;padding:12px}
+.site .theme-choice small{font-weight:500;font-size:11px}
+.swatches{display:flex;gap:4px}.swatches i{height:14px;width:20px;border:1px solid #8886;border-radius:2px}
+.site .edge-art{position:absolute;top:0;right:0;width:90px;height:160px;opacity:.35;pointer-events:none}
+.site .edge-art-alt{top:auto;right:auto;bottom:90px;left:0;transform:rotate(180deg)}
+.site[data-theme=Cyber] .edge-art{background:linear-gradient(135deg,transparent 42%,#65f5ff 43% 44%,transparent 45%),repeating-linear-gradient(90deg,#65f5ff30 0 1px,transparent 1px 12px);clip-path:polygon(45% 0,100% 0,100% 100%,72% 75%,72% 35%);filter:drop-shadow(0 0 5px #65f5ff)}
+.site[data-theme=Urban] .edge-art{background:repeating-linear-gradient(135deg,#ddf568 0 5px,transparent 5px 12px);clip-path:polygon(55% 0,100% 0,100% 100%,80% 66%,85% 40%);opacity:.25}
+.site[data-theme=Editorial] .edge-art{border:2px solid #b1a18a;border-radius:50%;transform:rotate(-30deg);width:100px;height:230px;right:-45px;top:-60px;box-shadow:0 0 0 7px #b1a18a24,0 0 0 16px #b1a18a18}
+.site[data-theme=Social] .edge-art{background:radial-gradient(ellipse at 100% 0,#76283f50,transparent 70%);width:200px}
+.site[data-theme=Hybrid] .edge-art{border-right:2px solid #ddf568;transform:skewY(-30deg);border-bottom:1px solid #76283f}
+.site[data-theme=Japan] .edge-art{background:radial-gradient(circle at 90% 10%,#bd302a40 0 24%,transparent 25%);width:150px}
+.site[data-theme=Japan] .environment svg{top:58px;left:-18px;width:110px;opacity:.65}
+.site[data-effects=Minimal] .environment span{animation:none}
+.site[data-effects=Clean] .photo img,.site[data-effects=Minimal] .photo img,.site[data-effects=Clean] .product,.site[data-effects=Minimal] .product{transition:none;transform:none}
+.site[data-effects=Clean] .photo:hover img,.site[data-effects=Minimal] .photo:hover img{transform:none}
+@media(min-width:720px){.site .hero{margin:0 14px;height:480px}.site .hero-copy{padding:40px}.site .edge-art{width:160px;height:280px}.site[data-theme=Japan] .environment svg{width:220px;left:-25px;top:40px}.site .tabs button{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.site *{transition:none!important;animation:none!important}}

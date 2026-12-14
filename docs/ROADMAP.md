@@ -28,3 +28,8 @@ Direct authorized uploads; validate type/dimensions, strip EXIF, responsive 320/
 11. Production security, accessibility, performance, backups and monitoring.
 ## Open decisions
 Brand, launch languages/market, payments, commission, delivery, returns, deposits, moderation rules and launch scope. All prototype data fictional.
+
+## v0.2 typography and visual polish
+- Manrope for readable UI; Playfair Display for editorial/Japanese headlines; Space Grotesk for Hybrid/Urban/Cyber. Local variable fonts, stable fallback stacks; Georgian and Japanese language coverage still needs testing before localization.
+- Theme-specific hero copy, palette previews, price typography, edge decoration layers and reduced-motion support.
+- Remaining: approved photography, detailed decoration artwork, mobile/browser testing, expanded filters, lockfile and accessibility audit.
