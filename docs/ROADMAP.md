@@ -69,3 +69,8 @@ UI/UX remains the exclusive active scope; defer database schema, backend archite
 - Interactive demo auction room: three-minute local deadline, bid history, minimum increments, manual simulated competing bidder and maximum auto-bid response, leading/outbid/end states.
 - Negotiation room: fictional seller responses, offer presets, counteroffer expiry, accept/decline, counteroffer entry and animated agreement. No real transaction or backend. Demo state lives in memory and resets on refresh.
 - Theme-specific motion, Cyber auction visual treatment and Japan negotiation styling; reduced motion supported. Real concurrency, payment, reserve, anti-sniping and server validation are deferred.
+
+## v0.10 Living Worlds / Fashion Community
+- Position mode. as a fashion community; update brand metadata and catalogue microcopy. Community profiles, following and messaging remain future UI milestones.
+- Six lightweight vector ambient effects: Japan wagasa parasol opens/drifts/exits while existing sakura, petals and torii remain; Cyber wireframe/scanner, Editorial ribbon, Urban sticker, Social hearts, Hybrid rings. Occasional visits rather than constant prominent motion.
+- Filter opening signatures: Fuji-inspired expanding sheet and blooming sakura illustration, editorial silk reveal, urban angled reveal, social spring and cyber scan; Hybrid retains smooth base motion. Effects are decorative, noninteractive, respect reduced-motion and Minimal/Clean, and ambient motion pauses behind modal dialogs. Browser/device visual validation pending.
