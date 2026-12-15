@@ -144,3 +144,7 @@ See [VISION.md](VISION.md) for agreed commerce-first principles, the complete li
 
 ## v0.19.8 Profile portrait & Signature mark
 - Separate avatar from signature artwork. Own portrait: tap opens full-image viewer (or picker if empty), 500ms hold opens edit; small camera shortcut is keyboard-accessible. Visitor portrait is read-only. JPEG/PNG/WebP up to 10MB decoded, resized to max 1200px, metadata stripped by canvas, WebP/JPEG output; local browser storage with session fallback. Centre-cropped avatar and full processed image viewer. Signature is now a compact emblem/wordmark/phrase line, no duplicate portrait, owner tap edits. Spotlight presentation artwork remains separate. No server upload or account sync; browser and device gesture testing pending.
+
+## v0.19.9 Cover composition and avatar framing
+- Portrait overlays upper-left of cover, with a clear frame. Signature becomes a small bottom-right editorial imprint on profile only; Spotlight and other Signature cards unchanged. No-cover fallback retains portrait and imprint. Owner can tap imprint to edit.
+- Avatar editor supports drag in both axes, zoom 1–3x, reset, arrow-key positioning, constrained coverage and live circle mask. Crop is stored separately from full processed image so tap still opens full photo. Previous saved photos migrate to centre crop; local persistence only. No pinch or custom cover upload yet; device QA pending.

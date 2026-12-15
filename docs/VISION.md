@@ -260,3 +260,6 @@ User approved predictable profile architecture: Identity, information/actions, a
 
 ### Revision 11 — Portrait and Signature separation (v0.19.8)
 A profile photo is a person's face, logo or self-selected avatar; a Signature is a visual mark, not a second identity card. Profile shows a compact symbol, distinct wordmark and/or phrase, while Spotlight can use independent artwork. Tap portrait to view, long press owner portrait to edit, small accessible camera fallback, no visitor edits. Keep profile image outside appearance drafts; local client-side image processing and storage for prototype only. Future secure upload, original storage, user-controlled crop and server authorization.
+
+### Revision 12 — Cover as identity composition
+Portrait belongs at upper-left of the cover. A discreet signature imprint lives on the opposite edge rather than repeating a name/avatar block. Other signature presentation surfaces stay unchanged. Portrait editing is non-destructive: choose framing by dragging and zooming, store crop separately, retain full processed image. Keep direct controls and accessible keyboard alternatives. v0.19.9 prototype, no server upload.
