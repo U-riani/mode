@@ -50,3 +50,20 @@
 .site .avatar-crop-controls input{width:100%;padding:0;accent-color:var(--ink)}
 .site .avatar-crop-controls button{min-width:44px;min-height:44px}
 @media(min-width:720px){.site .profile-cover-composition .profile-avatar{width:108px;height:108px}.site .profile-cover-composition .profile-avatar-wrap{top:16px;left:16px}.site .profile-cover-signature{max-width:calc(100% - 145px);font-size:14px}}
+
+/* Consistent 5:2 cover framing, independent portrait and signature. */
+.site .profile-cover-composition[data-has-cover=true]{min-height:0}
+.site .profile-cover-media{position:relative;aspect-ratio:5/2;width:100%;overflow:hidden;background:var(--profile-bg);outline:1px solid var(--profile-accent)}
+.site .profile-cover-media .studio-cover{height:100%;min-height:0;border:0}
+.site .profile-cover-media .studio-cover svg{height:100%}
+.site .profile-cover-media .avatar-cropped-image{position:absolute;max-width:none;max-height:none;object-fit:fill;pointer-events:none;user-select:none}
+.site .profile-cover-media .profile-cover-hit{position:absolute;inset:0;width:100%;height:100%;min-height:0;background:none;border:0;border-radius:0;padding:0;touch-action:pan-y;user-select:none;-webkit-touch-callout:none}
+.site .profile-cover-hit:focus-visible{outline:2px solid var(--profile-ink);outline-offset:-4px}
+.site .profile-cover-media .profile-cover-edit{position:absolute;top:5px;right:5px;width:44px;height:44px;min-height:44px;display:grid;place-items:center;background:transparent;border:0;padding:6px;z-index:1;color:var(--profile-ink)}
+.site .profile-cover-edit svg{box-sizing:content-box;padding:6px;background:var(--profile-bg);border:1px solid var(--profile-accent);border-radius:50%}
+.site .profile-cover-composition .profile-cover-signature{z-index:3}
+.site .profile-photo-editor[data-cover=true] .profile-photo-preview{width:min(100%,480px);height:auto;aspect-ratio:5/2;border-radius:6px}
+.site .avatar-crop-editor[data-cover=true]{width:min(100%,600px)}
+.site .avatar-crop-editor[data-cover=true] .avatar-crop-stage{width:100%;aspect-ratio:5/2}
+.site .cover-crop-guides{position:absolute;inset:0;pointer-events:none;border:1px solid #fff9;background:linear-gradient(to right,transparent 33%,#fff5 33%,#fff5 33.3%,transparent 33.3%,transparent 66%,#fff5 66%,#fff5 66.3%,transparent 66.3%),linear-gradient(to bottom,transparent 33%,#fff5 33%,#fff5 33.7%,transparent 33.7%,transparent 66%,#fff5 66%,#fff5 66.7%,transparent 66.7%)}
+@media(max-width:360px){.site .profile-cover-composition .profile-avatar{width:76px;height:76px}.site .profile-cover-composition .profile-avatar-wrap{top:7px;left:7px}}

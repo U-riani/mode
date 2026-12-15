@@ -263,3 +263,6 @@ A profile photo is a person's face, logo or self-selected avatar; a Signature is
 
 ### Revision 12 — Cover as identity composition
 Portrait belongs at upper-left of the cover. A discreet signature imprint lives on the opposite edge rather than repeating a name/avatar block. Other signature presentation surfaces stay unchanged. Portrait editing is non-destructive: choose framing by dragging and zooming, store crop separately, retain full processed image. Keep direct controls and accessible keyboard alternatives. v0.19.9 prototype, no server upload.
+
+### Revision 13 — Personal cover image
+Cover uses the same direct interaction language as portrait: tap to view an uploaded image, hold to edit, small camera fallback, drag/zoom framing, restore default world artwork. Consistent 5:2 frame across profile and crop preview; portrait and Signature are separate overlays. Owner can edit via management even when cover hidden. Local browser storage only. v0.19.10.

@@ -148,3 +148,6 @@ See [VISION.md](VISION.md) for agreed commerce-first principles, the complete li
 ## v0.19.9 Cover composition and avatar framing
 - Portrait overlays upper-left of cover, with a clear frame. Signature becomes a small bottom-right editorial imprint on profile only; Spotlight and other Signature cards unchanged. No-cover fallback retains portrait and imprint. Owner can tap imprint to edit.
 - Avatar editor supports drag in both axes, zoom 1–3x, reset, arrow-key positioning, constrained coverage and live circle mask. Crop is stored separately from full processed image so tap still opens full photo. Previous saved photos migrate to centre crop; local persistence only. No pinch or custom cover upload yet; device QA pending.
+
+## v0.19.10 Direct cover editing
+- Cover photo picker, tap full-image view, owner long press or camera edit, drag crop in a fixed 5:2 frame, zoom/reset, restore themed artwork, keyboard equivalents. Reuses avatar processing with up to 1800px cover dimensions. Photo and crop saved together locally; portrait and Signature remain independent. No server upload, pinch or video covers; device QA pending.
