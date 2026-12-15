@@ -254,3 +254,6 @@ Navigation placement belongs to navigation itself, not personal identity. A comp
 
 ### Interaction Lab — one gesture handle (v0.19.6)
 Simplify the navigation controller: tap to collapse or expand the floating dock, drag its handle up/down directly, hold for compact placement choices and glass opacity. Avoid exposing a configuration form for routine interactions. Keep bottom bar tap as a visible entry to options and keyboard equivalents. Respect scrolling and native gestures outside the handle. Keep full-width content and local preferences. Golden Rule 04: beautiful, intuitive and easy to use.
+
+### Revision 10 — Fixed structure, free expression (v0.19.7)
+User approved predictable profile architecture: Identity, information/actions, and fixed Overview / Shop / Style / Social / About. Profile appearance remains individual. Main navigation and commercial trust cannot be reordered or hidden through aesthetics. Optional subsections may be hidden inside tabs; top-level tabs remain stable, with clear empty states. Up to four public Highlights are owner-selectable and reorderable instead. Passport uses standardized reputation fields and explicit unavailable data. Owner management is separate from visitor experience. Prototype sample identities and local state only; privacy, real statistics, and full media/album features remain future work.

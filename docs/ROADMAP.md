@@ -136,3 +136,8 @@ See [VISION.md](VISION.md) for agreed commerce-first principles, the complete li
 
 ## v0.19.6 Gesture-first Thumb Dock
 - One minimal grip: side tap collapses/expands, vertical drag moves dock live, 500ms hold opens compact Left/Bottom/Right and glass opacity options. Bottom tap opens options (bottom bar stays standard). Pointer capture, movement threshold, cancel handling, no layout gutter and local persistence on drop. Keyboard Enter/Space tap, Arrow Up/Down move, O or Shift+F10 opens options. Device/browser gesture QA pending; previous v0.19.5 CI passed.
+
+## v0.19.7 Universal profile structure, Highlights & Passport
+- Shared profile renderer for own profile, Personal Studio preview and other sample users, with fixed Overview / Shop / Style / Social / About order. Owner's palette, cover, typography, avatar and Signature remain personal. Demo seller identities use distinct preset worlds.
+- Standard header stats and action area; shop listing filters and consistent product grid; Style and Social subsections; About with standardized demo Passport, seller/buyer reputation and explicit unavailable metrics. No invented transaction statistics.
+- Up to four reorderable public Highlights; automatic selection when unset; hidden/private content excluded. Main section reorder removed; optional presentation visibility applies inside tabs. Owner controls moved into separate Manage my profile screen, private moments retained there. No real account persistence, verified metrics or browser QA yet.
