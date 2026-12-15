@@ -120,3 +120,6 @@ See [VISION.md](VISION.md) for agreed commerce-first principles, the complete li
 
 ## v0.19.1 Interaction Lab — Thumb Dock
 - Optional mobile right/left vertical navigation, adjustable centre 150–400 CSS px above bottom (default 250), existing bottom option. Preferences persist locally. Settings in theme chooser and Profile; miniature preview and reset. Reserve content gutter, safe-area/viewport clamps, 48×50 px targets; narrow catalogue falls back to one column. Desktop/short viewport retain bottom layout. No real-device ergonomic or browser testing yet.
+
+## v0.19.2 Floating glass Thumb Dock
+- Side navigation overlays full-width content rather than reserving a gutter. Removed forced single-column and smaller hero controls. Default 50% glass background with 20–100% local opacity setting, 12px backdrop blur, opaque icons, themed borders, manual collapse/reveal and higher-contrast preference support. Original bottom remains default; side height remains adjustable. No real-device visual/contrast verification yet.

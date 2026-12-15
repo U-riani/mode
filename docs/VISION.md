@@ -239,3 +239,6 @@ If a feature fails these principles, reconsider or redesign it instead of adding
 
 ### Interaction Lab — Thumb Dock (v0.19.1)
 Experiment with adjustable mobile navigation placement: right, left or bottom. Default bottom remains unchanged; side dock centre starts 250 CSS px above bottom and can be adjusted 150–400. Keep targets accessible, avoid covering shopping content, account for screen size and handedness; retain user choice and reset. Evaluate real one-handed usability, not assume every user has the same thumb reach. Golden Rules: freedom and simplicity.
+
+### Interaction Lab refinement — Floating Glass (v0.19.2)
+User approved side dock as an overlay rather than a content column. Preserve full viewport width; 50% background opacity by default, adjustable 20–100%, with opaque navigation icons, themed glass and manual collapse to access covered content. Bottom dock unchanged; opt-in side placement and height remembered. Validate contrast, occlusion and hand reach on real devices before declaring the experiment successful.
