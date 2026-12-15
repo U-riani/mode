@@ -123,3 +123,6 @@ See [VISION.md](VISION.md) for agreed commerce-first principles, the complete li
 
 ## v0.19.2 Floating glass Thumb Dock
 - Side navigation overlays full-width content rather than reserving a gutter. Removed forced single-column and smaller hero controls. Default 50% glass background with 20–100% local opacity setting, 12px backdrop blur, opaque icons, themed borders, manual collapse/reveal and higher-contrast preference support. Original bottom remains default; side height remains adjustable. No real-device visual/contrast verification yet.
+
+## v0.19.3 Compact Spotlight
+- Replaced delayed large banner with compact 52px minimum ribbon on mobile; three sample destinations, manual next/previous (previous hidden on narrow devices), pause, dismiss and 9s rotation while visible and idle. Removed inline campaign management; preferences in Spotlight Studio. Optional once-per-tab-session floating whisper after 20s, 10s auto-dismiss, no page space, suppressed during marketplace dialogs, hidden tab, reduced motion or active text input at trigger. Existing demo destinations, no broadcast or real ranking. Theme accents and entry animations. Local style choices: both, ticker only, whisper only, or off. Real-device QA and accessibility contrast still pending.

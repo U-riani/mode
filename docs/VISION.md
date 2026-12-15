@@ -242,3 +242,6 @@ Experiment with adjustable mobile navigation placement: right, left or bottom. D
 
 ### Interaction Lab refinement — Floating Glass (v0.19.2)
 User approved side dock as an overlay rather than a content column. Preserve full viewport width; 50% background opacity by default, adjustable 20–100%, with opaque navigation icons, themed glass and manual collapse to access covered content. Bottom dock unchanged; opt-in side placement and height remembered. Validate contrast, occlusion and hand reach on real devices before declaring the experiment successful.
+
+### Interaction Lab refinement — Spotlight Whisper (v0.19.3)
+Replace large delayed in-flow announcements with compact themed ribbon or occasional non-blocking floating whisper, user choice and dismissal. Keep creator discovery clear and campaign management in Studio. No guaranteed reach; fixed sample rotation is not actual campaign delivery. Further ideas: hero-integrated campaign strip, icon-only discovery inbox, contextual inline feed cards and theme-specific announcement envelopes. Test interruption and tap comfort before launch.
