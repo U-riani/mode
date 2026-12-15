@@ -248,3 +248,6 @@ Replace large delayed in-flow announcements with compact themed ribbon or occasi
 
 ### Revision 9 — Signature and First Impression
 Personal visual signature (nickname, phrase, symbol, typography, palette, optional image and frame) is a reusable opt-in identity, independent of visitor world. Spotlight identity design uses a compact avatar and phrase, optional first-impression preview, then profile/store/lookbook. Owner can customize template and snapshot each local campaign design. Future: individual campaign editing, actual moodboard/media/video templates, signature placement per post/lookbook/article, profile uploads, visibility and moderation, fair campaign delivery. Sophisticated designs must never buy organic ranking. v0.19.4 local prototype only.
+
+### Interaction Lab — Within reach controller (v0.19.5)
+Navigation placement belongs to navigation itself, not personal identity. A compact control on the mobile dock opens direct Left / Bottom / Right placement choices plus collapse/expand and detailed height/opacity settings. Keep full-width content, remembered preference and visitor theme. Future optional experiments: direct edge swipe with explicit handle, draggable dock and single-button cycle; validate discoverability and avoid gesture conflict.

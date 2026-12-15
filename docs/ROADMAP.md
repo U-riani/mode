@@ -130,3 +130,6 @@ See [VISION.md](VISION.md) for agreed commerce-first principles, the complete li
 ## v0.19.4 Signature & Spotlight Identity
 - Added personal signature editor (name, phrase, six palettes, font, emblem, avatar frame, optional local image, profile visibility), displayed on own designed profile and visitor preview. Image stays in browser memory.
 - Spotlight Studio has independent introduction name/phrase, palette, image toggle, five presentation treatments and saved design; campaign drafts snapshot the selected design. Sample ribbon and whisper now show identity thumbnails and phrases; tap opens First Impression sheet with actual sample destination and creator follow. No public promotion or Lift yet; sample identity art is fictional vector artwork. Real-device QA pending.
+
+## v0.19.5 Dock position controller
+- Position control directly on mobile navigation (bottom or side) opens a compact anchored panel with Left / Bottom / Right, collapse/expand and height/opacity settings. Switch immediately, preserve browsing state and locally remembered placement. Removed profile and world chooser duplicate navigation settings; desktop unchanged. Outside click and Escape close the panel. Real-device panel placement and focus QA pending.
