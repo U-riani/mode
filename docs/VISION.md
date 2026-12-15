@@ -251,3 +251,6 @@ Personal visual signature (nickname, phrase, symbol, typography, palette, option
 
 ### Interaction Lab — Within reach controller (v0.19.5)
 Navigation placement belongs to navigation itself, not personal identity. A compact control on the mobile dock opens direct Left / Bottom / Right placement choices plus collapse/expand and detailed height/opacity settings. Keep full-width content, remembered preference and visitor theme. Future optional experiments: direct edge swipe with explicit handle, draggable dock and single-button cycle; validate discoverability and avoid gesture conflict.
+
+### Interaction Lab — one gesture handle (v0.19.6)
+Simplify the navigation controller: tap to collapse or expand the floating dock, drag its handle up/down directly, hold for compact placement choices and glass opacity. Avoid exposing a configuration form for routine interactions. Keep bottom bar tap as a visible entry to options and keyboard equivalents. Respect scrolling and native gestures outside the handle. Keep full-width content and local preferences. Golden Rule 04: beautiful, intuitive and easy to use.

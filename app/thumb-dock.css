@@ -74,3 +74,20 @@
 .site:is([data-dock=right],[data-dock=left])[data-dock-collapsed=true] .bottom .dock-quick-controls{top:auto;bottom:0}
 }
 @keyframes dock-quick-in{from{opacity:0;translate:0 5px}to{opacity:1;translate:0 0}}
+
+/* One handle, three gestures. Drag only the handle, never the shopping content. */
+@media(max-width:719px){
+.site .bottom .dock-control-trigger{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
+.site .bottom .dock-control-trigger:active{cursor:grabbing}
+.site .bottom .dock-quick-controls{width:190px;padding:8px;gap:6px}
+.site .dock-glass-label{display:grid;gap:2px;margin:0;padding:3px 2px;font-size:11px}
+.site .dock-glass-label>span{display:flex;justify-content:space-between}
+.site .dock-glass-label input{width:100%;padding:0;accent-color:var(--ink)}
+.site .dock-gesture-hint{font-size:10px;color:var(--muted);text-align:center}
+}
+@media(max-width:719px) and (min-height:400px){
+.site:is([data-dock=right],[data-dock=left]) .bottom[data-dock-moving=true]{transition:none!important}
+.site:is([data-dock=right],[data-dock=left]) .bottom .dock-quick-controls{top:var(--quick-offset,0px);bottom:auto;width:min(190px,calc(100vw - 82px))}
+.site:is([data-dock=right],[data-dock=left])[data-dock-collapsed=true] .bottom .dock-quick-controls{top:var(--quick-offset,0px);bottom:auto}
+.site:is([data-dock=right],[data-dock=left]) .bottom .dock-control-trigger{border-bottom:0}
+}

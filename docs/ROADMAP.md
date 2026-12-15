@@ -133,3 +133,6 @@ See [VISION.md](VISION.md) for agreed commerce-first principles, the complete li
 
 ## v0.19.5 Dock position controller
 - Position control directly on mobile navigation (bottom or side) opens a compact anchored panel with Left / Bottom / Right, collapse/expand and height/opacity settings. Switch immediately, preserve browsing state and locally remembered placement. Removed profile and world chooser duplicate navigation settings; desktop unchanged. Outside click and Escape close the panel. Real-device panel placement and focus QA pending.
+
+## v0.19.6 Gesture-first Thumb Dock
+- One minimal grip: side tap collapses/expands, vertical drag moves dock live, 500ms hold opens compact Left/Bottom/Right and glass opacity options. Bottom tap opens options (bottom bar stays standard). Pointer capture, movement threshold, cancel handling, no layout gutter and local persistence on drop. Keyboard Enter/Space tap, Arrow Up/Down move, O or Shift+F10 opens options. Device/browser gesture QA pending; previous v0.19.5 CI passed.
