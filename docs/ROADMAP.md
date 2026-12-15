@@ -112,3 +112,8 @@ See [VISION.md](VISION.md) for agreed commerce-first principles, the complete li
 ## v0.18 Navigation and full-screen profiles
 - Added in-app overlay frame stack, visible back button, Escape/back and mobile left-edge swipe; existing bottom-sheet drag dismiss returns to previous frame. Parent catalogue remains mounted and inactive overlay frames remain mounted and inert; saved scroll offsets and product gallery state restore when returning. Close X dismisses entire stack.
 - Full user profiles, own profile and Personal Studio use full viewport scrolling with sticky navigation. Small seller preview, filters and other sheets remain compact. Clean/reduced motion respected. Browser history/deep links, page-level tab history and real device gesture verification still pending.
+
+## v0.19 Mixed homepage & personal moments
+- Default For You mixed feed, Shop catalogue and Social mode; six content sliders sum to 100 and allow zero, independent of positive Style DNA discovery weights. Local preference persistence; weighted interleaving with finite demo content. Home feed stays mounted across main-section changes.
+- Mixed cards connect actual local products, posts, visible lookbooks, stores, personal moments, sample Gossips and a free practice quiz (no rewards). Personal moment composer accepts optional JPEG/PNG/WebP up to 5 MB with alt text, caption and public/private demo visibility; browser memory only. Public gallery in own profile and sample creator profiles, private owner-only list outside visitor preview. No upload or production privacy enforcement.
+- Next: Giftlist, Lift, full-screen Store Studio/store content, Play creator tools/rewards, promotions and Co-create; navigation and browser QA. Maintain five Golden Rules.
