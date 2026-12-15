@@ -126,3 +126,7 @@ See [VISION.md](VISION.md) for agreed commerce-first principles, the complete li
 
 ## v0.19.3 Compact Spotlight
 - Replaced delayed large banner with compact 52px minimum ribbon on mobile; three sample destinations, manual next/previous (previous hidden on narrow devices), pause, dismiss and 9s rotation while visible and idle. Removed inline campaign management; preferences in Spotlight Studio. Optional once-per-tab-session floating whisper after 20s, 10s auto-dismiss, no page space, suppressed during marketplace dialogs, hidden tab, reduced motion or active text input at trigger. Existing demo destinations, no broadcast or real ranking. Theme accents and entry animations. Local style choices: both, ticker only, whisper only, or off. Real-device QA and accessibility contrast still pending.
+
+## v0.19.4 Signature & Spotlight Identity
+- Added personal signature editor (name, phrase, six palettes, font, emblem, avatar frame, optional local image, profile visibility), displayed on own designed profile and visitor preview. Image stays in browser memory.
+- Spotlight Studio has independent introduction name/phrase, palette, image toggle, five presentation treatments and saved design; campaign drafts snapshot the selected design. Sample ribbon and whisper now show identity thumbnails and phrases; tap opens First Impression sheet with actual sample destination and creator follow. No public promotion or Lift yet; sample identity art is fictional vector artwork. Real-device QA pending.

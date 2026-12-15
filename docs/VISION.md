@@ -245,3 +245,6 @@ User approved side dock as an overlay rather than a content column. Preserve ful
 
 ### Interaction Lab refinement — Spotlight Whisper (v0.19.3)
 Replace large delayed in-flow announcements with compact themed ribbon or occasional non-blocking floating whisper, user choice and dismissal. Keep creator discovery clear and campaign management in Studio. No guaranteed reach; fixed sample rotation is not actual campaign delivery. Further ideas: hero-integrated campaign strip, icon-only discovery inbox, contextual inline feed cards and theme-specific announcement envelopes. Test interruption and tap comfort before launch.
+
+### Revision 9 — Signature and First Impression
+Personal visual signature (nickname, phrase, symbol, typography, palette, optional image and frame) is a reusable opt-in identity, independent of visitor world. Spotlight identity design uses a compact avatar and phrase, optional first-impression preview, then profile/store/lookbook. Owner can customize template and snapshot each local campaign design. Future: individual campaign editing, actual moodboard/media/video templates, signature placement per post/lookbook/article, profile uploads, visibility and moderation, fair campaign delivery. Sophisticated designs must never buy organic ranking. v0.19.4 local prototype only.
