@@ -20,6 +20,7 @@ import './mixed-home.css';
 import './thumb-dock.css';
 import './spotlight-ribbon.css';
 import './signature.css';
+import './profile-photo.css';
 import '@fontsource-variable/manrope';
 import '@fontsource-variable/playfair-display';
 import '@fontsource-variable/space-grotesk';

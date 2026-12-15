@@ -1,0 +1,27 @@
+/* Profile photo is separate from the personal signature. */
+.site .profile-avatar-wrap{position:relative;flex:0 0 auto;align-self:center}
+.site .studio-full .profile-avatar{width:76px;height:76px;display:grid;place-items:center;padding:0;overflow:hidden;background:var(--profile-bg);color:var(--profile-ink);border:1px solid var(--profile-accent);touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.site .profile-avatar img{width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.site .profile-avatar-edit{position:absolute;right:-8px;bottom:-8px;width:44px;height:44px;padding:8px;display:grid;place-items:center;border:0;background:transparent;color:var(--profile-ink)}
+.site .profile-avatar-edit svg{box-sizing:content-box;padding:6px;border-radius:50%;background:var(--profile-bg);border:1px solid var(--profile-accent)}
+.site .profile-avatar-edit:focus-visible{outline:2px solid var(--profile-ink);outline-offset:2px}
+.site .studio-full .studio-identity{gap:18px}
+.site .profile-signature{display:flex;align-items:center;gap:10px;min-width:0;padding:8px 2px;background:none;border:0;border-radius:0;color:var(--profile-ink);text-align:left}
+.site .profile-signature>svg{flex-shrink:0;color:var(--profile-ink)}
+.site .profile-signature>span{display:grid;gap:2px;min-width:0;border-left:1px solid var(--profile-accent);padding-left:10px}
+.site .profile-signature strong{font-family:inherit;font-size:18px;font-weight:600;letter-spacing:-.045em;line-height:1.15;overflow-wrap:anywhere;color:var(--profile-ink)}
+.site .profile-signature[data-font=Serif] strong{font-style:italic}
+.site .profile-signature small{font-family:inherit;color:var(--profile-ink);font-size:11px;line-height:1.3;overflow-wrap:anywhere}
+.site button.profile-signature{width:100%;min-height:44px}
+.site .profile-signature .signature-edit-icon{margin-left:auto;opacity:.65}
+.site .profile-photo-editor{display:grid;gap:12px;justify-items:center;padding:18px 0}
+.site .profile-photo-editor h3,.site .profile-photo-editor p{margin:0;text-align:center}
+.site .profile-photo-editor>button{width:min(100%,340px);min-height:46px;justify-content:center}
+.site .profile-photo-editor>small{max-width:340px;text-align:center}
+.site .profile-photo-preview{width:154px;height:154px;overflow:hidden;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--soft)}
+.site .profile-photo-preview img{width:100%;height:100%;object-fit:cover}
+.site .profile-photo-view{display:grid;gap:12px;justify-items:center;min-height:60dvh;align-content:center}
+.site .profile-photo-view>img{display:block;max-width:100%;max-height:70dvh;width:auto;height:auto;object-fit:contain;border-radius:4px}
+.site .profile-photo-view p{margin:0}
+.site .profile-photo-view>button{min-height:44px}
+@media(min-width:720px){.site .studio-full .profile-avatar{width:92px;height:92px}}
