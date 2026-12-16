@@ -160,3 +160,6 @@ See [VISION.md](VISION.md) for agreed commerce-first principles, the complete li
 
 ## v0.19.13 Compact social connections
 - Slim Follow / Message and owner quick-action faces retain 44px hit targets. Followers and Following counts sit underneath, open searchable people lists with local follow/unfollow and profile navigation. Counts derive from a labelled fictional sample creator graph and existing local seller follows; store follows remain separate in management. No live social graph or backend persistence yet. Device QA pending.
+
+## v0.19.14 Style Circle quick action
+- Dedicated star toggle beside Message; outlined when not in Style Circle, filled when selected. Uses existing favourite-person preference independently of Follow. Four compact controls on visitor profiles; icon-only Follow on narrow screens, with accessible label and 44px hit areas. Owner controls unchanged. Fix TS7053/TS7006 from previous build by explicitly typing sample connection graph. No database persistence or device visual QA.

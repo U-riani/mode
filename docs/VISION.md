@@ -272,3 +272,6 @@ Use the space beside the name for contextual quick actions: Follow and Message f
 
 ### Profile header refinement (v0.19.13)
 Compact Follow and Message visuals, with Followers and Following directly underneath. Standardize both visitor and owner layout; connection counts are actionable and social metrics remain separate from seller reputation. Use actual relationships when backend arrives, no fabricated production statistics. Prototype graph is fictional, and current user's follow changes update counts immediately.
+
+### Profile quick actions — Style Circle (v0.19.14)
+Promote Style Circle to a dedicated star toggle next to Follow and Message, with clear outlined/filled state. Independent of following; favourites remain personal discovery signals. Keep controls compact and accessible on small screens.
