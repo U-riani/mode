@@ -187,3 +187,37 @@
   background:color-mix(in srgb,var(--profile-ink) 20%,transparent);
   pointer-events:none;
 }
+
+/* v0.19.27 — Magazine profile presentation inspired by the selected editorial concept. */
+.site .studio-full[data-presentation=Magazine] .profile-identity-row{gap:7px;align-items:center;min-width:0}
+.site .studio-full[data-presentation=Magazine] .profile-identity-row>.profile-avatar-wrap{flex:0 0 auto;align-self:center}
+.site .studio-full[data-presentation=Magazine] .profile-identity-row .profile-avatar{width:60px;height:60px;border:2px solid var(--profile-accent);box-shadow:0 0 0 2px var(--profile-bg)}
+.site .studio-full[data-presentation=Magazine] .profile-name h2{font-size:clamp(16px,4.3vw,24px)}
+.site .studio-full[data-presentation=Magazine] .profile-name small{font-size:11px;color:var(--profile-ink)}
+.site .studio-full[data-presentation=Magazine] .profile-identity-row .profile-avatar-edit{right:-6px;bottom:-9px}
+.site .studio-full[data-presentation=Magazine] .profile-cover-composition{margin-block:3px 2px;border-radius:12px}
+.site .studio-full[data-presentation=Magazine] .profile-cover-media{border-radius:12px;outline:0;min-height:136px}
+.site .studio-full[data-presentation=Magazine] .profile-cover-composition .profile-cover-signature{max-width:34%;bottom:8px;right:8px;border-radius:5px}
+.site .profile-editorial-feature{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;padding:12px 37% 12px 14px;color:#fff;background:linear-gradient(90deg,#171512e8,#171512a6 54%,#17151200 100%);border-radius:12px;pointer-events:none;overflow:hidden}
+.site .profile-editorial-feature>small{display:flex;align-items:center;gap:4px;font-size:9px;letter-spacing:.07em;color:#fff;line-height:1.2}
+.site .profile-editorial-feature>h3{margin:0;font-size:clamp(19px,5vw,34px);line-height:1.08;font-weight:600;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.site .profile-editorial-feature>button{pointer-events:auto;display:flex;align-items:center;gap:6px;min-height:44px;margin:0;padding:5px 10px;background:#17151255;color:#fff;border:1px solid #fff9;border-radius:6px;font-size:11px}
+.site .studio-full[data-presentation=Magazine] .profile-cover-edit{z-index:4}
+.site .profile-feature-no-cover{display:flex;align-items:center;gap:10px;min-height:64px;padding:10px;border:1px solid var(--profile-accent);background:var(--profile-bg);color:var(--profile-ink);border-radius:9px;text-align:left}
+.site .profile-feature-no-cover>span{flex:1;display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}
+.site .profile-inline-signature{position:relative;min-height:44px}
+.site .profile-inline-signature .profile-cover-signature{position:static;max-width:100%;margin-left:auto}
+.site .profile-public-interests{display:flex;gap:5px;flex-wrap:wrap;padding:4px 0 2px}
+.site .profile-public-interests>span{display:inline-flex;align-items:center;gap:4px;padding:5px 9px;background:color-mix(in srgb,var(--profile-ink) 7%,var(--profile-bg));color:var(--profile-ink);border-radius:20px;font-size:11px;line-height:1.3;overflow-wrap:anywhere;max-width:100%}
+.site .studio-full[data-presentation=Magazine] .profile-tabs button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;min-height:54px}
+.site .profile-editorial-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;align-items:start}
+.site .profile-editorial-tile{display:grid;gap:6px;min-width:0;padding:0 0 5px;color:var(--profile-ink);background:var(--profile-bg);border:0;text-align:left}
+.site .profile-editorial-tile-art{position:relative;display:grid;place-items:center;aspect-ratio:4/5;overflow:hidden;border-radius:10px;background:color-mix(in srgb,var(--profile-ink) 7%,var(--profile-bg))}
+.site .profile-editorial-tile:nth-child(2n) .profile-editorial-tile-art{aspect-ratio:1}
+.site .profile-editorial-tile-art>img{width:100%;height:100%;object-fit:cover}
+.site .profile-editorial-tile-art>img[src$=".svg"]{object-fit:contain}
+.site .profile-editorial-tile-label{position:absolute;bottom:6px;left:6px;right:auto;max-width:calc(100% - 12px);padding:3px 6px;color:#fff;background:#191919b8;border-radius:4px;font-size:9px}
+.site .profile-editorial-tile>strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;font-weight:500;line-height:1.35;overflow-wrap:anywhere}
+@media(max-width:380px){.site .studio-full[data-presentation=Magazine] .profile-identity-row{gap:5px}.site .studio-full[data-presentation=Magazine] .profile-identity-row .profile-avatar{width:45px;height:45px}.site .studio-full[data-presentation=Magazine] .profile-name h2{font-size:15px}.site .studio-full[data-presentation=Magazine] .profile-name small{font-size:10px}}
+@media(max-width:335px){.site .studio-full[data-presentation=Magazine] .profile-identity-row{display:grid;grid-template-columns:48px minmax(0,1fr)}.site .studio-full[data-presentation=Magazine] .profile-quick-actions{grid-column:2;justify-self:end}}
+@media(min-width:720px){.site .studio-full[data-presentation=Magazine] .profile-identity-row .profile-avatar{width:80px;height:80px}.site .profile-editorial-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}.site .profile-editorial-feature{padding-left:24px}}

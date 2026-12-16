@@ -275,3 +275,6 @@ Compact Follow and Message visuals, with Followers and Following directly undern
 
 ### Profile quick actions — Style Circle (v0.19.14)
 Promote Style Circle to a dedicated star toggle next to Follow and Message, with clear outlined/filled state. Independent of following; favourites remain personal discovery signals. Keep controls compact and accessible on small screens.
+
+### Magazine profile presentation
+Profiles can present their identity as a personal editorial magazine or retain the classic cover-first layout. In Magazine, the portrait sits beside the identity, the first selected public highlight becomes a featured cover story, optional owner-entered public interests provide fashion context, and public moments/fashion posts form an editorial gallery. Fixed profile tabs, trust metrics and quick actions remain consistent. Keep sponsorship disclosures visible and do not infer private location or expose private Style DNA.

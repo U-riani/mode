@@ -196,3 +196,6 @@ See [VISION.md](VISION.md) for agreed commerce-first principles, the complete li
 
 ## v0.19.26 Optical divider centering
 - Move the visible profile action/count divider down approximately 3px into the optical midpoint of the gap. Reserve the original border geometry so action and count positions, touch areas, 8px horizontal spacing and overall header height remain unchanged. Mobile visual QA pending.
+
+## v0.19.27 Magazine profile presentation
+- Implement the selected editorial concept as default Magazine presentation; Classic preserves the earlier cover-first arrangement. Portrait moves beside name/actions; uploaded or themed cover becomes a featured banner driven by the first public highlight, with disclosures preserved and existing photo editing intact. Public interest tags and optional self-entered location editable in Identity. Fixed Overview/Shop/Style/Social/About tabs gain icons; Overview shows remaining highlights and a two-column editorial gallery of actual public moments and fashion posts. Preserve compact action geometry, seller facts, privacy filtering, navigation and owner themes. Existing SVG demo illustrations remain; no generated mockup photo assets or backend changes. Mobile visual and interaction QA pending.
