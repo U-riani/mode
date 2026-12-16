@@ -157,3 +157,6 @@ See [VISION.md](VISION.md) for agreed commerce-first principles, the complete li
 
 ## v0.19.12 Profile quick actions
 - Move visitor Follow and Message beside identity, owner Edit identity and Personal Studio shortcuts in the same location. More disclosure includes Style Circle, Passport, owner management, share profile name (native share, clipboard or selectable text). Remove redundant action row. No public profile URL or report submission backend yet. Device QA pending.
+
+## v0.19.13 Compact social connections
+- Slim Follow / Message and owner quick-action faces retain 44px hit targets. Followers and Following counts sit underneath, open searchable people lists with local follow/unfollow and profile navigation. Counts derive from a labelled fictional sample creator graph and existing local seller follows; store follows remain separate in management. No live social graph or backend persistence yet. Device QA pending.

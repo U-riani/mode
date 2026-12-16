@@ -269,3 +269,6 @@ Cover uses the same direct interaction language as portrait: tap to view an uplo
 
 ### Profile header refinement (v0.19.12)
 Use the space beside the name for contextual quick actions: Follow and Message for visitors, Edit identity and Personal Studio for the owner. Keep secondary actions behind a small More control; profile biography and metrics remain on one row below. Share name only until public profile routing exists. Keep consistent interaction locations and avoid unnecessary rows.
+
+### Profile header refinement (v0.19.13)
+Compact Follow and Message visuals, with Followers and Following directly underneath. Standardize both visitor and owner layout; connection counts are actionable and social metrics remain separate from seller reputation. Use actual relationships when backend arrives, no fabricated production statistics. Prototype graph is fictional, and current user's follow changes update counts immediately.

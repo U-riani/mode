@@ -62,3 +62,24 @@
 .site .profile-more-panel input{width:100%;min-width:0;color:var(--profile-ink);background:var(--profile-bg)}
 @media(max-width:390px){.site .profile-quick-actions{gap:1px}.site .profile-quick-actions>.profile-follow{padding-inline:6px}.site .profile-quick-actions>.profile-follow svg{display:none}}
 @media(max-width:340px){.site .profile-quick-actions>.profile-follow svg{display:block}.site .profile-quick-actions>.profile-follow span{display:none}}
+
+/* v0.19.13: slim action faces, full touch targets, social counts directly below. */
+.site .profile-quick-actions[data-connections=true]{display:grid;grid-template-columns:minmax(66px,auto) 44px 44px;gap:0 2px;align-items:center}
+.site .profile-quick-actions[data-connections=true]>button{height:44px;min-height:44px;position:relative;isolation:isolate;background:transparent;border:0;padding:4px}
+.site .profile-quick-actions[data-connections=true]>button:not(.profile-more)::before{content:"";position:absolute;inset:8px 0;border:1px solid color-mix(in srgb,var(--profile-ink) 30%,transparent);border-radius:6px;z-index:-1;background:var(--profile-bg)}
+.site .profile-quick-actions[data-connections=true]>.profile-follow{color:var(--profile-bg);font-size:11px;gap:3px;padding-inline:6px}
+.site .profile-quick-actions[data-connections=true]>.profile-follow::before{background:var(--profile-ink)}
+.site .profile-quick-actions[data-connections=true]>.profile-follow[aria-pressed=true]{color:var(--profile-ink)}
+.site .profile-quick-actions[data-connections=true]>.profile-follow[aria-pressed=true]::before{background:var(--profile-bg)}
+.site .profile-quick-actions[data-connections=true]>.profile-more{min-width:44px;width:44px}
+.site .profile-connection-counts{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2px;align-items:center}
+.site .profile-connection-counts>button{display:flex;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:44px;margin-top:-4px;padding:2px 0;color:var(--profile-ink);background:none;border:0;border-radius:0;font-size:10px;white-space:nowrap}
+.site .profile-connection-counts strong{font-size:12px;font-variant-numeric:tabular-nums}
+.site .profile-connection-counts>button:hover span,.site .profile-connection-counts>button:focus-visible span{text-decoration:underline}
+.site .profile-connections-list{display:grid;gap:10px}
+.site .profile-connections-list p{margin:0}
+.site .profile-connection-person{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:8px 0}
+.site .profile-connection-person>button{min-height:44px}
+.site .profile-connection-person>button:first-child{display:flex;align-items:center;gap:9px;min-width:0;flex:1;justify-content:flex-start;border:0;background:transparent;text-align:left;overflow-wrap:anywhere}
+.site .profile-connection-avatar{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;flex-shrink:0}
+@media(max-width:340px){.site .profile-quick-actions[data-connections=true]{grid-template-columns:66px 44px 44px}.site .profile-quick-actions[data-connections=true]>.profile-follow span{display:inline}.site .profile-quick-actions[data-connections=true]>.profile-follow svg{display:none}}
