@@ -163,3 +163,6 @@ See [VISION.md](VISION.md) for agreed commerce-first principles, the complete li
 
 ## v0.19.14 Style Circle quick action
 - Dedicated star toggle beside Message; outlined when not in Style Circle, filled when selected. Uses existing favourite-person preference independently of Follow. Four compact controls on visitor profiles; icon-only Follow on narrow screens, with accessible label and 44px hit areas. Owner controls unchanged. Fix TS7053/TS7006 from previous build by explicitly typing sample connection graph. No database persistence or device visual QA.
+
+## v0.19.15 Follow icon refinement
+- Always display the Follow user-plus / Following check icon, with text at normal mobile widths and an icon-only fallback on very narrow screens. Remove competing icon-hide rules. Style Circle remains independent of Follow. Device visual QA pending.
