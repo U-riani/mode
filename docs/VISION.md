@@ -266,3 +266,6 @@ Portrait belongs at upper-left of the cover. A discreet signature imprint lives 
 
 ### Revision 13 — Personal cover image
 Cover uses the same direct interaction language as portrait: tap to view an uploaded image, hold to edit, small camera fallback, drag/zoom framing, restore default world artwork. Consistent 5:2 frame across profile and crop preview; portrait and Signature are separate overlays. Owner can edit via management even when cover hidden. Local browser storage only. v0.19.10.
+
+### Profile header refinement (v0.19.12)
+Use the space beside the name for contextual quick actions: Follow and Message for visitors, Edit identity and Personal Studio for the owner. Keep secondary actions behind a small More control; profile biography and metrics remain on one row below. Share name only until public profile routing exists. Keep consistent interaction locations and avoid unnecessary rows.

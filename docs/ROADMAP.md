@@ -154,3 +154,6 @@ See [VISION.md](VISION.md) for agreed commerce-first principles, the complete li
 
 ## v0.19.11 Compact profile summary
 - Biography (e.g. Individual by design.) and seller rating / listed pieces / visible posts share a single responsive row; consistent order across profiles. Long biographies preview up to three lines; tap opens About for the full text. Demo rating label remains visible. Cover and Signature unchanged. Device visual QA pending.
+
+## v0.19.12 Profile quick actions
+- Move visitor Follow and Message beside identity, owner Edit identity and Personal Studio shortcuts in the same location. More disclosure includes Style Circle, Passport, owner management, share profile name (native share, clipboard or selectable text). Remove redundant action row. No public profile URL or report submission backend yet. Device QA pending.
