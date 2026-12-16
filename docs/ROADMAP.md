@@ -178,3 +178,6 @@ See [VISION.md](VISION.md) for agreed commerce-first principles, the complete li
 
 ## v0.19.20 Frameless More spacing
 - Restore v0.19.18 profile styles and markup, reverting v0.19.19's unified action faces. Only reduce More to a 21px icon with 3px padding per horizontal side; adjust shared grid width so counts remain flush to the edges. More retains a 44px vertical target but is 27px wide. All other icon sizes, compact vertical spacing, Follow contrast and divider restored. Mobile visual QA pending.
+
+## v0.19.21 More right-edge refinement
+- Frameless More retains 3px left padding and zero right padding; width 24px for its 21px icon. Shared control grid narrows by 3px to keep social count edges flush. Other buttons unchanged.

@@ -159,10 +159,10 @@
 }
 
 /* v0.19.20: frameless More stays compact horizontally, other buttons unchanged. */
-.site .profile-quick-actions[data-connections=true][data-circle=true]{width:165px;grid-template-columns:repeat(3,44px) 27px}
-.site .profile-quick-actions[data-connections=true]:not([data-circle=true]){width:165px;grid-template-columns:repeat(2,minmax(44px,1fr)) 27px}
+.site .profile-quick-actions[data-connections=true][data-circle=true]{width:162px;grid-template-columns:repeat(3,44px) 24px}
+.site .profile-quick-actions[data-connections=true]:not([data-circle=true]){width:162px;grid-template-columns:repeat(2,minmax(44px,1fr)) 24px}
 .site .profile-quick-actions[data-connections=true]>.profile-more{
-  width:27px;min-width:27px;padding-inline:3px;border:0;background:transparent;
+  width:24px;min-width:24px;padding-inline:3px 0;border:0;background:transparent;
 }
 .site .profile-quick-actions[data-connections=true]>.profile-more>svg{
   display:block;flex:0 0 21px;width:21px;height:21px;
