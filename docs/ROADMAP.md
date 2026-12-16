@@ -176,5 +176,5 @@ See [VISION.md](VISION.md) for agreed commerce-first principles, the complete li
 ## v0.19.18 Follow icon contrast fix
 - Replace Follow's pseudo-element face and competing legacy rules with a real inner face containing the icon. Explicit foreground/background contrast for both follow states, unchanged 44px touch target and compact alignment. Mobile visual QA pending.
 
-## v0.19.19 Unified profile action alignment
-- All visitor and owner quick-action controls use the same actual 28px face, 18px centered SVG and 44px hit target. More retains a transparent face with identical geometry. Consolidate conflicting historical CSS, no pseudo-element alignment. Preserve Follow contrast, selected Style Circle state, divider and flush social count edges. Mobile visual QA pending.
+## v0.19.20 Frameless More spacing
+- Restore v0.19.18 profile styles and markup, reverting v0.19.19's unified action faces. Only reduce More to a 21px icon with 3px padding per horizontal side; adjust shared grid width so counts remain flush to the edges. More retains a 44px vertical target but is 27px wide. All other icon sizes, compact vertical spacing, Follow contrast and divider restored. Mobile visual QA pending.
