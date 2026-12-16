@@ -278,3 +278,6 @@ Promote Style Circle to a dedicated star toggle next to Follow and Message, with
 
 ### Magazine profile presentation
 Profiles can present their identity as a personal editorial magazine or retain the classic cover-first layout. In Magazine, the portrait sits beside the identity, the first selected public highlight becomes a featured cover story, optional owner-entered public interests provide fashion context, and public moments/fashion posts form an editorial gallery. Fixed profile tabs, trust metrics and quick actions remain consistent. Keep sponsorship disclosures visible and do not infer private location or expose private Style DNA.
+
+### Clean Magazine layout refinement
+The approved Magazine design has no public interest-chip row. The cover story uses a photograph/cover artwork and editorial title panel; the gallery leads the Overview, with secondary highlights below. Optional location belongs in About. Preserve user-uploaded imagery and real content rather than embedding a static mockup.
