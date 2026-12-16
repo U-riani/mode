@@ -190,3 +190,6 @@ See [VISION.md](VISION.md) for agreed commerce-first principles, the complete li
 
 ## v0.19.24 Uniform 4px action spacing
 - Follow, Message and Style Circle use 4px gaps. More has a compact 8px visual slot (4px left padding, 4px glyph, zero right padding), occupying the last grid gap so the visible spacing also matches. An invisible right-side hit extension targets the outer gutter without overlapping Style Circle; usable width depends on available gutter and clipping. Counts remain flush; other styles unchanged. Mobile tap and visual QA pending.
+
+## v0.19.25 Uniform 8px action spacing
+- Increase Follow/Message/Style Circle gaps to 8px and More left padding to 8px; right padding remains zero. Visitor control group grows to 160px, More visual slot to 12px. Preserve cropped glyph, existing invisible hit extension, divider, and flush social count alignment. Mobile visual and tap QA pending.

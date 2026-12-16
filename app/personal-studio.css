@@ -158,18 +158,18 @@
   display:block;width:16px;height:16px;flex:none;visibility:visible;opacity:1;stroke:currentColor;
 }
 
-/* v0.19.24: uniform 4px visible action gaps; More glyph stays flush right.
-   The last grid gap is occupied by More's 4px left padding. */
+/* v0.19.25: uniform 8px visible action gaps; More glyph stays flush right.
+   The last grid gap is occupied by More's 8px left padding. */
 .site .profile-quick-actions[data-connections=true][data-circle=true]{
-  width:148px;grid-template-columns:repeat(3,44px) 4px;column-gap:4px
+  width:160px;grid-template-columns:repeat(3,44px) 4px;column-gap:8px
 }
 .site .profile-quick-actions[data-connections=true]:not([data-circle=true]){
-  width:148px;grid-template-columns:repeat(2,minmax(44px,1fr)) 4px;column-gap:4px
+  width:160px;grid-template-columns:repeat(2,minmax(44px,1fr)) 4px;column-gap:8px
 }
 .site .profile-quick-actions[data-connections=true]>.profile-more{
   box-sizing:border-box;justify-self:end;position:relative;
-  width:8px;min-width:8px;margin:0;
-  padding:8px 0 0 4px;justify-content:flex-end;border:0;background:transparent;
+  width:12px;min-width:12px;margin:0;
+  padding:8px 0 0 8px;justify-content:flex-end;border:0;background:transparent;
 }
 .site .profile-quick-actions[data-connections=true]>.profile-more::after{
   content:"";position:absolute;inset:0 -16px 0 0;background:transparent;
