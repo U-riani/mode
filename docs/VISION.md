@@ -281,3 +281,6 @@ Profiles can present their identity as a personal editorial magazine or retain t
 
 ### Clean Magazine layout refinement
 The approved Magazine design has no public interest-chip row. The cover story uses a photograph/cover artwork and editorial title panel; the gallery leads the Overview, with secondary highlights below. Optional location belongs in About. Preserve user-uploaded imagery and real content rather than embedding a static mockup.
+
+### Archive profile experiment
+The cover-first reference is an alternative to Magazine: broad cover and discreet signature, portrait beside the name and quick actions, full biography and optional public location/site, icon-only accessible standard tabs and a three-column visual gallery. Commerce facts remain available in Shop and About. Use real public content and preserve owner choice of presentation. The Magazine baseline is preserved on a separate branch.
