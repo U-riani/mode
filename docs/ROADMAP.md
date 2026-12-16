@@ -184,3 +184,6 @@ See [VISION.md](VISION.md) for agreed commerce-first principles, the complete li
 
 ## v0.19.22 Tight three-dot glyph
 - Replace More's square 24-unit Lucide SVG viewBox with a tightly cropped 4-unit-wide three-dot glyph, preserving the vertical dot arrangement. Visible slot 7px (3px left, 4px glyph, zero right), 24x44px actual touch target extends slightly into adjacent button edge and outer gutter. Action group width 145px, with counts flush beneath it. No changes to other icons or features. Verify touch and visual alignment on device.
+
+## v0.19.23 Profile action breathing room
+- Increase action gaps from 2px to 5px. Give frameless More a dedicated 27×44px hit area (previous 24×44px), with its cropped 4px glyph flush right and all extra space to the left. Remove previous overlapping hit area and negative margin. Visitor control group is 174px (3×44 + 3×5 + 27); owner group matches. Counts retain flush outer edges, divider and compact vertical spacing. Mobile visual and tap QA pending.

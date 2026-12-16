@@ -158,13 +158,18 @@
   display:block;width:16px;height:16px;flex:none;visibility:visible;opacity:1;stroke:currentColor;
 }
 
-/* v0.19.22: narrow SVG viewBox, not a square icon with invisible side bearings. */
-.site .profile-quick-actions[data-connections=true][data-circle=true]{width:145px;grid-template-columns:repeat(3,44px) 7px}
-.site .profile-quick-actions[data-connections=true]:not([data-circle=true]){width:145px;grid-template-columns:repeat(2,minmax(44px,1fr)) 7px}
+/* v0.19.23: 5px action gaps and a dedicated, non-overlapping More target.
+   The cropped glyph remains flush right; all extra hit area is to its left. */
+.site .profile-quick-actions[data-connections=true][data-circle=true]{
+  width:174px;grid-template-columns:repeat(3,44px) 27px;column-gap:5px
+}
+.site .profile-quick-actions[data-connections=true]:not([data-circle=true]){
+  width:174px;grid-template-columns:repeat(2,minmax(44px,1fr)) 27px;column-gap:5px
+}
 .site .profile-quick-actions[data-connections=true]>.profile-more{
-  box-sizing:border-box;justify-self:start;position:relative;z-index:1;
-  width:24px;min-width:24px;margin-inline-start:-7px;
-  padding:8px 0 0 10px;justify-content:flex-start;border:0;background:transparent;
+  box-sizing:border-box;justify-self:end;position:relative;
+  width:27px;min-width:27px;margin:0;
+  padding:8px 0 0 23px;justify-content:flex-end;border:0;background:transparent;
 }
 .site .profile-quick-actions[data-connections=true]>.profile-more>.profile-more-glyph{
   display:block;flex:0 0 4px;width:4px;height:21px;overflow:visible;color:var(--profile-ink)
