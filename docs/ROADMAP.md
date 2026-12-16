@@ -187,3 +187,6 @@ See [VISION.md](VISION.md) for agreed commerce-first principles, the complete li
 
 ## v0.19.23 Profile action breathing room
 - Increase action gaps from 2px to 5px. Give frameless More a dedicated 27×44px hit area (previous 24×44px), with its cropped 4px glyph flush right and all extra space to the left. Remove previous overlapping hit area and negative margin. Visitor control group is 174px (3×44 + 3×5 + 27); owner group matches. Counts retain flush outer edges, divider and compact vertical spacing. Mobile visual and tap QA pending.
+
+## v0.19.24 Uniform 4px action spacing
+- Follow, Message and Style Circle use 4px gaps. More has a compact 8px visual slot (4px left padding, 4px glyph, zero right padding), occupying the last grid gap so the visible spacing also matches. An invisible right-side hit extension targets the outer gutter without overlapping Style Circle; usable width depends on available gutter and clipping. Counts remain flush; other styles unchanged. Mobile tap and visual QA pending.
