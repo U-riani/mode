@@ -172,3 +172,6 @@ See [VISION.md](VISION.md) for agreed commerce-first principles, the complete li
 
 ## v0.19.17 Tighter profile spacing
 - Retain the thin divider between action buttons and social counts. Reduce visual gap from button faces to divider, shorten count row from 44px to 30px, reduce header grid gaps from 14px to 6px and biography vertical padding from 8px to 4px. Action controls keep 44px touch targets, counts stay tappable and flush to edges. Profile tab content spacing and functionality retained. Mobile visual QA pending.
+
+## v0.19.18 Follow icon contrast fix
+- Replace Follow's pseudo-element face and competing legacy rules with a real inner face containing the icon. Explicit foreground/background contrast for both follow states, unchanged 44px touch target and compact alignment. Mobile visual QA pending.
