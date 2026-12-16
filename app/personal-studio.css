@@ -128,3 +128,14 @@
 }
 .site .profile-connection-counts>button:first-child{justify-content:flex-start;text-align:left}
 .site .profile-connection-counts>button:last-child{justify-content:flex-end;text-align:right}
+
+/* v0.19.17 — tight profile header, retain the action/count divider. */
+.site .studio-full:has(>.profile-identity-row){row-gap:6px}
+.site .studio-full:has(>.profile-identity-row)>.profile-tab-panel{margin-top:8px}
+.site .profile-quick-actions[data-connections=true]>button{height:44px;min-height:44px;padding:8px 0 0}
+.site .profile-quick-actions[data-connections=true]>button:not(.profile-more)::before{inset:12px 0 4px}
+.site .profile-connection-counts{border-top:1px solid color-mix(in srgb,var(--profile-ink) 20%,transparent);padding:0;gap:0}
+.site .profile-connection-counts>button{height:30px;min-height:30px;margin:0;padding:0;align-items:center}
+.site .profile-summary-row{padding-block:4px}
+.site .profile-summary-row .profile-bio{min-height:36px}
+.site .profile-name h2,.site .profile-name small{margin-block:0}

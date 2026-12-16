@@ -169,3 +169,6 @@ See [VISION.md](VISION.md) for agreed commerce-first principles, the complete li
 
 ## v0.19.16 Aligned profile controls
 - Four equal 44px visitor action cells with consistent slim visual faces, and a shared 182px control group on owner profiles. Follow icon stays visible and text is represented by its accessible label/tooltip. Thin divider above social counts; Followers flush left, Following flush right, no horizontal padding or negative margins. Both count controls remain tappable. Device visual QA pending.
+
+## v0.19.17 Tighter profile spacing
+- Retain the thin divider between action buttons and social counts. Reduce visual gap from button faces to divider, shorten count row from 44px to 30px, reduce header grid gaps from 14px to 6px and biography vertical padding from 8px to 4px. Action controls keep 44px touch targets, counts stay tappable and flush to edges. Profile tab content spacing and functionality retained. Mobile visual QA pending.
