@@ -151,3 +151,6 @@ See [VISION.md](VISION.md) for agreed commerce-first principles, the complete li
 
 ## v0.19.10 Direct cover editing
 - Cover photo picker, tap full-image view, owner long press or camera edit, drag crop in a fixed 5:2 frame, zoom/reset, restore themed artwork, keyboard equivalents. Reuses avatar processing with up to 1800px cover dimensions. Photo and crop saved together locally; portrait and Signature remain independent. No server upload, pinch or video covers; device QA pending.
+
+## v0.19.11 Compact profile summary
+- Biography (e.g. Individual by design.) and seller rating / listed pieces / visible posts share a single responsive row; consistent order across profiles. Long biographies preview up to three lines; tap opens About for the full text. Demo rating label remains visible. Cover and Signature unchanged. Device visual QA pending.
