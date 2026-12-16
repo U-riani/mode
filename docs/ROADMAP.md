@@ -175,3 +175,6 @@ See [VISION.md](VISION.md) for agreed commerce-first principles, the complete li
 
 ## v0.19.18 Follow icon contrast fix
 - Replace Follow's pseudo-element face and competing legacy rules with a real inner face containing the icon. Explicit foreground/background contrast for both follow states, unchanged 44px touch target and compact alignment. Mobile visual QA pending.
+
+## v0.19.19 Unified profile action alignment
+- All visitor and owner quick-action controls use the same actual 28px face, 18px centered SVG and 44px hit target. More retains a transparent face with identical geometry. Consolidate conflicting historical CSS, no pseudo-element alignment. Preserve Follow contrast, selected Style Circle state, divider and flush social count edges. Mobile visual QA pending.
