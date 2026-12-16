@@ -1,6 +1,6 @@
 {
   "name": "mode-marketplace",
-  "version": "0.19.21",
+  "version": "0.19.22",
   "private": true,
   "scripts": {
     "dev": "next dev",

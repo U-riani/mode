@@ -181,3 +181,6 @@ See [VISION.md](VISION.md) for agreed commerce-first principles, the complete li
 
 ## v0.19.21 More right-edge refinement
 - Frameless More retains 3px left padding and zero right padding; width 24px for its 21px icon. Shared control grid narrows by 3px to keep social count edges flush. Other buttons unchanged.
+
+## v0.19.22 Tight three-dot glyph
+- Replace More's square 24-unit Lucide SVG viewBox with a tightly cropped 4-unit-wide three-dot glyph, preserving the vertical dot arrangement. Visible slot 7px (3px left, 4px glyph, zero right), 24x44px actual touch target extends slightly into adjacent button edge and outer gutter. Action group width 145px, with counts flush beneath it. No changes to other icons or features. Verify touch and visual alignment on device.
