@@ -193,3 +193,6 @@ See [VISION.md](VISION.md) for agreed commerce-first principles, the complete li
 
 ## v0.19.25 Uniform 8px action spacing
 - Increase Follow/Message/Style Circle gaps to 8px and More left padding to 8px; right padding remains zero. Visitor control group grows to 160px, More visual slot to 12px. Preserve cropped glyph, existing invisible hit extension, divider, and flush social count alignment. Mobile visual and tap QA pending.
+
+## v0.19.26 Optical divider centering
+- Move the visible profile action/count divider down approximately 3px into the optical midpoint of the gap. Reserve the original border geometry so action and count positions, touch areas, 8px horizontal spacing and overall header height remain unchanged. Mobile visual QA pending.

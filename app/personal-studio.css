@@ -177,3 +177,13 @@
 .site .profile-quick-actions[data-connections=true]>.profile-more>.profile-more-glyph{
   display:block;flex:0 0 4px;width:4px;height:21px;overflow:visible;color:var(--profile-ink)
 }
+
+/* v0.19.26: center the visible divider in the optical gap, without moving either row. */
+.site .profile-quick-actions[data-connections=true]>.profile-connection-counts{
+  position:relative;border-top-color:transparent;
+}
+.site .profile-quick-actions[data-connections=true]>.profile-connection-counts::before{
+  content:"";position:absolute;inset-inline:0;top:2px;height:1px;
+  background:color-mix(in srgb,var(--profile-ink) 20%,transparent);
+  pointer-events:none;
+}
