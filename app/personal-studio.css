@@ -103,3 +103,28 @@
 .site .profile-quick-actions[data-connections=true][data-circle=true]{grid-template-columns:repeat(4,44px);gap:0}
 .site .profile-quick-actions[data-circle=true]>.profile-follow span{display:none}
 }
+
+/* v0.19.16 — shared edge-aligned action and connection grid. */
+.site .profile-quick-actions[data-connections=true]{
+  width:182px;display:grid;grid-template-columns:repeat(3,minmax(44px,1fr));gap:0 2px;align-items:center;
+}
+.site .profile-quick-actions[data-connections=true][data-circle=true]{
+  grid-template-columns:repeat(4,44px);gap:0 2px;
+}
+.site .profile-quick-actions[data-connections=true]>button{
+  width:100%;min-width:44px;height:44px;padding:0;justify-content:center;
+}
+.site .profile-quick-actions[data-connections=true]>.profile-follow span{display:none}
+.site .profile-quick-actions[data-connections=true]>.profile-follow .profile-follow-symbol{display:block}
+.site .profile-quick-actions[data-connections=true]>.profile-more{width:100%;min-width:44px}
+.site .profile-connection-counts{
+  grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:0;box-sizing:border-box;width:100%;padding:0;
+  border-top:1px solid color-mix(in srgb,var(--profile-ink) 20%,transparent);
+}
+.site .profile-connection-counts>button{
+  min-height:44px;min-width:0;margin:0;padding:0;border:0;
+  font-size:10px;line-height:1.2;gap:3px;white-space:nowrap;
+}
+.site .profile-connection-counts>button:first-child{justify-content:flex-start;text-align:left}
+.site .profile-connection-counts>button:last-child{justify-content:flex-end;text-align:right}

@@ -166,3 +166,6 @@ See [VISION.md](VISION.md) for agreed commerce-first principles, the complete li
 
 ## v0.19.15 Follow icon refinement
 - Always display the Follow user-plus / Following check icon, with text at normal mobile widths and an icon-only fallback on very narrow screens. Remove competing icon-hide rules. Style Circle remains independent of Follow. Device visual QA pending.
+
+## v0.19.16 Aligned profile controls
+- Four equal 44px visitor action cells with consistent slim visual faces, and a shared 182px control group on owner profiles. Follow icon stays visible and text is represented by its accessible label/tooltip. Thin divider above social counts; Followers flush left, Following flush right, no horizontal padding or negative margins. Both count controls remain tappable. Device visual QA pending.
