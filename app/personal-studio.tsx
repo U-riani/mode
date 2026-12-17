@@ -1,7 +1,8 @@
 'use client';
-import {useState,useId,useEffect,useRef,useImperativeHandle,type Ref,type ReactNode,type CSSProperties} from 'react';
+import {useState,useId,useEffect,useRef,type Ref,type ReactNode,type CSSProperties} from 'react';
 import Image from 'next/image';
 import {SectionNavigation} from './section-navigation';
+import {useProfileEditorClose,type ProfileEditorHandle} from './profile-editor-close';
 import {ArrowUp,ArrowDown,Eye,EyeOff,Sparkles,Clock,Copy,Trash2,RotateCcw,UserRound,Check,Heart,MessageCircle,ShieldCheck,Pin,Settings2,Star,Pencil,Share2,UserPlus,ArrowUpRight,Images,MapPin,Link2,X} from 'lucide-react';
 import {publicShowcase,type DiscoveryPiece} from './discovery-engine';
 import type {ShowcaseEntry} from './showcase';
@@ -89,8 +90,7 @@ return <ProfileCanvas design={d}>{!magazine&&(!archive||d.cover)&&coverCompositi
 }
 function Piece({p,onProduct}:{p:DiscoveryPiece;onProduct?:(id:number)=>void}){return <button className="studio-piece" disabled={!onProduct} onClick={()=>onProduct?.(p.id)}><span><Image src={'/art/'+p.art+'.svg'} alt={p.name} fill sizes="140px"/></span><strong>{p.name}</strong><small>₾{p.price} · {p.method}</small></button>}
 function Choices({options,value,onChange}:{options:string[];value:string;onChange:(s:string)=>void}){return <div className="universe-chips">{options.map(s=><button key={s} aria-pressed={s===value} onClick={()=>onChange(s)}>{s}</button>)}</div>}
-export type ProfileEditorHandle={requestClose:()=>void};
-// Normalize presentation defaults and section visibility so reverting an edit does not
+ // Normalize presentation defaults and section visibility so reverting an edit does not
 // trigger a warning just because optional properties or key order differ.
 function designSnapshot(d:ProfileDesign){
  const normalized={...d,presentation:d.presentation??'Archive',location:d.location??'',website:d.website??'',interests:d.interests??'',sections:defaultDesign.sections.map(({id})=>({id,show:canShow(d,id)}))};
@@ -98,30 +98,15 @@ function designSnapshot(d:ProfileDesign){
 }
 export function PersonalStudio({design,drafts,onDrafts,onSave,onClose,closeRef,content,initialTab='Style'}:{initialTab?:string;design:ProfileDesign;drafts:DesignDraft[];onDrafts:(d:DesignDraft[])=>void;onSave:(d:ProfileDesign)=>void;onClose:()=>void;closeRef?:Ref<ProfileEditorHandle>;content:Content}){
 const [draft,setDraft]=useState(design),[tab,setTab]=useState(initialTab),[name,setName]=useState('My new design'),[at,setAt]=useState(''),[preview,setPreview]=useState(false),[notice,setNotice]=useState('');
-const confirmRef=useRef<HTMLDialogElement>(null),closeButtonRef=useRef<HTMLButtonElement>(null),confirmId=useId();
-const snapshot=designSnapshot(draft);
+ const snapshot=designSnapshot(draft);
 // A design already stored in the library can be reopened; only warn about unsaved edits.
 const dirty=snapshot!==designSnapshot(design)&&!drafts.some(d=>designSnapshot(d.design)===snapshot);
-const requestClose=()=>{
- if(confirmRef.current?.open)return;
- if(dirty){confirmRef.current?.showModal();return}
- onClose();
-};
-useImperativeHandle(closeRef,()=>({requestClose}));
-const continueEditing=()=>{confirmRef.current?.close();closeButtonRef.current?.focus({preventScroll:true})};
-const discardChanges=()=>{confirmRef.current?.close();onClose()};
+const {requestClose,closeButtonRef,confirmation}=useProfileEditorClose(dirty,onClose,closeRef);
 const patch=(v:Partial<ProfileDesign>)=>setDraft(x=>({...x,...v}));
 const opts=highlightOptions(draft,content,'your-style');const pins=draft.highlights??opts.slice(0,4).map(x=>x.key);const move=(i:number,delta:number)=>{const next=[...pins];[next[i],next[i+delta]]=[next[i+delta],next[i]];patch({highlights:next})};
 const save=(schedule:boolean)=>{const time=Date.parse(at);if(!name.trim()||schedule&&(!Number.isFinite(time)||time<=Date.now()))return;onDrafts([...drafts,{id:crypto.randomUUID(),name:name.trim(),design:draft,at:schedule?time:undefined}]);setNotice(schedule?'Scheduled local design saved':'Design draft saved')};
 return <div className="universe studio-editor"><div className="heading profile-editor-heading"><h3>Your identity. Familiar interactions.</h3><div className="profile-editor-actions"><button type="button" className="profile-editor-preview" onClick={()=>setPreview(v=>!v)}>{preview?'Edit design':'Visitor preview'} <Eye size={17}/></button><button type="button" className="profile-editor-close" ref={closeButtonRef} aria-label="Close editor" title="Close editor" onClick={requestClose}><X size={22} aria-hidden="true"/></button></div></div>
-<dialog ref={confirmRef} className="profile-editor-discard" aria-labelledby={confirmId+'-title'} aria-describedby={confirmId+'-message'} onCancel={e=>{e.preventDefault();e.stopPropagation();continueEditing()}} onPointerDown={e=>e.stopPropagation()} onPointerUp={e=>e.stopPropagation()} onPointerCancel={e=>e.stopPropagation()} onClick={e=>e.stopPropagation()}>
- <div className="profile-editor-discard-content">
-  <h3 id={confirmId+'-title'}>Discard changes?</h3>
-  <p id={confirmId+'-message'}>You have unsaved changes. If you close now, your changes will be lost.</p>
-  <button type="button" className="profile-editor-discard-action" onClick={discardChanges}>Discard changes</button>
-  <button type="button" autoFocus onClick={continueEditing}>Continue editing</button>
- </div>
-</dialog><DesignedProfile design={draft} content={content}/>{!preview&&<><div className="universe-chips">{['Style','Layout','Identity','Highlights','Designs'].map(s=><button key={s} aria-pressed={tab===s} onClick={()=>setTab(s)}>{s}</button>)}</div><article className="universe-panel">
+{confirmation}<DesignedProfile design={draft} content={content}/>{!preview&&<><div className="universe-chips">{['Style','Layout','Identity','Highlights','Designs'].map(s=><button key={s} aria-pressed={tab===s} onClick={()=>setTab(s)}>{s}</button>)}</div><article className="universe-panel">
 {tab==='Style'&&<><h3>Quick style</h3><div className="studio-palettes">{Object.entries(palettes).map(([s,[bg,ink,a]])=><button key={s} aria-pressed={draft.preset===s} style={{background:bg,color:ink,borderColor:a}} onClick={()=>patch({preset:s,accent:a,font:s==='Japan'||s==='Editorial'?'Serif':'Modern'})}><Sparkles size={18}/>{s}</button>)}</div><button onClick={()=>{const keys=Object.keys(palettes),s=keys[(keys.indexOf(draft.preset)+1+Math.floor(Math.random()*5))%6];patch({preset:s,accent:palettes[s][2],font:s==='Japan'||s==='Editorial'?'Serif':'Modern',layout:s==='Editorial'?'Editorial':'Grid',align:s==='Japan'?'center':'left'})}}>Try a new style <Sparkles size={16}/></button><h3>Typography</h3><Choices options={['Modern','Serif','Bold','Mono']} value={draft.font} onChange={font=>patch({font})}/><h3>Accent</h3><div className="universe-chips">{['#bd302a','#65f5ff','#87992d','#b1a18a','#76283f','#ddf568'].map(c=><button key={c} aria-label={'Accent '+c} aria-pressed={draft.accent===c} style={{background:c,width:36,height:36}} onClick={()=>patch({accent:c})}/>)}</div><h3>Cover treatment</h3><Choices options={['Signature','Magazine','Minimal']} value={draft.coverArt} onChange={coverArt=>patch({coverArt})}/><label><input type="checkbox" checked={draft.cover} onChange={e=>patch({cover:e.target.checked})}/> Show cover</label></>}
 {tab==='Layout'&&<><h3>Profile presentation</h3><Choices options={['Archive','Magazine','Classic']} value={draft.presentation||'Archive'} onChange={x=>patch({presentation:x as ProfileDesign['presentation']})}/><small>Archive uses a wide cover, portrait beside your name, full biography and three-column photo gallery. Magazine uses a featured editorial banner. Classic retains the original portrait-on-cover layout.</small><h3>Content appearance</h3><Choices options={['Grid','Editorial','Mosaic']} value={draft.layout} onChange={layout=>patch({layout})}/><Choices options={['Soft','Sharp','Outline']} value={draft.frame} onChange={frame=>patch({frame})}/><h3>Optional content visibility</h3>{fixedSections.map(id=><div className="studio-order" key={id}><span>{labels[id]}</span><button aria-label={(canShow(draft,id)?'Hide ':'Show ')+labels[id]} aria-pressed={canShow(draft,id)} onClick={()=>patch({sections:defaultDesign.sections.map(x=>({id:x.id,show:x.id===id?!canShow(draft,id):canShow(draft,x.id)}))})}>{canShow(draft,id)?<Eye size={16}/>:<EyeOff size={16}/>}</button></div>)}<small>Overview, Shop, Style, Social and About always keep their positions. Hiding content here changes profile presentation only; it does not make public posts private or hide commercial reputation.</small></>}
 {tab==='Highlights'&&<><h3>Make your first impression</h3><p>Choose up to four public items. In Magazine presentation the first becomes the featured banner. Arrange these, not the main profile sections.</p>{pins.map((key,i)=><div className="studio-order" key={key}><span>{opts.find(x=>x.key===key)?.label||'Unavailable item'}</span><button aria-label="Move highlight earlier" disabled={i===0} onClick={()=>move(i,-1)}><ArrowUp size={16}/></button><button aria-label="Move highlight later" disabled={i===pins.length-1} onClick={()=>move(i,1)}><ArrowDown size={16}/></button><button aria-label="Remove highlight" onClick={()=>patch({highlights:pins.filter(k=>k!==key)})}><Trash2 size={16}/></button></div>)}{opts.filter(x=>!pins.includes(x.key)).map(x=><button key={x.key} disabled={pins.length>=4} onClick={()=>patch({highlights:[...pins,x.key]})}>+ {x.type}: {x.label.slice(0,55)}</button>)}{!opts.length&&<small>Publish a public post, lookbook or selection to feature it.</small>}<button onClick={()=>patch({highlights:undefined})}>Use automatic highlights</button></>}
