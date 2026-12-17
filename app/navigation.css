@@ -15,3 +15,13 @@
 .site #sheet[data-fullscreen=true] .community-cover{min-height:clamp(150px,30vw,260px)}
 .site #sheet[data-fullscreen=true] .community-pieces{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(min-width:760px){.site #sheet[data-fullscreen=true] .community-pieces{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Shared marketplace navigation in all profile presentations. Personal colors and
+   fonts remain on profile content, not on the application navigation. */
+.site .tabs.profile-tabs{position:sticky;top:0;z-index:2;padding:4px 0;background:var(--bg);font-family:var(--body-font);color:var(--ink);border:0;min-width:0;gap:6px;scroll-padding-inline:3px}
+.site .tabs.profile-tabs button{flex:1 0 auto;min-width:0;padding-inline:6px;font-size:clamp(11px,3.4vw,14px)}
+.site .marketplace-content[hidden],.site .profile-page[hidden],.site .profile-page .sheet-content[hidden]{display:none!important}
+.site .profile-page{max-width:900px;margin-inline:auto;padding:0 16px 12px;min-width:0}
+.site .profile-page-heading{display:flex;align-items:center;gap:8px;margin-bottom:12px;color:var(--ink)}
+.site .profile-page-heading h1{font-size:clamp(20px,5vw,30px);line-height:1.2;margin:0;outline:none}
+.site .profile-page-back{display:grid;place-items:center;min-width:44px;min-height:44px;padding:8px}
