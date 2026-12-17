@@ -1,0 +1,26 @@
+/* v0.6: small, purposeful interaction details */
+.site{transition:background-color .32s ease,color .32s ease}
+.site .world-reveal{position:fixed;inset:0;z-index:6;pointer-events:none;background:var(--accent);opacity:0;animation:world-reveal 520ms var(--motion-ease) both}
+@keyframes world-reveal{0%{opacity:.18;clip-path:circle(0% at 24px 24px)}45%{opacity:.09;clip-path:circle(150% at 24px 24px)}100%{opacity:0;clip-path:circle(150% at 24px 24px)}}
+.site[data-theme=Japan] .world-reveal{animation-duration:660ms}
+.site[data-theme=Cyber] .world-reveal{background:linear-gradient(115deg,transparent,var(--accent),transparent);animation:cyber-reveal 430ms ease-out both}
+@keyframes cyber-reveal{from{opacity:.12;transform:translateX(-100%)}to{opacity:0;transform:translateX(100%)}}
+.site .sheet-grip{display:flex;align-items:center;justify-content:center;height:26px;margin:-12px 0 2px;touch-action:none;cursor:grab;user-select:none}
+.site .sheet-grip .sheet-handle{margin:0}
+.site dialog[open]:not([data-phase=closing]){translate:0 var(--drag-offset,0px);transition:translate 200ms var(--motion-ease)}
+.site dialog[open][data-dragging=true]{transition:none;animation:none;cursor:grabbing}
+.site .bag-bump{animation:bag-bump 440ms var(--motion-ease) both}
+.site .bag-count-bump{animation:count-bump 320ms var(--motion-ease) both}
+@keyframes bag-bump{0%,100%{transform:none}30%{transform:translateY(-5px) rotate(-9deg)}65%{transform:translateY(1px) rotate(5deg)}}
+@keyframes count-bump{0%{scale:.65;opacity:.5}65%{scale:1.2}100%{scale:1;opacity:1}}
+.site .shuffle-spin{animation:shuffle-spin 360ms var(--motion-ease)}
+@keyframes shuffle-spin{0%{rotate:0deg}50%{rotate:-24deg;scale:1.15}100%{rotate:0deg;scale:1}}
+.site .empty-state{display:grid;justify-items:center;text-align:center;gap:8px;padding:30px 16px;border:1px dashed var(--line);border-radius:var(--radius);margin:12px 0}
+.site .empty-state h3,.site .empty-state p{margin:0}
+.site .empty-state svg{color:var(--ink);opacity:.65}
+.site .empty-state button{margin-top:8px}
+@media(min-width:720px){.site .sheet-grip{display:none}}
+.site[data-effects=Minimal] .world-reveal,.site[data-effects=Minimal] .bag-bump,.site[data-effects=Minimal] .bag-count-bump,.site[data-effects=Minimal] .shuffle-spin{animation:none}
+.site[data-effects=Clean],.site[data-effects=Minimal]{transition:none}
+.site[data-effects=Clean] dialog,.site[data-effects=Minimal] dialog{transition:none}
+@media(prefers-reduced-motion:reduce){.site .world-reveal{display:none}.site,.site dialog{transition:none!important}}

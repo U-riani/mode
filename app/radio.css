@@ -1,0 +1,20 @@
+/* Opt-in sound control, independent of visual effects */
+.site .header-tools{display:flex;align-items:center;gap:2px}
+.site header .radio-trigger{position:relative;min-width:44px;min-height:44px;padding:0;color:var(--ink)}
+.site .radio-live{position:absolute;right:6px;top:7px;width:7px;height:7px;border-radius:50%;background:var(--accent);border:1px solid var(--ink)}
+.site .radio-panel{width:min(94vw,440px);max-height:85dvh}
+.site .radio-tagline,.site .radio-foot{color:var(--muted);font-size:12px}
+.site .radio-modes,.site .radio-play-row{display:flex;gap:8px;margin:12px 0}
+.site .radio-modes button,.site .radio-play-row .accent{flex:1}
+.site .radio-display{display:grid;gap:7px;padding:20px;background:var(--soft);border:1px solid var(--line);border-radius:var(--radius)}
+.site .radio-display strong{font-family:var(--display-font);font-size:28px}
+.site .radio-label{font-size:10px;letter-spacing:.16em;font-weight:750}
+.site .radio-wave{display:flex;align-items:center;justify-content:center;gap:5px;height:44px}
+.site .radio-wave i{width:4px;background:var(--ink);border-radius:4px;transform:scaleY(.35)}
+.site .radio-wave[data-playing=true] i{animation:radio-wave .85s ease-in-out infinite alternate}
+@keyframes radio-wave{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+.site .radio-panel input{width:100%;min-width:0}
+.site[data-theme=Cyber] .radio-wave i{background:#65f5ff}
+.site[data-theme=Japan] .radio-wave i{background:#bd302a}
+.site[data-effects=Minimal] .radio-wave[data-playing=true] i,.site[data-effects=Clean] .radio-wave[data-playing=true] i{animation:none;transform:scaleY(.7)}
+@media(prefers-reduced-motion:reduce){.site .radio-wave[data-playing=true] i{animation:none!important;transform:scaleY(.7)}}

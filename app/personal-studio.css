@@ -1,0 +1,272 @@
+.site .studio-full{display:grid;gap:14px;overflow:hidden}.site .studio-full .studio-cover{position:relative;min-height:110px;overflow:hidden;background:var(--profile-bg);color:var(--profile-accent);border:1px solid var(--profile-accent)}.site .studio-cover svg{width:100%;height:112px;display:block}.site .studio-cover span{position:absolute;bottom:8px;left:9px;font-size:9px;letter-spacing:.14em;color:var(--profile-ink);background:var(--profile-bg);padding:3px}.site .studio-cover[data-art=Minimal] svg{opacity:.24}.site .studio-cover[data-art=Magazine] svg{transform:scale(1.15)}.site .studio-avatar{width:62px;height:62px;display:grid;place-items:center;flex-shrink:0;border:1px solid var(--profile-accent);color:var(--profile-ink);border-radius:50%}.site .studio-full[data-avatar=Square] .studio-avatar{border-radius:0}.site .studio-full[data-avatar=Soft] .studio-avatar{border-radius:16px}.site .studio-stats{display:flex;gap:8px;flex-wrap:wrap;font-size:11px;border-bottom:1px solid var(--profile-accent);padding-bottom:10px}.site .studio-section{display:grid;gap:9px}.site .studio-section h3,.site .studio-section p,.site .studio-identity h2{margin:0;overflow-wrap:anywhere}.site .studio-entry{display:grid;gap:7px;border:1px solid var(--profile-accent);padding:10px;border-radius:9px;overflow-wrap:anywhere}.site .studio-full[data-frame=Sharp] .studio-entry{border-radius:0}.site .studio-full[data-frame=Outline] .studio-entry{border-width:2px;background:transparent}.site .studio-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.site .studio-full[data-layout=Editorial] .studio-items{grid-template-columns:1fr}.site .studio-full[data-layout=Mosaic] .studio-piece:first-child{grid-column:1/-1}.site .studio-full .studio-piece{display:grid;gap:4px;text-align:left;min-width:0;padding:6px;color:var(--profile-ink);background:var(--profile-bg);border:1px solid var(--profile-accent)}.site .studio-piece:disabled{opacity:1}.site .studio-piece>span{position:relative;display:block;aspect-ratio:4/5}.site .studio-piece img{object-fit:contain}.site .studio-full[data-layout=Editorial] .studio-piece>span{aspect-ratio:16/9}.site .studio-full[data-layout=Mosaic] .studio-piece:first-child>span{aspect-ratio:16/9}.site .studio-full .studio-entry>button{color:var(--profile-ink);background:var(--profile-bg);border-color:var(--profile-accent)}.site .studio-trust{border-top:1px solid var(--profile-accent);padding-top:9px}.site .studio-order{display:flex;gap:4px;align-items:center;border-bottom:1px solid var(--line);padding:5px 0}.site .studio-order span{flex:1;min-width:0}.site .studio-order button{padding:6px;min-width:34px}.site .studio-palettes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.site .studio-palettes button{display:grid;justify-items:center;gap:5px;padding:12px 4px}.site .studio-library{display:flex;gap:6px;flex-wrap:wrap;align-items:center;border:1px solid var(--line);padding:9px}.site .studio-library strong,.site .studio-library small{width:100%}.site .studio-editor .universe-panel h3{margin-top:5px}.site .studio-full .studio-identity>div{min-width:0}.site .studio-full .studio-identity h2{font-family:inherit;color:var(--profile-ink)}
+/* Universal information hierarchy: identical tabs and commerce grid in every world. */
+.site .studio-full{overflow:visible}
+.site .studio-full .studio-identity{display:flex;align-items:center;gap:12px;text-align:left}
+.site .studio-full .studio-avatar{overflow:hidden}
+.site .studio-avatar img{width:100%;height:100%;object-fit:cover}
+.site .profile-bio{margin:0;overflow-wrap:anywhere;text-align:left}
+.site .profile-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:10px 0;border-block:1px solid var(--profile-accent)}
+.site .profile-facts>div{display:grid;gap:2px;text-align:center;min-width:0}
+.site .profile-facts strong{font-size:20px;color:var(--profile-ink)}
+.site .profile-facts small{font-size:10px;color:var(--profile-ink)}
+.site .profile-actions{display:flex;flex-wrap:wrap;gap:6px}
+.site .profile-actions button,.site .profile-overview-links button,.site .profile-tab-panel .universe-chips button{background:var(--profile-bg);color:var(--profile-ink);border:1px solid var(--profile-accent);min-height:44px}
+.site .profile-actions button[aria-pressed=true],.site .profile-tab-panel .universe-chips button[aria-pressed=true]{background:var(--profile-ink);color:var(--profile-bg)}
+.site .profile-tab-panel{display:grid;gap:12px;min-height:170px}
+.site .profile-tab-panel h3,.site .profile-tab-panel p{margin:0;overflow-wrap:anywhere}
+.site .profile-section-title{display:flex;align-items:center;gap:8px;color:var(--profile-ink)}
+.site .profile-highlights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.site .profile-highlights button{display:grid;gap:5px;text-align:left;min-width:0;background:var(--profile-bg);color:var(--profile-ink);border:1px solid var(--profile-accent);padding:6px;overflow:hidden}
+.site .profile-highlights strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;font-size:12px}
+.site .profile-highlight-art{display:grid;place-items:center;position:relative;aspect-ratio:4/3;background:color-mix(in srgb,var(--profile-bg) 90%,var(--profile-ink));overflow:hidden}
+.site .profile-highlight-art img{width:100%;height:100%;object-fit:cover}
+.site .profile-overview-links{display:flex;gap:5px;flex-wrap:wrap}
+.site .studio-full .profile-shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.site .studio-full .profile-shop-grid .studio-piece{grid-column:auto}
+.site .studio-full .profile-shop-grid .studio-piece>span{aspect-ratio:4/5}
+.site .profile-passport{display:grid;gap:8px;border:1px solid var(--profile-accent);padding:12px}
+.site .profile-passport dl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0;font-size:12px}
+.site .profile-passport dd{margin:0;text-align:right;font-weight:700;overflow-wrap:anywhere}
+.site .profile-passport blockquote{margin:0;padding:8px;border-left:2px solid var(--profile-accent)}
+.site .profile-passport blockquote small{display:block}
+@media(min-width:720px){.site .profile-highlights{grid-template-columns:repeat(4,minmax(0,1fr))}.site .studio-full .profile-shop-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* v0.19.11: biography and standardized statistics share one compact row. */
+.site .profile-summary-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);align-items:center;gap:8px;padding:8px 0;border-block:1px solid color-mix(in srgb,var(--profile-ink) 20%,transparent)}
+.site .profile-summary-row .profile-bio{display:flex;align-items:center;min-width:0;min-height:44px;text-align:left;justify-content:flex-start;line-height:1.35;font-size:clamp(11px,3vw,14px);font-weight:500;color:var(--profile-ink);background:none;border:0;padding:0;border-radius:0}
+.site .profile-summary-row .profile-bio span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere}
+.site .profile-summary-row .profile-facts{border:0;border-left:1px solid color-mix(in srgb,var(--profile-ink) 20%,transparent);padding:2px 0 2px 8px;gap:4px;align-items:start}
+.site .profile-summary-row .profile-facts strong{font-size:clamp(14px,4vw,21px);line-height:1.15;white-space:nowrap;font-variant-numeric:tabular-nums}
+.site .profile-summary-row .profile-facts small{font-size:clamp(10px,2.7vw,12px);line-height:1.2;overflow-wrap:normal}
+.site .profile-demo-label{display:block;font-size:9px;opacity:.8}
+@media(min-width:720px){.site .profile-summary-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}.site .profile-summary-row .profile-facts{padding-left:16px}}
+@media(max-width:360px){.site .profile-summary-row{gap:5px;grid-template-columns:minmax(0,.85fr) minmax(0,1.65fr)}.site .profile-summary-row .profile-facts{padding-left:5px;gap:2px}}
+
+/* v0.19.12: no separate action row. Keep the name flexible and controls touch-sized. */
+.site .studio-full .profile-identity-row{display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative;z-index:4}
+.site .profile-name{flex:1;min-width:0}
+.site .profile-name h2{font-size:clamp(17px,5vw,25px);line-height:1.15;overflow-wrap:anywhere}
+.site .profile-name small{overflow-wrap:anywhere}
+.site .profile-quick-actions{display:flex;align-items:center;gap:4px;flex:0 0 auto;position:relative}
+.site .profile-quick-actions>button{display:flex;justify-content:center;align-items:center;gap:4px;min-width:44px;min-height:44px;padding:6px;border:1px solid color-mix(in srgb,var(--profile-ink) 25%,transparent);background:var(--profile-bg);color:var(--profile-ink);border-radius:8px}
+
+
+.site .profile-quick-actions>.profile-more{border-color:transparent;padding:4px}
+.site .profile-more-panel{position:absolute;right:0;top:calc(100% + 6px);width:min(230px,calc(100vw - 48px));padding:6px;display:grid;gap:3px;background:var(--profile-bg);color:var(--profile-ink);border:1px solid var(--profile-accent);border-radius:9px;box-shadow:0 8px 24px #0003;z-index:8}
+.site .profile-more-panel button{display:flex;align-items:center;justify-content:flex-start;gap:8px;width:100%;min-height:44px;padding:8px;text-align:left;font-size:12px;color:var(--profile-ink);background:var(--profile-bg);border:0;border-radius:5px}
+.site .profile-more-panel button:hover,.site .profile-more-panel button:focus-visible{background:color-mix(in srgb,var(--profile-ink) 10%,var(--profile-bg))}
+.site .profile-more-panel label{display:grid;gap:4px;padding:5px;font-size:11px}
+.site .profile-more-panel input{width:100%;min-width:0;color:var(--profile-ink);background:var(--profile-bg)}
+@media(max-width:390px){.site .profile-quick-actions{gap:1px}}
+@media(max-width:340px){}
+
+/* v0.19.13: slim action faces, full touch targets, social counts directly below. */
+.site .profile-quick-actions[data-connections=true]{display:grid;grid-template-columns:minmax(66px,auto) 44px 44px;gap:0 2px;align-items:center}
+.site .profile-quick-actions[data-connections=true]>button{height:44px;min-height:44px;position:relative;isolation:isolate;background:transparent;border:0;padding:4px}
+.site .profile-quick-actions[data-connections=true]>button:not(.profile-more):not(.profile-follow)::before{content:"";position:absolute;inset:8px 0;border:1px solid color-mix(in srgb,var(--profile-ink) 30%,transparent);border-radius:6px;z-index:-1;background:var(--profile-bg)}
+
+
+
+
+.site .profile-quick-actions[data-connections=true]>.profile-more{min-width:44px;width:44px}
+.site .profile-connection-counts{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2px;align-items:center}
+.site .profile-connection-counts>button{display:flex;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:44px;margin-top:-4px;padding:2px 0;color:var(--profile-ink);background:none;border:0;border-radius:0;font-size:10px;white-space:nowrap}
+.site .profile-connection-counts strong{font-size:12px;font-variant-numeric:tabular-nums}
+.site .profile-connection-counts>button:hover span,.site .profile-connection-counts>button:focus-visible span{text-decoration:underline}
+.site .profile-connections-list{display:grid;gap:10px}
+.site .profile-connections-list p{margin:0}
+.site .profile-connection-person{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:8px 0}
+.site .profile-connection-person>button{min-height:44px}
+.site .profile-connection-person>button:first-child{display:flex;align-items:center;gap:9px;min-width:0;flex:1;justify-content:flex-start;border:0;background:transparent;text-align:left;overflow-wrap:anywhere}
+.site .profile-connection-avatar{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;flex-shrink:0}
+@media(max-width:340px){.site .profile-quick-actions[data-connections=true]{grid-template-columns:66px 44px 44px}}
+
+/* v0.19.14: a dedicated favourite-person toggle, independent of following. */
+.site .profile-quick-actions[data-connections=true][data-circle=true]{grid-template-columns:minmax(60px,auto) repeat(3,44px)}
+.site .profile-quick-actions>.profile-circle[aria-pressed=true]{color:var(--profile-ink)}
+.site .profile-quick-actions[data-connections=true]>.profile-circle[aria-pressed=true]::before{background:color-mix(in srgb,var(--profile-accent) 22%,var(--profile-bg));border-color:var(--profile-ink)}
+.site .profile-quick-actions>.profile-circle:focus-visible{outline:2px solid var(--profile-ink);outline-offset:-2px}
+@media(max-width:390px){
+.site .profile-quick-actions[data-connections=true][data-circle=true]{grid-template-columns:repeat(4,44px);gap:0}
+
+
+}
+
+/* v0.19.15 — always retain the follow state icon, even on small screens. */
+
+.site .profile-quick-actions[data-connections=true][data-circle=true]{grid-template-columns:minmax(68px,auto) repeat(3,44px)}
+
+@media(max-width:360px){
+.site .profile-quick-actions[data-connections=true][data-circle=true]{grid-template-columns:repeat(4,44px);gap:0}
+
+}
+
+/* v0.19.16 — shared edge-aligned action and connection grid. */
+.site .profile-quick-actions[data-connections=true]{
+  width:182px;display:grid;grid-template-columns:repeat(3,minmax(44px,1fr));gap:0 2px;align-items:center;
+}
+.site .profile-quick-actions[data-connections=true][data-circle=true]{
+  grid-template-columns:repeat(4,44px);gap:0 2px;
+}
+.site .profile-quick-actions[data-connections=true]>button{
+  width:100%;min-width:44px;height:44px;padding:0;justify-content:center;
+}
+
+
+.site .profile-quick-actions[data-connections=true]>.profile-more{width:100%;min-width:44px}
+.site .profile-connection-counts{
+  grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:0;box-sizing:border-box;width:100%;padding:0;
+  border-top:1px solid color-mix(in srgb,var(--profile-ink) 20%,transparent);
+}
+.site .profile-connection-counts>button{
+  min-height:44px;min-width:0;margin:0;padding:0;border:0;
+  font-size:10px;line-height:1.2;gap:3px;white-space:nowrap;
+}
+.site .profile-connection-counts>button:first-child{justify-content:flex-start;text-align:left}
+.site .profile-connection-counts>button:last-child{justify-content:flex-end;text-align:right}
+
+/* v0.19.17 — tight profile header, retain the action/count divider. */
+.site .studio-full:has(>.profile-identity-row){row-gap:6px}
+.site .studio-full:has(>.profile-identity-row)>.profile-tab-panel{margin-top:8px}
+.site .profile-quick-actions[data-connections=true]>button{height:44px;min-height:44px;padding:8px 0 0}
+.site .profile-quick-actions[data-connections=true]>button:not(.profile-more):not(.profile-follow)::before{inset:12px 0 4px}
+.site .profile-connection-counts{border-top:1px solid color-mix(in srgb,var(--profile-ink) 20%,transparent);padding:0;gap:0}
+.site .profile-connection-counts>button{height:30px;min-height:30px;margin:0;padding:0;align-items:center}
+.site .profile-summary-row{padding-block:4px}
+.site .profile-summary-row .profile-bio{min-height:36px}
+.site .profile-name h2,.site .profile-name small{margin-block:0}
+
+/* v0.19.18: actual Follow face, no pseudo-element or inherited contrast dependency. */
+.site .profile-quick-actions>button.profile-follow{
+  display:flex;align-items:center;justify-content:center;
+  background:transparent;border:0;padding:0;min-width:44px;min-height:44px;
+}
+.site .profile-quick-actions[data-connections=true]>button.profile-follow{padding:8px 0 0}
+.site .profile-quick-actions>button.profile-follow>.profile-follow-face{
+  display:grid;place-items:center;width:100%;height:28px;
+  background:var(--profile-ink);color:var(--profile-bg);
+  border:1px solid var(--profile-ink);border-radius:6px;box-sizing:border-box;
+}
+.site .profile-quick-actions>button.profile-follow[aria-pressed=true]>.profile-follow-face{
+  background:var(--profile-bg);color:var(--profile-ink);
+}
+.site .profile-quick-actions>button.profile-follow>.profile-follow-face>svg{
+  display:block;width:16px;height:16px;flex:none;visibility:visible;opacity:1;stroke:currentColor;
+}
+
+/* v0.19.25: uniform 8px visible action gaps; More glyph stays flush right.
+   The last grid gap is occupied by More's 8px left padding. */
+.site .profile-quick-actions[data-connections=true][data-circle=true]{
+  width:160px;grid-template-columns:repeat(3,44px) 4px;column-gap:8px
+}
+.site .profile-quick-actions[data-connections=true]:not([data-circle=true]){
+  width:160px;grid-template-columns:repeat(2,minmax(44px,1fr)) 4px;column-gap:8px
+}
+.site .profile-quick-actions[data-connections=true]>.profile-more{
+  box-sizing:border-box;justify-self:end;position:relative;
+  width:12px;min-width:12px;margin:0;
+  padding:8px 0 0 8px;justify-content:flex-end;border:0;background:transparent;
+}
+.site .profile-quick-actions[data-connections=true]>.profile-more::after{
+  content:"";position:absolute;inset:0 -16px 0 0;background:transparent;
+}
+.site .profile-quick-actions[data-connections=true]>.profile-more>.profile-more-glyph{
+  display:block;flex:0 0 4px;width:4px;height:21px;overflow:visible;color:var(--profile-ink)
+}
+
+/* v0.19.26: center the visible divider in the optical gap, without moving either row. */
+.site .profile-quick-actions[data-connections=true]>.profile-connection-counts{
+  position:relative;border-top-color:transparent;
+}
+.site .profile-quick-actions[data-connections=true]>.profile-connection-counts::before{
+  content:"";position:absolute;inset-inline:0;top:2px;height:1px;
+  background:color-mix(in srgb,var(--profile-ink) 20%,transparent);
+  pointer-events:none;
+}
+
+/* v0.19.27 — Magazine profile presentation inspired by the selected editorial concept. */
+.site .studio-full[data-presentation=Magazine] .profile-identity-row{gap:7px;align-items:center;min-width:0}
+.site .studio-full[data-presentation=Magazine] .profile-identity-row>.profile-avatar-wrap{flex:0 0 auto;align-self:center}
+.site .studio-full[data-presentation=Magazine] .profile-identity-row .profile-avatar{width:60px;height:60px;border:2px solid var(--profile-accent);box-shadow:0 0 0 2px var(--profile-bg)}
+.site .studio-full[data-presentation=Magazine] .profile-name h2{font-size:clamp(16px,4.3vw,24px)}
+.site .studio-full[data-presentation=Magazine] .profile-name small{font-size:11px;color:var(--profile-ink)}
+.site .studio-full[data-presentation=Magazine] .profile-identity-row .profile-avatar-edit{right:-6px;bottom:-9px}
+.site .studio-full[data-presentation=Magazine] .profile-cover-composition{margin-block:3px 2px;border-radius:12px}
+.site .studio-full[data-presentation=Magazine] .profile-cover-media{border-radius:12px;outline:0;min-height:136px}
+.site .studio-full[data-presentation=Magazine] .profile-cover-composition .profile-cover-signature{max-width:34%;bottom:8px;right:8px;border-radius:5px}
+.site .profile-editorial-feature{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;padding:12px 37% 12px 14px;color:#fff;background:linear-gradient(90deg,#171512e8,#171512a6 54%,#17151200 100%);border-radius:12px;pointer-events:none;overflow:hidden}
+.site .profile-editorial-feature>small{display:flex;align-items:center;gap:4px;font-size:9px;letter-spacing:.07em;color:#fff;line-height:1.2}
+.site .profile-editorial-feature>h3{margin:0;font-size:clamp(19px,5vw,34px);line-height:1.08;font-weight:600;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.site .profile-editorial-feature>button{pointer-events:auto;display:flex;align-items:center;gap:6px;min-height:44px;margin:0;padding:5px 10px;background:#17151255;color:#fff;border:1px solid #fff9;border-radius:6px;font-size:11px}
+.site .studio-full[data-presentation=Magazine] .profile-cover-edit{z-index:4}
+.site .profile-feature-no-cover{display:flex;align-items:center;gap:10px;min-height:64px;padding:10px;border:1px solid var(--profile-accent);background:var(--profile-bg);color:var(--profile-ink);border-radius:9px;text-align:left}
+.site .profile-feature-no-cover>span{flex:1;display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}
+.site .profile-inline-signature{position:relative;min-height:44px}
+.site .profile-inline-signature .profile-cover-signature{position:static;max-width:100%;margin-left:auto}
+.site .profile-editorial-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;align-items:start}
+.site .profile-editorial-tile{display:grid;gap:6px;min-width:0;padding:0 0 5px;color:var(--profile-ink);background:var(--profile-bg);border:0;text-align:left}
+.site .profile-editorial-tile-art{position:relative;display:grid;place-items:center;aspect-ratio:4/5;overflow:hidden;border-radius:10px;background:color-mix(in srgb,var(--profile-ink) 7%,var(--profile-bg))}
+.site .profile-editorial-tile:nth-child(2n) .profile-editorial-tile-art{aspect-ratio:1}
+.site .profile-editorial-tile-art>img{width:100%;height:100%;object-fit:cover}
+.site .profile-editorial-tile-art>img[src$=".svg"]{object-fit:contain}
+.site .profile-editorial-tile-label{position:absolute;bottom:6px;left:6px;right:auto;max-width:calc(100% - 12px);padding:3px 6px;color:#fff;background:#191919b8;border-radius:4px;font-size:9px}
+.site .profile-editorial-tile>strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;font-weight:500;line-height:1.35;overflow-wrap:anywhere}
+@media(max-width:380px){.site .studio-full[data-presentation=Magazine] .profile-identity-row{gap:5px}.site .studio-full[data-presentation=Magazine] .profile-identity-row .profile-avatar{width:45px;height:45px}.site .studio-full[data-presentation=Magazine] .profile-name h2{font-size:15px}.site .studio-full[data-presentation=Magazine] .profile-name small{font-size:10px}}
+@media(max-width:335px){.site .studio-full[data-presentation=Magazine] .profile-identity-row{display:grid;grid-template-columns:48px minmax(0,1fr)}.site .studio-full[data-presentation=Magazine] .profile-quick-actions{grid-column:2;justify-self:end}}
+@media(min-width:720px){.site .studio-full[data-presentation=Magazine] .profile-identity-row .profile-avatar{width:80px;height:80px}.site .profile-editorial-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}.site .profile-editorial-feature{padding-left:24px}}
+
+/* v0.19.28 — match the approved clean Magazine composition, without tag chips. */
+.site .studio-full[data-presentation=Magazine]{background:var(--profile-bg);color:var(--profile-ink);row-gap:9px}
+.site .studio-full[data-presentation=Magazine] .profile-identity-row{margin-block:2px 3px}
+.site .studio-full[data-presentation=Magazine] .profile-name small{color:var(--profile-accent)}
+.site .profile-cover-visual{position:relative}
+.site .studio-full[data-presentation=Classic] .profile-cover-composition[data-has-cover=false] .profile-cover-visual{min-height:106px}
+.site .studio-full[data-presentation=Magazine] .profile-cover-composition{border-radius:12px;overflow:hidden;margin:0}
+.site .studio-full[data-presentation=Magazine] .profile-cover-composition[data-featured=true]{background:#383027}
+.site .studio-full[data-presentation=Magazine] .profile-cover-composition[data-featured=true] .profile-cover-media{border-radius:12px 12px 0 0}
+.site .studio-full[data-presentation=Magazine] .profile-editorial-feature{
+  position:relative;inset:auto;display:grid;gap:4px;justify-content:start;align-items:start;
+  padding:12px 14px 10px;background:#383027;color:#fff;border-radius:0 0 12px 12px;pointer-events:auto;overflow:visible
+}
+.site .studio-full[data-presentation=Magazine] .profile-editorial-feature>small{color:#e6c9b9;font-size:10px;letter-spacing:.07em}
+.site .studio-full[data-presentation=Magazine] .profile-editorial-feature>h3{font-size:clamp(21px,6vw,34px);line-height:1.15;font-weight:600}
+.site .studio-full[data-presentation=Magazine] .profile-editorial-feature>button{justify-self:start;min-height:44px;background:transparent;border:0;padding:4px 0;color:#f1e6d8;font-size:12px}
+.site .studio-full[data-presentation=Magazine] .profile-summary-row{padding-block:6px}
+.site .studio-full[data-presentation=Magazine] .profile-bio{font-style:italic;font-weight:500}
+.site .studio-full[data-presentation=Magazine] .profile-tab-panel{margin-top:0;gap:10px}
+.site .profile-editorial-gallery{display:block;columns:2;column-gap:8px}
+.site .profile-editorial-gallery>.profile-editorial-tile{display:inline-grid;vertical-align:top;break-inside:avoid;width:100%;margin:0 0 8px;padding:0 0 3px;gap:5px}
+.site .profile-editorial-tile-art{border-radius:10px}
+.site .profile-editorial-tile>strong{font-size:11px}
+@media(min-width:720px){.site .profile-editorial-gallery{columns:3;column-gap:10px}}
+
+/* v0.19.29 — Archive presentation, cover-first photo grid from the approved reference. */
+.site .studio-full[data-presentation=Archive]{background:var(--profile-bg);color:var(--profile-ink);row-gap:10px}
+.site .studio-full[data-presentation=Archive] .profile-cover-composition{margin:0;border-radius:9px;overflow:hidden}
+.site .studio-full[data-presentation=Archive] .profile-cover-media{aspect-ratio:3.5/1;min-height:100px;outline:0;border-radius:9px}
+.site .studio-full[data-presentation=Archive] .profile-cover-composition .profile-cover-signature{max-width:44%;bottom:8px;right:8px;border-radius:5px}
+.site .studio-full[data-presentation=Archive] .profile-identity-row{gap:9px;align-items:center;min-width:0;margin:0}
+.site .studio-full[data-presentation=Archive] .profile-identity-row>.profile-avatar-wrap{flex:0 0 auto;align-self:center}
+.site .studio-full[data-presentation=Archive] .profile-identity-row .profile-avatar{width:clamp(48px,16vw,78px);height:clamp(48px,16vw,78px);border:1px solid color-mix(in srgb,var(--profile-ink) 14%,transparent)}
+.site .studio-full[data-presentation=Archive] .profile-name h2{font-size:clamp(16px,4.5vw,25px);line-height:1.13}
+.site .studio-full[data-presentation=Archive] .profile-name small{font-size:11px;color:var(--profile-accent)}
+.site .profile-archive-description{display:grid;gap:6px;padding:3px 1px 4px}
+.site .profile-archive-description .profile-archive-bio{display:block;min-height:0;margin:0;padding:0;text-align:left;font-size:clamp(13px,3.6vw,17px);line-height:1.45;font-weight:400;border:0;background:transparent;color:var(--profile-ink);white-space:pre-wrap;overflow-wrap:anywhere}
+.site .profile-archive-links{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;line-height:1.35}
+.site .profile-archive-links>span,.site .profile-archive-links>a{display:inline-flex;align-items:center;gap:5px;min-height:32px;overflow-wrap:anywhere;max-width:100%}
+.site .profile-archive-links>span+a{border-left:1px solid color-mix(in srgb,var(--profile-ink) 25%,transparent);padding-left:10px}
+.site .profile-archive-links>a{color:var(--profile-ink);text-decoration:underline;text-underline-offset:3px}
+.site .studio-full[data-presentation=Archive] .profile-tab-panel{margin-top:0;gap:10px}
+.site .studio-full[data-presentation=Archive] .profile-editorial-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;overflow:hidden;border-radius:8px;columns:auto}
+.site .studio-full[data-presentation=Archive] .profile-editorial-gallery>.profile-editorial-tile{position:relative;display:block;width:100%;margin:0;padding:0;min-height:0;border:0;border-radius:0;background:var(--profile-bg)}
+.site .studio-full[data-presentation=Archive] .profile-editorial-tile-art{aspect-ratio:1;border-radius:0}
+.site .studio-full[data-presentation=Archive] .profile-editorial-tile-art>img{object-fit:cover}
+.site .studio-full[data-presentation=Archive] .profile-editorial-tile-art>img[src$=".svg"]{object-fit:contain}
+.site .studio-full[data-presentation=Archive] .profile-editorial-tile[data-visual=true]>strong{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.site .studio-full[data-presentation=Archive] .profile-editorial-tile-label:not([data-sponsored=true]){display:none}
+.site .studio-full[data-presentation=Archive] .profile-editorial-tile[data-visual=false] .profile-editorial-tile-art{aspect-ratio:1}
+.site .studio-full[data-presentation=Archive] .profile-editorial-tile[data-visual=false]>strong{position:absolute;inset:auto 5px 5px;font-size:10px}
+@media(max-width:380px){.site .studio-full[data-presentation=Archive] .profile-identity-row{gap:5px}.site .studio-full[data-presentation=Archive] .profile-name h2{font-size:15px}.site .studio-full[data-presentation=Archive] .profile-name small{font-size:10px}.site .studio-full[data-presentation=Archive] .profile-identity-row .profile-avatar{width:48px;height:48px}}
+@media(max-width:335px){.site .studio-full[data-presentation=Archive] .profile-identity-row{display:grid;grid-template-columns:48px minmax(0,1fr)}.site .studio-full[data-presentation=Archive] .profile-quick-actions{grid-column:2;justify-self:end}}
+@media(min-width:720px){.site .studio-full[data-presentation=Archive] .profile-cover-media{max-height:260px}.site .studio-full[data-presentation=Archive] .profile-editorial-gallery{gap:4px}}

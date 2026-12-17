@@ -1,0 +1,73 @@
+/* Profile photo is separate from the personal signature. */
+.site .profile-avatar-wrap{position:relative;flex:0 0 auto;align-self:center}
+.site .studio-full .profile-avatar{width:76px;height:76px;display:grid;place-items:center;padding:0;overflow:hidden;background:var(--profile-bg);color:var(--profile-ink);border:1px solid var(--profile-accent);touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.site .profile-avatar img{width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.site .profile-avatar-edit{position:absolute;right:-8px;bottom:-8px;width:44px;height:44px;padding:8px;display:grid;place-items:center;border:0;background:transparent;color:var(--profile-ink)}
+.site .profile-avatar-edit svg{box-sizing:content-box;padding:6px;border-radius:50%;background:var(--profile-bg);border:1px solid var(--profile-accent)}
+.site .profile-avatar-edit:focus-visible{outline:2px solid var(--profile-ink);outline-offset:2px}
+.site .studio-full .studio-identity{gap:18px}
+.site .profile-signature{display:flex;align-items:center;gap:10px;min-width:0;padding:8px 2px;background:none;border:0;border-radius:0;color:var(--profile-ink);text-align:left}
+.site .profile-signature>svg{flex-shrink:0;color:var(--profile-ink)}
+.site .profile-signature>span{display:grid;gap:2px;min-width:0;border-left:1px solid var(--profile-accent);padding-left:10px}
+.site .profile-signature strong{font-family:inherit;font-size:18px;font-weight:600;letter-spacing:-.045em;line-height:1.15;overflow-wrap:anywhere;color:var(--profile-ink)}
+.site .profile-signature[data-font=Serif] strong{font-style:italic}
+.site .profile-signature small{font-family:inherit;color:var(--profile-ink);font-size:11px;line-height:1.3;overflow-wrap:anywhere}
+.site button.profile-signature{width:100%;min-height:44px}
+.site .profile-signature .signature-edit-icon{margin-left:auto;opacity:.65}
+.site .profile-photo-editor{display:grid;gap:12px;justify-items:center;padding:18px 0}
+.site .profile-photo-editor h3,.site .profile-photo-editor p{margin:0;text-align:center}
+.site .profile-photo-editor>button{width:min(100%,340px);min-height:46px;justify-content:center}
+.site .profile-photo-editor>small{max-width:340px;text-align:center}
+.site .profile-photo-preview{width:154px;height:154px;overflow:hidden;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--soft)}
+.site .profile-photo-preview img{width:100%;height:100%;object-fit:cover}
+.site .profile-photo-view{display:grid;gap:12px;justify-items:center;min-height:60dvh;align-content:center}
+.site .profile-photo-view>img{display:block;max-width:100%;max-height:70dvh;width:auto;height:auto;object-fit:contain;border-radius:4px}
+.site .profile-photo-view p{margin:0}
+.site .profile-photo-view>button{min-height:44px}
+@media(min-width:720px){.site .studio-full .profile-avatar{width:92px;height:92px}}
+
+/* Portrait belongs to the cover. Signature is a discreet editorial imprint. */
+.site .profile-cover-composition{position:relative;min-height:142px;isolation:isolate}
+.site .profile-cover-composition .studio-cover{height:clamp(142px,26vw,210px);min-height:0}
+.site .profile-cover-composition .studio-cover svg{height:100%}
+.site .profile-cover-composition .studio-cover>span{display:none}
+.site .profile-cover-composition .profile-avatar-wrap{position:absolute;top:12px;left:12px;z-index:2}
+.site .profile-cover-composition .profile-avatar{width:86px;height:86px;border:3px solid var(--profile-bg);box-shadow:0 2px 10px #0003;position:relative}
+.site .profile-cover-composition[data-has-cover=false]{min-height:106px}
+.site .profile-cover-composition[data-has-cover=false] .profile-avatar-wrap{left:0;top:4px}
+.site .profile-cover-signature{position:absolute;bottom:8px;right:8px;max-width:calc(100% - 112px);display:flex;gap:6px;align-items:center;justify-content:flex-end;padding:6px 8px;color:var(--profile-ink);background:var(--profile-bg);border:0;min-height:32px;font-size:12px;line-height:1.25;text-align:right;border-radius:0}
+.site button.profile-cover-signature{min-height:44px}
+.site .profile-cover-signature svg{flex-shrink:0}
+.site .profile-cover-signature span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.site .profile-cover-signature[data-font=Serif]{font-style:italic;font-size:14px}
+.site .profile-avatar .avatar-cropped-image,.site .avatar-crop-stage .avatar-cropped-image{position:absolute;max-width:none;max-height:none;object-fit:fill;pointer-events:none;user-select:none}
+.site .avatar-crop-editor{width:min(100%,340px);display:grid;gap:10px;justify-items:center}
+.site .avatar-crop-stage{position:relative;width:min(100%,260px);aspect-ratio:1;overflow:hidden;touch-action:none;cursor:grab;user-select:none;border-radius:8px;background:var(--soft)}
+.site .avatar-crop-stage:active{cursor:grabbing}
+.site .avatar-crop-mask{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 150px #0009,inset 0 0 0 1px #fff9;pointer-events:none}
+.site .avatar-crop-controls{display:flex;width:100%;align-items:center;gap:12px}
+.site .avatar-crop-controls label{display:grid;flex:1;gap:4px;margin:0;font-size:12px}
+.site .avatar-crop-controls input{width:100%;padding:0;accent-color:var(--ink)}
+.site .avatar-crop-controls button{min-width:44px;min-height:44px}
+@media(min-width:720px){.site .profile-cover-composition .profile-avatar{width:108px;height:108px}.site .profile-cover-composition .profile-avatar-wrap{top:16px;left:16px}.site .profile-cover-signature{max-width:calc(100% - 145px);font-size:14px}}
+
+/* Consistent 5:2 cover framing, independent portrait and signature. */
+.site .profile-cover-composition[data-has-cover=true]{min-height:0}
+.site .profile-cover-media{position:relative;aspect-ratio:5/2;width:100%;overflow:hidden;background:var(--profile-bg);outline:1px solid var(--profile-accent)}
+.site .profile-cover-media .studio-cover{height:100%;min-height:0;border:0}
+.site .profile-cover-media .studio-cover svg{height:100%}
+.site .profile-cover-media .avatar-cropped-image{position:absolute;max-width:none;max-height:none;object-fit:fill;pointer-events:none;user-select:none}
+.site .profile-cover-media .profile-cover-hit{position:absolute;inset:0;width:100%;height:100%;min-height:0;background:none;border:0;border-radius:0;padding:0;touch-action:pan-y;user-select:none;-webkit-touch-callout:none}
+.site .profile-cover-hit:focus-visible{outline:2px solid var(--profile-ink);outline-offset:-4px}
+.site .profile-cover-media .profile-cover-edit{position:absolute;top:5px;right:5px;width:44px;height:44px;min-height:44px;display:grid;place-items:center;background:transparent;border:0;padding:6px;z-index:1;color:var(--profile-ink)}
+.site .profile-cover-edit svg{box-sizing:content-box;padding:6px;background:var(--profile-bg);border:1px solid var(--profile-accent);border-radius:50%}
+.site .profile-cover-composition .profile-cover-signature{z-index:3}
+.site .profile-photo-editor[data-cover=true] .profile-photo-preview{width:min(100%,480px);height:auto;aspect-ratio:5/2;border-radius:6px}
+.site .avatar-crop-editor[data-cover=true]{width:min(100%,600px)}
+.site .avatar-crop-editor[data-cover=true] .avatar-crop-stage{width:100%;aspect-ratio:5/2}
+.site .cover-crop-guides{position:absolute;inset:0;pointer-events:none;border:1px solid #fff9;background:linear-gradient(to right,transparent 33%,#fff5 33%,#fff5 33.3%,transparent 33.3%,transparent 66%,#fff5 66%,#fff5 66.3%,transparent 66.3%),linear-gradient(to bottom,transparent 33%,#fff5 33%,#fff5 33.7%,transparent 33.7%,transparent 66%,#fff5 66%,#fff5 66.7%,transparent 66.7%)}
+@media(max-width:360px){.site .profile-cover-composition .profile-avatar{width:76px;height:76px}.site .profile-cover-composition .profile-avatar-wrap{top:7px;left:7px}}
+
+/* Signature artwork uses the same crop controls with its selected frame shape. */
+.site .avatar-crop-editor[data-cover=false][data-frame=Square] .avatar-crop-mask{border-radius:0}
+.site .avatar-crop-editor[data-cover=false][data-frame=Soft] .avatar-crop-mask{border-radius:15%}

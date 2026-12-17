@@ -1,0 +1,60 @@
+/* v0.3: mobile interaction and catalogue refinements */
+.site{--soft:color-mix(in srgb,var(--panel) 88%,var(--ink));--muted:color-mix(in srgb,var(--ink) 78%,var(--bg));}
+.site button{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.site header{position:relative;z-index:4;padding:12px 16px}
+.site header div button{border:0;background:transparent;min-width:44px}
+.site .brand{justify-content:flex-start}
+.site .tabs{scrollbar-width:none;gap:6px}
+.site .tabs button{flex:1 0 auto;min-height:44px}
+.site #catalog{scroll-margin-top:12px}
+.site .heading h2{min-width:0;overflow-wrap:anywhere}
+.site .heading>button{flex-shrink:0;font-size:12px}
+.site .search{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);border-radius:var(--radius);padding:0 12px}
+.site .search input{border:0;background:transparent;flex:1;min-width:0;padding:10px 0;font-size:16px}
+.site .search button{border:0;padding:0;background:transparent;min-width:44px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.site .quick-filters{display:flex;gap:6px;overflow:auto;padding:2px 0 8px;scrollbar-width:none}
+.site .quick-filters button{white-space:nowrap;font-size:12px}
+.site .grid{gap:12px;align-items:stretch}
+.site .product{display:flex;flex-direction:column}
+.site .frame{flex-shrink:0}
+.site .photo{display:block}
+.site .heart{border-radius:50%;min-height:44px;box-shadow:0 1px 8px #0001}
+.site .info{flex:1;display:flex;flex-direction:column;align-items:stretch;padding:10px}
+.site .info .plain,.site .info .seller{justify-content:flex-start;text-align:left}
+.site .info .plain{min-height:42px;align-items:flex-start}
+.site .info .seller{min-height:32px;overflow-wrap:anywhere}
+.site .listing-type{font-size:9px;letter-spacing:.08em}
+.site .item-meta{font-size:11px;color:var(--muted)}
+.site .info .action,.site .info .bid{margin-top:auto;min-height:44px}
+.site .bottom button{display:flex;flex-direction:column;gap:3px;min-width:50px}
+.site .bottom svg{width:22px;height:22px;stroke-width:1.7}
+.site .bottom button[aria-current=page]{color:var(--ink);background:var(--soft)}
+.site .stores{grid-template-columns:1fr}
+.site .stores button{display:flex;flex-direction:column;align-items:stretch;padding:0;overflow:hidden;gap:0}
+.site .store-art{aspect-ratio:2/1;position:relative;background:var(--soft)}
+.site .store-art img{object-fit:cover}
+.site .store-art span{position:absolute;bottom:8px;left:12px;background:var(--panel);padding:8px;border-radius:50%}
+.site .store-copy{display:grid;gap:8px;padding:16px}
+.site .store-copy strong{font-family:var(--display-font);font-size:24px}
+.site .store-copy small:last-child{display:flex;justify-content:space-between}
+.site dialog{padding:18px;overscroll-behavior:contain}
+.site dialog .heading{position:sticky;top:0;background:var(--panel);z-index:2}
+.site dialog .heading h2{margin:12px 0}
+.site dialog[data-sheet=filters]{max-height:92dvh}
+.site .filter-content fieldset{border:0;border-bottom:1px solid var(--line);padding:14px 0;margin:0;min-width:0}
+.site .filter-content legend{font-weight:750;padding:0;font-size:14px}
+.site .chips{display:flex;flex-wrap:wrap;gap:7px}
+.site .chips button{font-size:13px}
+.site .price-inputs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.site .price-inputs input{width:100%;font-size:16px}
+.site input[type=range]{width:100%;accent-color:var(--accent)}
+.site .check-row{display:flex;align-items:center;gap:9px}
+.site input[type=checkbox]{width:20px;height:20px;min-height:20px;accent-color:var(--accent)}
+.site .color-dot{width:13px;height:13px;border-radius:50%;border:1px solid #888}
+.site .filter-footer{position:sticky;bottom:-18px;display:flex;gap:10px;padding:12px 0 max(12px,env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--line)}
+.site .filter-footer .accent{flex:1;align-self:stretch}
+.site .detail-price{font-size:28px;font-weight:800}
+.site .environment{z-index:2}
+@media(max-width:380px){.site .heading{gap:5px}.site .heading>button{padding:6px}.site .info{padding:8px}.site .info .action,.site .info .bid{font-size:11px}.site .hero-copy{padding:18px}}
+@media(min-width:720px){.site .stores{grid-template-columns:repeat(3,minmax(0,1fr))}.site .grid{gap:18px}.site .info{padding:14px}.site .hero{height:500px}.site .search{max-width:560px}.site dialog[data-sheet=filters]{max-height:88dvh}.site .bottom{border-radius:var(--radius)}}

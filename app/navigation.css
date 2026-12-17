@@ -1,0 +1,51 @@
+/* v0.18: stacked modal navigation and full viewport profiles */
+.site #sheet .sheet-content[hidden]{display:none!important}
+.site #sheet .sheet-nav{position:sticky;top:0;z-index:10;background:var(--panel);padding:5px 0 10px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.site #sheet .sheet-nav h2{font-size:clamp(17px,4.5vw,24px);margin:0;flex:1;min-width:0;overflow-wrap:anywhere}
+.site #sheet .sheet-back{display:grid;place-items:center;min-width:44px;padding:8px}
+.site #sheet[data-fullscreen=true]{position:fixed;inset:0;margin:0;width:100%;max-width:none;height:100dvh;max-height:100dvh;border:0;border-radius:0;padding:0 max(16px,calc((100vw - 900px)/2)) calc(20px + env(safe-area-inset-bottom));overscroll-behavior:contain;touch-action:pan-y}
+.site #sheet[data-fullscreen=true] .sheet-grip{display:none}
+.site #sheet[data-fullscreen=true] .sheet-nav{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:12px}
+.site #sheet[data-fullscreen=true][open]:not([data-phase=closing]){animation:profile-enter var(--motion-enter) var(--motion-ease) both}
+.site #sheet[data-fullscreen=true][data-phase=closing]{animation:profile-exit var(--motion-exit) ease-in both}
+@keyframes profile-enter{from{opacity:.6;transform:translateX(20px)}to{opacity:1;transform:none}}
+@keyframes profile-exit{from{opacity:1;transform:none}to{opacity:0;transform:translateX(20px)}}
+.site[data-effects=Minimal] #sheet[data-fullscreen=true][open]{animation:veil-in 140ms ease both}
+.site[data-effects=Minimal] #sheet[data-fullscreen=true][data-phase=closing]{animation:veil-out 110ms ease both}
+.site #sheet[data-fullscreen=true] .community-cover{min-height:clamp(150px,30vw,260px)}
+.site #sheet[data-fullscreen=true] .community-pieces{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:760px){.site #sheet[data-fullscreen=true] .community-pieces{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Shared marketplace navigation in all profile presentations. Personal colors and
+   fonts remain on profile content, not on the application navigation. */
+.site .tabs.profile-tabs{position:sticky;top:0;z-index:2;padding:4px 0;background:var(--bg);font-family:var(--body-font);color:var(--ink);border:0;min-width:0;gap:6px;scroll-padding-inline:3px}
+.site .tabs.profile-tabs button{flex:1 0 auto;min-width:0;padding-inline:6px;font-size:clamp(11px,3.4vw,14px)}
+.site .marketplace-content[hidden],.site .profile-page[hidden],.site .profile-page .sheet-content[hidden]{display:none!important}
+.site .profile-page{max-width:900px;margin-inline:auto;padding:0 16px 12px;min-width:0}
+.site .profile-page-heading{display:flex;align-items:center;gap:8px;margin-bottom:12px;color:var(--ink)}
+.site .profile-page-heading h1{font-size:clamp(20px,5vw,30px);line-height:1.2;margin:0;outline:none}
+.site .profile-page-back{display:grid;place-items:center;min-width:44px;min-height:44px;padding:8px}
+
+/* Profile editors own their single toolbar; no duplicate sheet title/back/close row. */
+.site #sheet .profile-editor-heading{gap:8px;align-items:center;padding: max(12px,env(safe-area-inset-top)) 0 8px;z-index:5}
+.site #sheet .profile-editor-heading h3{flex:1;min-width:0;margin:0;font-size:clamp(14px,3.8vw,20px);overflow-wrap:anywhere}
+.site .profile-editor-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.site .profile-editor-actions button{display:flex;align-items:center;justify-content:center;height:44px;min-height:44px;gap:5px;white-space:nowrap}
+.site .profile-editor-preview{font-size:12px;padding:0 8px}
+.site .profile-editor-close{width:44px;min-width:44px;padding:0}
+.site #sheet .profile-editor-discard{position:fixed;inset:0;margin:auto;width:min(360px,calc(100% - 32px));max-height:calc(100dvh - 32px);padding:18px;border-radius:var(--radius);border:1px solid var(--line);background:var(--panel);color:var(--ink);overflow:auto}
+.site #sheet .profile-editor-discard::backdrop{background:#0008}
+.site .profile-editor-discard-content{display:grid;gap:10px}
+.site .profile-editor-discard-content h3,.site .profile-editor-discard-content p{margin:0}
+.site .profile-editor-discard-content button{min-height:44px}
+.site .profile-editor-discard-action{background:var(--bid);color:#fff;border-color:var(--bid)}
+@media(max-width:350px){.site .profile-editor-preview{padding-inline:6px;font-size:11px}.site .profile-editor-actions{gap:8px}}
+
+/* Photo editors use the same full-screen toolbar and retain their centered crop controls. */
+.site #sheet .profile-photo-editor-shell .profile-photo-editor{padding-top:8px}
+
+/* Read-only photo viewers close just their own frame, with no duplicate header. */
+.site #sheet .profile-photo-view-heading{justify-content:flex-end}
+
+/* One consistent close control for ordinary nested sheets. */
+.site #sheet .sheet-nav .sheet-close{display:grid;place-items:center;flex:0 0 44px;width:44px;min-width:44px;height:44px;min-height:44px;padding:0}

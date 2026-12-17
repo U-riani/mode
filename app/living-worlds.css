@@ -1,0 +1,38 @@
+/* v0.10 Living Worlds — lightweight decorative layers; never intercept input */
+.site .living-atmosphere{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.site .living-atmosphere svg{position:static!important;width:100%!important;height:auto;opacity:1!important;display:block}
+.site .ambient-object{position:absolute;width:105px;right:0;top:26%;opacity:0;animation:ambient-visit 28s ease-in-out infinite;animation-delay:2s}
+@keyframes ambient-visit{0%,62%,100%{opacity:0;transform:translate(38px,14px) rotate(-8deg)}70%{opacity:.45;transform:translate(0,0) rotate(3deg)}84%{opacity:.35;transform:translate(-8px,-12px) rotate(-3deg)}94%{opacity:0;transform:translate(38px,-25px) rotate(10deg)}}
+.site .wagasa-flight{position:absolute;left:-20px;top:33%;width:105px;opacity:0;animation:wagasa-travel 26s ease-in-out infinite}
+@keyframes wagasa-travel{0%,55%,100%{opacity:0;transform:translateX(-150px) rotate(-24deg)}61%{opacity:.7;transform:translateX(-25px) rotate(-12deg)}69%,78%{opacity:.7;transform:translateX(5px) rotate(8deg)}90%{opacity:0;transform:translateX(-150px) rotate(28deg)}}
+.site .wagasa-canopy{transform-box:fill-box;transform-origin:center;animation:wagasa-bloom 26s ease-in-out infinite}
+@keyframes wagasa-bloom{0%,59%,100%{scale:.15 .85;rotate:-20deg}68%{scale:1;rotate:0deg}78%{scale:1;rotate:24deg}90%{scale:.2 .85;rotate:55deg}}
+.site .ambient-scan{position:absolute;left:5%;right:5%;height:1px;background:#65f5ff;box-shadow:0 0 8px #65f5ff;animation:ambient-scan 3s ease-in-out infinite}
+@keyframes ambient-scan{0%,100%{top:15%;opacity:0}50%{top:85%;opacity:1}}
+.site .editorial-ribbon{width:90px;right:-25px}.site .urban-sticker{left:-16px;right:auto;top:40%}.site .social-hearts{top:18%}
+.site .filter-signature{height:8px;overflow:hidden;margin:0 0 12px;pointer-events:none}
+.site .filter-signature svg{display:block;width:100%;height:100%}
+.site[data-theme=Japan] .filter-signature{height:84px;background:linear-gradient(transparent,#bd302a09);border-bottom:1px solid #bd302a35}
+.site .fuji-blossom{transform-box:fill-box;transform-origin:center;animation:fuji-bloom 550ms var(--motion-ease) both;animation-delay:var(--bloom-delay)}
+@keyframes fuji-bloom{from{opacity:0;scale:.1;rotate:-35deg}to{opacity:1;scale:1;rotate:0deg}}
+.site .fuji-mountain,.site .fuji-snow,.site .fuji-sun{animation:fuji-landscape 580ms ease both}
+@keyframes fuji-landscape{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+.site .signature-line{height:100%;display:flex;gap:5px;align-items:center}.site .signature-line i{height:2px;background:var(--accent);flex:1;transform-origin:left;animation:signature-draw 450ms ease both}.site .signature-line i:nth-child(2){animation-delay:60ms}.site .signature-line i:nth-child(3){animation-delay:120ms}
+@keyframes signature-draw{from{scale:0 1}to{scale:1 1}}
+.site[data-theme=Japan][data-effects=Immersive] dialog[open][data-sheet=filters]:not([data-phase=closing]):not([data-dragging=true]){animation:fuji-sheet 620ms cubic-bezier(.2,.7,.25,1) both;transform-origin:bottom center}
+@keyframes fuji-sheet{0%{opacity:0;transform:translateY(45px) scale(.88);clip-path:ellipse(16% 8% at 50% 100%)}65%{opacity:1;clip-path:ellipse(100% 100% at 50% 85%)}100%{opacity:1;transform:none;clip-path:ellipse(150% 150% at 50% 50%)}}
+.site[data-theme=Editorial][data-effects=Immersive] dialog[open][data-sheet=filters]:not([data-phase=closing]):not([data-dragging=true]){animation:silk-sheet 480ms var(--motion-ease) both}
+@keyframes silk-sheet{from{opacity:0;transform:translateY(22px);clip-path:inset(15% 0 0 0)}to{opacity:1;transform:none;clip-path:inset(0)}}
+.site[data-theme=Urban][data-effects=Immersive] dialog[open][data-sheet=filters]:not([data-phase=closing]):not([data-dragging=true]){animation:urban-sheet 300ms var(--motion-ease) both}
+@keyframes urban-sheet{from{opacity:0;transform:translateY(32px) skewY(-2deg)}to{opacity:1;transform:none}}
+.site[data-theme=Social][data-effects=Immersive] dialog[open][data-sheet=filters]:not([data-phase=closing]):not([data-dragging=true]){animation:social-sheet 400ms var(--motion-ease) both}
+@keyframes social-sheet{from{opacity:0;transform:translateY(20px) scale(.93)}to{opacity:1;transform:none}}
+.site[data-theme=Cyber][data-effects=Immersive] dialog[open][data-sheet=filters]:not([data-phase=closing]):not([data-dragging=true]){animation:cyber-in 330ms var(--motion-ease) both}
+.site .community-eyebrow{font-size:10px;letter-spacing:.18em;font-weight:750;color:var(--muted);margin-top:8px}
+.site[data-effects=Minimal] .living-atmosphere,.site[data-effects=Clean] .living-atmosphere{display:none}
+.site[data-effects=Minimal] .filter-signature *,.site[data-effects=Clean] .filter-signature *{animation:none!important}
+.site[data-effects=Clean] .filter-signature{display:none}
+.site:has(dialog[open]) .living-atmosphere *{animation-play-state:paused}
+@media(min-width:1000px){.site .ambient-object{width:170px}.site .wagasa-flight{width:155px}.site .editorial-ribbon{width:135px}}
+@media(max-width:600px){.site .ambient-object{width:64px}.site .wagasa-flight{width:75px;top:35%}.site .ambient-object{animation-duration:34s}}
+@media(prefers-reduced-motion:reduce){.site .living-atmosphere{display:none}.site .filter-signature *{animation:none!important}}
