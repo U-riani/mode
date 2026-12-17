@@ -40,3 +40,6 @@
 .site .profile-editor-discard-content button{min-height:44px}
 .site .profile-editor-discard-action{background:var(--bid);color:#fff;border-color:var(--bid)}
 @media(max-width:350px){.site .profile-editor-preview{padding-inline:6px;font-size:11px}.site .profile-editor-actions{gap:8px}}
+
+/* Photo editors use the same full-screen toolbar and retain their centered crop controls. */
+.site #sheet .profile-photo-editor-shell .profile-photo-editor{padding-top:8px}
