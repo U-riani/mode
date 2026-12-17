@@ -67,3 +67,7 @@
 .site .avatar-crop-editor[data-cover=true] .avatar-crop-stage{width:100%;aspect-ratio:5/2}
 .site .cover-crop-guides{position:absolute;inset:0;pointer-events:none;border:1px solid #fff9;background:linear-gradient(to right,transparent 33%,#fff5 33%,#fff5 33.3%,transparent 33.3%,transparent 66%,#fff5 66%,#fff5 66.3%,transparent 66.3%),linear-gradient(to bottom,transparent 33%,#fff5 33%,#fff5 33.7%,transparent 33.7%,transparent 66%,#fff5 66%,#fff5 66.7%,transparent 66.7%)}
 @media(max-width:360px){.site .profile-cover-composition .profile-avatar{width:76px;height:76px}.site .profile-cover-composition .profile-avatar-wrap{top:7px;left:7px}}
+
+/* Signature artwork uses the same crop controls with its selected frame shape. */
+.site .avatar-crop-editor[data-cover=false][data-frame=Square] .avatar-crop-mask{border-radius:0}
+.site .avatar-crop-editor[data-cover=false][data-frame=Soft] .avatar-crop-mask{border-radius:15%}
