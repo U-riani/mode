@@ -43,3 +43,6 @@
 
 /* Photo editors use the same full-screen toolbar and retain their centered crop controls. */
 .site #sheet .profile-photo-editor-shell .profile-photo-editor{padding-top:8px}
+
+/* Read-only photo viewers close just their own frame, with no duplicate header. */
+.site #sheet .profile-photo-view-heading{justify-content:flex-end}
