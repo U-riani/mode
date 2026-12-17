@@ -2,6 +2,7 @@
 import {useState,useEffect,type Ref} from 'react';
 import {useProfileEditorClose,type ProfileEditorHandle} from './profile-editor-close';
 import Image from 'next/image';
+import {demoShowcase} from './demo-data';
 import {ArrowUpRight,Eye,EyeOff,Clock3,Plus,Trash2,ArrowUp,ArrowDown,ShoppingBag} from 'lucide-react';
 type Piece={id:number;name:string;art:string;price:number;store:string;method:string};
 type Visibility='public'|'hidden'|'scheduled';
@@ -10,7 +11,7 @@ export const initialShowcase:ShowcaseEntry[]=[
 {id:'a-pick',owner:'alexstudio',kind:'pick',title:'My archive finds',items:[2,4],visibility:'public',position:0,disclosure:'personal'},
 {id:'a-brand',owner:'alexstudio',kind:'brand',title:'SOLE Archive',brand:'SOLE Archive',items:[],visibility:'public',position:1,disclosure:'sponsored'},
 {id:'a-look',owner:'alexstudio',kind:'look',title:'Tokyo Layers',items:[1,2,4],visibility:'public',position:2,disclosure:'personal'},
-{id:'u-look',owner:'undrgrnd',kind:'look',title:'Underground uniform',items:[3,2],visibility:'public',position:0,disclosure:'personal'}
+{id:'u-look',owner:'undrgrnd',kind:'look',title:'Underground uniform',items:[3,2],visibility:'public',position:0,disclosure:'personal'},...demoShowcase
 ];
 function visible(e:ShowcaseEntry,now:number){return e.visibility==='public'||(e.visibility==='scheduled'&&!!e.publishAt&&now>=e.publishAt)}
 const disclosure=(e:ShowcaseEntry)=>e.disclosure==='personal'?'Personal selection':e.disclosure==='affiliate'?'Affiliate example · no tracking':'Sponsored example · fictional';

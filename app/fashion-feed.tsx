@@ -2,6 +2,7 @@
 import {useState,type Ref} from 'react';
 import {useProfileEditorClose,type ProfileEditorHandle} from './profile-editor-close';
 import Image from 'next/image';
+import {demoFashionPosts} from './demo-data';
 import {Heart,Bookmark,MessageCircle,ShoppingBag,PlusCircle,ArrowUpRight,UserRound,Sparkles,Send} from 'lucide-react';
 type Piece={id:number;name:string;price:number;art:string;seller:string;method:string};
 export type FashionPost={id:string;author:string;caption:string;tags:string[];items:number[];likes:number;fresh?:boolean;sponsored?:boolean};
@@ -9,7 +10,7 @@ export const initialPosts:FashionPost[]=[
 {id:'archive',author:'alexstudio',caption:'Quiet rebellion. A vintage leather jacket and retro sneakers — two pieces that make a city uniform feel personal.',tags:['Streetwear','Vintage'],items:[1,2],likes:128},
 {id:'layers',author:'undrgrnd',caption:'First drop: relaxed layers, oversized shapes and a little individuality. Start with a hoodie and make it yours.',tags:['Oversized','New Faces'],items:[3],likes:24,fresh:true},
 {id:'everyday',author:'atelier',caption:'Everyday objects, considered design. A shoulder bag that works with almost everything.',tags:['Minimalism','Accessories'],items:[4],likes:61},
-{id:'collector',author:'sneaklab',caption:'Collector edit: a retro pair for your rotation. Explore the auction if it matches your style.',tags:['Sneakers','Archive'],items:[2],likes:47}
+{id:'collector',author:'sneaklab',caption:'Collector edit: a retro pair for your rotation. Explore the auction if it matches your style.',tags:['Sneakers','Archive'],items:[2],likes:47},...demoFashionPosts
 ];
 function PostCard({post,products,liked,saved,followed,comments,onLike,onSave,onComment,onFollow,onProduct,onProfile}:{post:FashionPost;products:Piece[];liked:boolean;saved:boolean;followed:boolean;comments:string[];onLike:()=>void;onSave:()=>void;onComment:(text:string)=>void;onFollow:()=>void;onProduct:(id:number)=>void;onProfile:(name:string)=>void}){
 const [expanded,setExpanded]=useState(false),[draft,setDraft]=useState('');

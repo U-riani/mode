@@ -1,8 +1,9 @@
+import {demoProductTags} from './demo-data';
 import type {FashionPost} from './fashion-feed';
 import type {ShowcaseEntry} from './showcase';
 export type DiscoveryPiece={id:number;name:string;art:string;price:number;method:string;seller:string;store:string};
 export type Signal={source:string;activity:string;actor?:string;label:string};
-export const productTags:Record<number,string[]>={1:['Streetwear','Vintage','Urban'],2:['Sneakers','Vintage','Urban'],3:['Streetwear','Oversized','Urban'],4:['Minimalism','Luxury','Accessories']};
+export const productTags:Record<number,string[]>={1:['Streetwear','Vintage','Urban'],2:['Sneakers','Vintage','Urban'],3:['Streetwear','Oversized','Urban'],4:['Minimalism','Luxury','Accessories'],...demoProductTags};
 export function publicShowcase(entries:ShowcaseEntry[],now:number){return entries.filter(e=>e.visibility==='public'||e.visibility==='scheduled'&&e.publishAt!==undefined&&now>=e.publishAt)}
 export function productSignals(item:DiscoveryPiece,posts:FashionPost[],entries:ShowcaseEntry[],now:number,following:string[],circle:string[]):Signal[]{
  const out:Signal[]=[{source:'mode. suggestions',activity:'Listed',actor:item.seller,label:'Marketplace listing'}];

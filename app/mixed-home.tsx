@@ -2,6 +2,7 @@
 import {useState,useRef,useEffect,type Ref} from 'react';
 import {useProfileEditorClose,type ProfileEditorHandle} from './profile-editor-close';
 import Image from 'next/image';
+import {demoPersonalPosts} from './demo-data';
 import {ShoppingBag,Sparkles,Users,SlidersHorizontal,ArrowUpRight,Heart,Gift,Camera,MessageCircle,Store} from 'lucide-react';
 import type {DiscoveryPiece} from './discovery-engine';
 import {balancedOrder} from './discovery-engine';
@@ -11,7 +12,7 @@ import {publicShowcase} from './discovery-engine';
 export type HomeMode='For you'|'Shop'|'Social';
 export type PersonalPost={id:string;author:string;caption:string;image?:string;alt:string;visibility:'public'|'private'};
 export const defaultMix=[30,20,15,10,10,15];
-export const initialPersonal:PersonalPost[]=[{id:'coffee',author:'alexstudio',caption:'Slow mornings, a good coffee and a notebook full of ideas.',image:'/art/morning.svg',alt:'Illustration of a coffee cup and notebook',visibility:'public'},{id:'spring',author:'atelier',caption:'A little reminder to notice the beautiful things around us.',image:'/art/morning.svg',alt:'Illustrated still life',visibility:'public'}];
+export const initialPersonal:PersonalPost[]=[{id:'coffee',author:'alexstudio',caption:'Slow mornings, a good coffee and a notebook full of ideas.',image:'/art/morning.svg',alt:'Illustration of a coffee cup and notebook',visibility:'public'},{id:'spring',author:'atelier',caption:'A little reminder to notice the beautiful things around us.',image:'/art/morning.svg',alt:'Illustrated still life',visibility:'public'},...demoPersonalPosts];
 const labels=['Products & shopping','Personal posts','Fashion posts & looks','News & Gossips','Games & entertainment','Stores & creators'];
 const presets=[{name:'Balanced',values:defaultMix},{name:'Shopping',values:[75,5,5,0,0,15]},{name:'Social life',values:[10,50,20,5,5,10]},{name:'Entertainment',values:[10,20,15,20,30,5]}];
 export function changeMix(old:number[],i:number,value:number){const v=Math.max(0,Math.min(100,Math.round(value))),ids=old.map((_,j)=>j).filter(j=>j!==i),sum=ids.reduce((n,j)=>n+old[j],0),rest=100-v;const exact=ids.map(j=>rest*(sum?old[j]/sum:1/ids.length)),floor=exact.map(Math.floor);let spare=rest-floor.reduce((a,b)=>a+b,0);const rank=exact.map((x,k)=>({k,f:x-floor[k]})).sort((a,b)=>b.f-a.f);for(const x of rank){if(spare<=0)break;floor[x.k]++;spare--}const result=[...old];result[i]=v;ids.forEach((j,k)=>result[j]=floor[k]);return result}

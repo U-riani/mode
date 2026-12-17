@@ -1,6 +1,7 @@
 'use client';
 import {useState,useId,useEffect,useRef,type Ref,type ReactNode,type CSSProperties} from 'react';
 import Image from 'next/image';
+import {demoProfiles,demoConnections} from './demo-data';
 import {SectionNavigation} from './section-navigation';
 import {useProfileEditorClose,type ProfileEditorHandle} from './profile-editor-close';
 import {ArrowUp,ArrowDown,Eye,EyeOff,Sparkles,Clock,Copy,Trash2,RotateCcw,UserRound,Check,Heart,MessageCircle,ShieldCheck,Pin,Settings2,Star,Pencil,Share2,UserPlus,ArrowUpRight,Images,MapPin,Link2,X} from 'lucide-react';
@@ -25,8 +26,8 @@ const profileTabs=['Overview','Shop','Style','Social','About'] as const;
 type ProfileTab=typeof profileTabs[number];
 const canShow=(d:ProfileDesign,id:Section)=>d.sections.find(s=>s.id===id)?.show!==false;
 export function sampleProfileDesign(owner:string):ProfileDesign{
-const preset=owner==='alexstudio'?'Japan':owner==='sneaklab'?'Cyber':owner==='undrgrnd'?'Urban':'Editorial';
-return {...defaultDesign,presentation:'Archive',highlights:owner==='alexstudio'?['entry:a-look','entry:a-pick','post:archive','personal:coffee']:undefined,preset,accent:palettes[preset][2],font:preset==='Japan'||preset==='Editorial'?'Serif':'Bold',name:owner,bio:owner==='alexstudio'?'Vintage soul. Modern vision.':owner==='sneaklab'?'Every pair tells a story.':owner==='undrgrnd'?'No permission needed.':'Everyday objects, considered design.'};
+const {avatarPhoto,coverPhoto,...fixture}=demoProfiles[owner]||{};const preset=fixture.preset||'Editorial';
+return {...defaultDesign,presentation:'Archive',highlights:owner==='alexstudio'?['entry:a-look','entry:a-pick','post:archive','personal:coffee']:undefined,preset,accent:palettes[preset][2],font:preset==='Japan'||preset==='Editorial'?'Serif':'Bold',name:owner,bio:'Everyday objects, considered design.',...fixture};
 }
 function profileContent(d:ProfileDesign,c:Content,owner:string){
 const entries=publicShowcase(c.entries,c.now).filter(e=>e.owner===owner&&canShow(d,({pick:'picks',brand:'brands',look:'looks'} as const)[e.kind])).sort((a,b)=>a.position-b.position);
@@ -40,7 +41,7 @@ const {entries,posts,personal,items}=profileContent(d,c,owner);
 return [...entries.map(e=>({key:'entry:'+e.id,label:e.title,type:e.kind==='look'?'Lookbook':e.kind==='brand'?'Brand':'Pick',art:c.products.find(p=>p.id===e.items[0])?.art,photo:undefined,alt:undefined,id:e.items[0],brand:e.brand,tab:'Style' as ProfileTab})),...items.map(p=>({key:'product:'+p.id,label:p.name,type:'Shop',art:p.art,photo:undefined,alt:undefined,id:p.id,brand:undefined,tab:'Shop' as ProfileTab})),...posts.map(p=>({key:'post:'+p.id,label:p.caption,type:'Fashion post',art:c.products.find(x=>x.id===p.items[0])?.art,photo:undefined,alt:undefined,id:undefined,brand:undefined,tab:'Social' as ProfileTab})),...personal.map(p=>({key:'personal:'+p.id,label:p.caption||'Personal moment',type:'Personal moment',art:undefined,photo:p.image,alt:p.alt,id:undefined,brand:undefined,tab:'Social' as ProfileTab}))];
 }
 // Fictional relationships between the existing sample creators, not real account data.
-const demoConnections:Record<string,string[]>={alexstudio:['sneaklab','undrgrnd'],sneaklab:['alexstudio'],undrgrnd:['alexstudio','atelier'],atelier:['undrgrnd']};
+ 
 export function profileConnections(owner:string,following:string[]){
 const graph:Record<string,string[]>={...demoConnections,'your-style':following.filter(k=>k.startsWith('seller:')).map(k=>k.slice(7))};
 return {followers:Object.keys(graph).filter(person=>graph[person].includes(owner)),following:graph[owner]||[]};
