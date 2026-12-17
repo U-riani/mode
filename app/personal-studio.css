@@ -12,9 +12,6 @@
 .site .profile-actions{display:flex;flex-wrap:wrap;gap:6px}
 .site .profile-actions button,.site .profile-overview-links button,.site .profile-tab-panel .universe-chips button{background:var(--profile-bg);color:var(--profile-ink);border:1px solid var(--profile-accent);min-height:44px}
 .site .profile-actions button[aria-pressed=true],.site .profile-tab-panel .universe-chips button[aria-pressed=true]{background:var(--profile-ink);color:var(--profile-bg)}
-.site .profile-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;position:sticky;top:60px;z-index:2;background:var(--profile-bg);border-bottom:1px solid var(--profile-accent)}
-.site .profile-tabs button{min-width:0;min-height:44px;font-size:clamp(10px,2.8vw,13px);padding:5px 1px;border:0;border-bottom:3px solid transparent;background:var(--profile-bg);color:var(--profile-ink);border-radius:0;font-weight:600}
-.site .profile-tabs button[aria-current=page]{border-bottom-color:var(--profile-accent);font-weight:850}
 .site .profile-tab-panel{display:grid;gap:12px;min-height:170px}
 .site .profile-tab-panel h3,.site .profile-tab-panel p{margin:0;overflow-wrap:anywhere}
 .site .profile-section-title{display:flex;align-items:center;gap:8px;color:var(--profile-ink)}
@@ -207,7 +204,6 @@
 .site .profile-feature-no-cover>span{flex:1;display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}
 .site .profile-inline-signature{position:relative;min-height:44px}
 .site .profile-inline-signature .profile-cover-signature{position:static;max-width:100%;margin-left:auto}
-.site .studio-full[data-presentation=Magazine] .profile-tabs button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;min-height:54px}
 .site .profile-editorial-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;align-items:start}
 .site .profile-editorial-tile{display:grid;gap:6px;min-width:0;padding:0 0 5px;color:var(--profile-ink);background:var(--profile-bg);border:0;text-align:left}
 .site .profile-editorial-tile-art{position:relative;display:grid;place-items:center;aspect-ratio:4/5;overflow:hidden;border-radius:10px;background:color-mix(in srgb,var(--profile-ink) 7%,var(--profile-bg))}
@@ -238,7 +234,6 @@
 .site .studio-full[data-presentation=Magazine] .profile-editorial-feature>button{justify-self:start;min-height:44px;background:transparent;border:0;padding:4px 0;color:#f1e6d8;font-size:12px}
 .site .studio-full[data-presentation=Magazine] .profile-summary-row{padding-block:6px}
 .site .studio-full[data-presentation=Magazine] .profile-bio{font-style:italic;font-weight:500}
-.site .studio-full[data-presentation=Magazine] .profile-tabs{border-top:0}
 .site .studio-full[data-presentation=Magazine] .profile-tab-panel{margin-top:0;gap:10px}
 .site .profile-editorial-gallery{display:block;columns:2;column-gap:8px}
 .site .profile-editorial-gallery>.profile-editorial-tile{display:inline-grid;vertical-align:top;break-inside:avoid;width:100%;margin:0 0 8px;padding:0 0 3px;gap:5px}
@@ -262,10 +257,6 @@
 .site .profile-archive-links>span,.site .profile-archive-links>a{display:inline-flex;align-items:center;gap:5px;min-height:32px;overflow-wrap:anywhere;max-width:100%}
 .site .profile-archive-links>span+a{border-left:1px solid color-mix(in srgb,var(--profile-ink) 25%,transparent);padding-left:10px}
 .site .profile-archive-links>a{color:var(--profile-ink);text-decoration:underline;text-underline-offset:3px}
-.site .studio-full[data-presentation=Archive] .profile-tabs{border-bottom:1px solid color-mix(in srgb,var(--profile-ink) 14%,transparent);margin:0}
-.site .studio-full[data-presentation=Archive] .profile-tabs button{position:relative;display:grid;place-items:center;min-height:48px;padding:4px;border-bottom:3px solid transparent}
-.site .studio-full[data-presentation=Archive] .profile-tabs button[aria-current=page]{border-bottom-color:var(--profile-accent)}
-.site .studio-full[data-presentation=Archive] .profile-tab-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .site .studio-full[data-presentation=Archive] .profile-tab-panel{margin-top:0;gap:10px}
 .site .studio-full[data-presentation=Archive] .profile-editorial-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;overflow:hidden;border-radius:8px;columns:auto}
 .site .studio-full[data-presentation=Archive] .profile-editorial-gallery>.profile-editorial-tile{position:relative;display:block;width:100%;margin:0;padding:0;min-height:0;border:0;border-radius:0;background:var(--profile-bg)}
