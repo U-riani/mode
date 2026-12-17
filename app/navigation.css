@@ -46,3 +46,6 @@
 
 /* Read-only photo viewers close just their own frame, with no duplicate header. */
 .site #sheet .profile-photo-view-heading{justify-content:flex-end}
+
+/* One consistent close control for ordinary nested sheets. */
+.site #sheet .sheet-nav .sheet-close{display:grid;place-items:center;flex:0 0 44px;width:44px;min-width:44px;height:44px;min-height:44px;padding:0}
