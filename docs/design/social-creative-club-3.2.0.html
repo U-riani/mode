@@ -1,0 +1,175 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Social — Creative Club — 3.2.0</title><style>
+body{margin:0;padding:20px;background:#eae7de;color:#34352c}
+#club320{font-family:system-ui,sans-serif;max-width:550px;margin:auto}
+#club320 *{box-sizing:border-box}
+#club320 .screen{--bg:#f6f2e8;--ink:#34352c;--line:#d4cbb6;--accent:#52684e;--on:#fffdf6;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:14px;overflow:hidden}
+#club320 .header{display:flex;align-items:center;justify-content:space-between;padding-bottom:13px}
+#club320 .brand{font-size:29px;font-weight:800;letter-spacing:-2px}
+#club320 .brand b{color:var(--accent)}
+#club320 .tools{display:flex;gap:14px}
+#club320 .ico{width:20px;height:20px;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linejoin:round;stroke-linecap:round}
+#club320 .art{display:block;width:100%;height:49px;overflow:visible}
+#club320 button{font:inherit;border:0;background:transparent;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#club320 button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+#club320 .nav{background:#ece8da;border-radius:19px;padding:7px;border:1px solid #e3ddce}
+#club320 .track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative;isolation:isolate;gap:4px;padding:3px}
+#club320 .tab{position:relative;min-width:0;height:50px;border-radius:15px;font-size:14px;font-weight:750;letter-spacing:-.35px;padding:0;display:flex;align-items:center;justify-content:center;gap:6px;z-index:0;transition:color .25s}
+#club320 .tab .ico{width:16px;height:16px}
+#club320 .tab:nth-of-type(1){background:#e6d8b7}
+#club320 .tab:nth-of-type(2){background:#d5e0ce}
+#club320 .tab:nth-of-type(3){background:#e6ceca}
+#club320 .tab.active{color:#fffdf6;background:transparent;z-index:2}
+#club320 .slider{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 14px)/3);background:#52684e;border-radius:15px;z-index:1;box-shadow:0 3px 0 #394c36;pointer-events:none}
+#club320 .slider:after{content:'';position:absolute;inset:4px;border:1px dashed #fffdf68a;border-radius:11px}
+#club320 .bridge{height:21px;width:100%;position:relative}
+#club320 .bridge>svg{display:block;width:100%;height:21px;overflow:visible}
+#club320 .oval{position:absolute;left:10%;top:0;width:28px;height:21px;transform:translateX(-50%);pointer-events:none}
+#club320 .oval svg{display:block;width:100%;height:100%;overflow:visible}
+#club320 .sections{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative;isolation:isolate}
+#club320 .section{min-width:0;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:4px 0 6px;height:75px;font-size:10px}
+#club320 .section.active{font-weight:700}
+#club320 .bubble{width:38px;height:38px;display:grid;place-items:center;position:relative;background:var(--bubble);border-radius:13px;transform:rotate(var(--angle));box-shadow:0 2px 0 #34352c17}
+#club320 .bubble .ico{width:21px;height:21px}
+#club320 .section.active .bubble{outline:1px solid #52684e;outline-offset:3px;transform:rotate(0) scale(1.04)}
+#club320 .section.active .bubble:after{content:'';position:absolute;right:-5px;top:-5px;width:9px;height:9px;background:#52684e;border:2px solid #f6f2e8;border-radius:50%}
+#club320 .mark{width:4px;height:4px;border-radius:50%;background:transparent}
+#club320 .active .mark{background:var(--accent)}
+#club320 .extras{display:flex;flex-wrap:wrap;gap:6px;padding:8px 6px 3px}
+#club320 .extras button{padding:6px 10px;border:1px solid var(--line);border-radius:13px;font-size:11px}
+#club320 .extras button.active{background:var(--accent);color:var(--on)}
+#club320 .extra-label{font-size:10px;text-align:center;margin:5px 0}
+#club320 .foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:15px;padding-top:10px}
+#club320 .micro{font-size:9px;letter-spacing:1.5px;color:var(--accent);font-weight:650}
+#club320 h3{color:#34352c;font-size:25px;font-weight:800;letter-spacing:-1px;margin:5px 0;line-height:1.12}
+#club320 .samples{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+#club320 .sample{height:75px;position:relative;display:grid;place-items:center;background:#c9d0be;border-radius:14px 14px 3px 14px}
+#club320 .sample:nth-child(2){background:#e5c8b1;border-radius:14px 14px 14px 3px}
+#club320 .sample .ico{width:33px;height:33px;opacity:.5;stroke-width:1.2}
+#club320 .slow{display:flex;align-items:center;justify-content:center;gap:7px;font-size:12px;margin:14px 0 5px}
+#club320 input{accent-color:#52684e}
+@media(max-width:365px){#club320 .tab .ico{display:none}#club320 .tab{font-size:13px}}
+@media(prefers-reduced-motion:reduce){#club320 *{transition:none!important}}
+</style></head><body><div id="club320">
+<div class="screen">
+<div class="header"><div class="brand">mode<b>.</b></div><div class="tools"></div></div>
+<svg class="art" viewBox="0 0 360 49" aria-hidden="true">
+<g transform="translate(12 4) rotate(-7 20 20)">
+<rect width="37" height="37" rx="12" fill="#d9bd73"/>
+<rect x="4" y="4" width="29" height="29" rx="9" fill="none" stroke="#6f5b33" stroke-dasharray="2 2"/>
+<path d="M11 16v1m15-1v1M11 23Q18 30 26 23" stroke="#50482f" stroke-width="2" fill="none" stroke-linecap="round"/>
+</g>
+<g transform="translate(58 7) rotate(2)">
+<text x="0" y="13" font-size="12" font-weight="700" letter-spacing="2" fill="#52684e">THE CREATIVE</text>
+<text x="0" y="32" font-size="22" font-weight="900" letter-spacing="-1" fill="#34352c">COMMON CLUB.</text>
+</g>
+<g transform="translate(317 21)">
+<path d="M0-19 6-8 18-12 13 0 18 12 6 8 0 19-6 8-18 12-13 0-18-12-6-8Z" fill="#c18d88"/>
+<circle r="5" fill="#f6f2e8"/>
+</g>
+<path d="M246 35q20-17 39-10" stroke="#83957b" fill="none" stroke-dasharray="3 3"/>
+</svg>
+<div class="nav">
+<div class="track"><div class="slider"></div></div>
+<div class="bridge">
+<svg viewBox="0 0 360 25" preserveAspectRatio="none" aria-hidden="true">
+<path d="M7 12H353" stroke="#b7b39f" stroke-dasharray="3 4"/>
+<path d="M10 7v10m5-5H5M350 7v10m5-5h-10" stroke="#a29e8b"/>
+</svg>
+<div class="oval" aria-hidden="true">
+<svg viewBox="0 0 28 25" preserveAspectRatio="none">
+<path d="M1 12q13 -10 26 0q-13 10 -26 0" fill="#ece8da" stroke="#52684e" stroke-width="1.7" stroke-linecap="round"/>
+</svg>
+</div>
+</div>
+<div class="sections"></div>
+<div class="extras" style="display:none"></div>
+<div class="extra-label" hidden></div>
+</div>
+<div class="foot"><div><div class="micro">GOOD PEOPLE. GOOD STYLE.</div><h3>Find your people.</h3></div><div class="arrow"></div></div>
+<div class="samples"><div class="sample"></div><div class="sample"></div></div>
+</div>
+<label class="slow"><input type="checkbox" class="slowcheck"> Slow motion — explore the animations</label>
+<script>
+(()=>{
+const root=document.getElementById('club320');
+const modes=['Shop','For you','Social'];
+const menus=[['Trade','Stores','Auction','Trending','More'],['Match','Looks','Random','Trending','More'],['Following','Moments','Looks','Gossips','More']];
+const extras=[['Random','Offers','Filters','Campaigns'],['Stores','Creators','Pieces','Play','Auction','Campaigns'],['Fashion feed','Creators','Play','Stores','Trade','Campaigns']];
+const paths={
+Shop:'M4 7h16l1 14H3L4 7ZM8 9V6a4 4 0 0 1 8 0v3',
+'For you':'M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z',
+Social:'M9 3a4 4 0 1 0 0 8 4 4 0 1 0 0-8M2 21v-3a7 7 0 0 1 14 0v3M17 3a4 4 0 0 1 0 8m2 3c2 1 3 3 3 7',
+Trade:'M3 7h18l-5-5M21 17H3l5 5M21 7l-5 5M3 17l5-5',
+Stores:'M3 9l2-6h14l2 6M4 9v12h16V9M9 21v-7h6v7M3 9h18',
+Auction:'M5 5l7-3 5 7-7 4zM13 11l7 8M3 21h10',
+Trending:'m3 18 7-7 4 4 7-11M14 4h7v7',
+More:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+Match:'m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z',
+Looks:'m8 3-6 4 3 5 3-2v11h8V10l3 2 3-5-6-4c-1 4-7 4-8 0Z',
+Random:'M3 5h3c4 0 8 14 12 14h3m-4-4 4 4-4 4M3 19h3c2 0 3-3 5-6m3-5c2-3 3-3 7-3m-4-4 4 4-4 4',
+Following:'M9 3a4 4 0 1 0 0 8 4 4 0 1 0 0-8M2 21v-3a7 7 0 0 1 14 0v3M17 3a4 4 0 0 1 0 8m2 3c2 1 3 3 3 7',
+Moments:'M3 6h5l2-3h4l2 3h5v15H3ZM16 13a4 4 0 1 0-8 0 4 4 0 1 0 8 0',
+Gossips:'M21 11a9 9 0 0 1-13 8l-5 2 1.5-5A9 9 0 1 1 21 11ZM8 11h8',
+music:'M9 18V5l12-2v13M9 18c0 4-7 4-7 1s7-5 7-1M21 16c0 4-7 4-7 1s7-5 7-1',
+search:'M17 10.5a6.5 6.5 0 1 0-13 0 6.5 6.5 0 1 0 13 0m-1 5.5 5 5',
+arrow:'M5 19 19 5M5 5h14v14'
+};
+const icon=n=>'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[n]+'"/></svg>';
+root.querySelector('.tools').innerHTML=['music','search','Gossips','Shop'].map(icon).join('');
+root.querySelector('.arrow').innerHTML=icon('arrow');
+root.querySelectorAll('.sample').forEach((el,i)=>el.innerHTML=icon(i?'Looks':'Moments'));
+const track=root.querySelector('.track'),sections=root.querySelector('.sections'),ext=root.querySelector('.extras'),slider=root.querySelector('.slider'),oval=root.querySelector('.oval'),bridge=root.querySelector('.bridge');
+const colors=['#e6d5b0','#d5dfcc','#e7ceca','#dfd3be','#d8cfc1'];
+modes.forEach(n=>{const b=document.createElement('button');b.className='tab';b.innerHTML=icon(n)+n;track.appendChild(b)});
+const tabs=[...track.querySelectorAll('.tab')];
+let mode=0,history=['Trade','Match','Following'],opened=false,oldIndex=-1,oldMode=-1,slideAnimation,ovalAnimation;
+const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const duration=n=>root.querySelector('.slowcheck').checked?n*3:n;
+const animate=(el,keyframes,time,opts={})=>{if(!reduced())return el.animate(keyframes,{duration:duration(time),easing:'cubic-bezier(.2,.7,.2,1)',...opts})};
+function motion(i,doAnimate){
+if(i===oldIndex&&mode===oldMode)return;
+if(i!==oldIndex){
+const rect=bridge.getBoundingClientRect();
+const old=oval.getBoundingClientRect();
+const start=rect.width?(old.left+old.width/2-rect.left)/rect.width*100:10+i*20;
+const goal=10+i*20;
+if(ovalAnimation)ovalAnimation.cancel();
+oval.style.left=goal+'%';
+if(doAnimate&&Math.abs(start-goal)>.01){
+ovalAnimation=animate(oval,[{left:start+'%'},{left:goal+'%'}],480,{easing:'cubic-bezier(.22,.8,.2,1)'});
+}
+}
+if(oldMode!==mode){
+const w=(track.clientWidth-14)/3,goal=mode*(w+4);
+const start=slider.getBoundingClientRect().left-track.getBoundingClientRect().left-3;
+if(slideAnimation)slideAnimation.cancel();
+slider.style.width=w+'px';slider.style.transform='translateX('+goal+'px)';
+if(doAnimate)slideAnimation=animate(slider,[{transform:'translateX('+start+'px) scale(.97)'},{transform:'translateX('+(goal+(goal>=start?4:-4))+'px) scale(1.02)'},{transform:'translateX('+goal+'px) scale(1)'}],430);
+}
+if(doAnimate){
+const bubble=sections.querySelectorAll('.bubble')[i];
+animate(bubble,[{transform:'translateY(-8px) rotate(-9deg) scale(.94)'},{transform:'translateY(2px) rotate(3deg) scale(1.09)'},{transform:'translateY(0) rotate(0) scale(1.04)'}],460);
+}
+oldIndex=i;oldMode=mode;
+}
+function update(doAnimate){
+const selected=history[mode],i=opened||!menus[mode].includes(selected)?4:menus[mode].indexOf(selected);
+tabs.forEach((b,j)=>{b.classList.toggle('active',mode===j);b.setAttribute('aria-pressed',String(mode===j))});
+sections.querySelectorAll('.section').forEach((b,j)=>{b.classList.toggle('active',j===i);b.setAttribute('aria-pressed',String(j===i));if(j===4)b.setAttribute('aria-expanded',String(opened))});
+motion(i,doAnimate);
+ext.style.display=opened?'flex':'none';
+ext.innerHTML=opened?extras[mode].map(n=>'<button class="'+(n===selected?'active':'')+'">'+n+'</button>').join(''):'';
+[...ext.children].forEach((b,j)=>b.onclick=()=>{history[mode]=extras[mode][j];opened=false;update(true)});
+const label=root.querySelector('.extra-label');label.hidden=opened||menus[mode].includes(selected);label.textContent=selected;
+}
+function render(doAnimate){
+sections.innerHTML=menus[mode].map((n,j)=>'<button class="section" style="--bubble:'+colors[j]+';--angle:'+[-5,4,-3,5,-4][j]+'deg"><span class="bubble">'+icon(n)+'</span><span>'+n+'</span><span class="mark"></span></button>').join('');
+[...sections.children].forEach((b,j)=>b.onclick=()=>{const n=menus[mode][j];if(n==='More')opened=!opened;else{history[mode]=n;opened=false}update(true)});
+update(doAnimate);
+if(doAnimate)[...sections.children].forEach((b,j)=>animate(b,[{opacity:.15,transform:'translateY(6px) scale(.95)'},{opacity:1,transform:'translateY(0) scale(1)'}],280,{delay:duration(j*28),fill:'backwards'}));
+}
+tabs.forEach((b,j)=>b.onclick=()=>{if(j===mode)return;mode=j;opened=false;render(true)});
+render(false);
+new ResizeObserver(()=>{if(slideAnimation)slideAnimation.cancel();const w=(track.clientWidth-14)/3;slider.style.width=w+'px';slider.style.transform='translateX('+mode*(w+4)+'px)'}).observe(track);
+})();
+</script></div></body></html>
