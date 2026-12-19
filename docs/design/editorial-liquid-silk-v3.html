@@ -1,0 +1,199 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>mode. — Editorial Liquid Silk 3.0</title>
+<style>
+body{margin:0;padding:20px;background:#f3eeea}
+#silk3{font-family:system-ui,sans-serif;max-width:550px;margin:auto;color:#542238}
+#silk3 *{box-sizing:border-box}
+#silk3 .screen{background:#fbf5f0;border:1px solid #d2adb9;border-radius:19px;padding:15px;overflow:hidden}
+#silk3 .header{display:flex;align-items:center;justify-content:space-between;padding-bottom:15px}
+#silk3 .brand{font-weight:800;font-size:29px;letter-spacing:-2px}
+#silk3 .brand span{color:#762b48}
+#silk3 .tools{display:flex;gap:15px}
+#silk3 svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.6}
+#silk3 button{font:inherit;border:0;cursor:pointer;color:inherit;background:transparent;-webkit-tap-highlight-color:transparent}
+#silk3 button:focus-visible{outline:2px solid #762b48;outline-offset:-3px}
+#silk3 .navigation{background:#e9d4d4;border-radius:40px 40px 12px 12px;overflow:hidden}
+#silk3 .track{position:relative;height:65px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));isolation:isolate}
+#silk3 .track .fabric,#silk3 .sections .fabric{position:absolute;inset:0;width:100%;height:100%;stroke:none;pointer-events:none;z-index:0}
+#silk3 .tab{position:relative;z-index:1;border-radius:30px}
+#silk3 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#silk3 .divider{height:1px;background:#d2adb9;margin:0 25px}
+#silk3 .sections{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative;height:83px;margin:0 5px;isolation:isolate}
+#silk3 .section{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:7px;min-width:0;padding:0 0 10px;font-size:10px}
+#silk3 .section.active{font-weight:650}
+#silk3 .dot{height:4px;width:4px;border-radius:50%;background:transparent}
+#silk3 .active .dot{background:#762b48}
+#silk3 .extras{display:flex;gap:6px;flex-wrap:wrap;padding:8px 10px 12px}
+#silk3 .extras button{padding:7px 10px;border:1px solid #d2adb9;background:#fbf5f0;border-radius:15px;font-size:11px}
+#silk3 .extras button.active{background:#762b48;color:white}
+#silk3 .current-extra{font-size:10px;text-align:center;padding:0 8px 9px}
+#silk3 .foot{display:flex;align-items:center;justify-content:space-between;margin-top:17px;padding-top:9px;border-top:1px solid #d2adb9}
+#silk3 .micro{font-size:9px;letter-spacing:1.7px;font-weight:600;color:#762b48}
+#silk3 .headline{font:italic 32px Georgia,serif;letter-spacing:-1.7px;margin:6px 0 12px;line-height:1.1}
+#silk3 .spread{display:grid;grid-template-columns:1.3fr 1fr;gap:9px}
+#silk3 .sample{height:88px;display:grid;place-items:center;background:#d7b8bc;border-radius:60px 0 0 0}
+#silk3 .sample:nth-child(2){background:#d6c8af;border-radius:0 0 60px 0}
+#silk3 .sample svg{height:40px;width:40px;opacity:.55;stroke-width:1}
+#silk3 .caption{font-size:9px;letter-spacing:1px;margin-top:8px}
+#silk3 .controls{display:flex;justify-content:center;align-items:center;gap:7px;font-size:12px;padding:15px 0 5px;color:inherit}
+#silk3 input{accent-color:#762b48}
+@media(prefers-reduced-motion:reduce){#silk3 *{transition:none!important}}
+</style></head><body>
+<div id="silk3">
+<div class="screen">
+<div class="header"><div class="brand">mode<span>.</span></div><div class="tools"></div></div>
+<div class="navigation">
+<div class="track">
+<svg class="fabric" viewBox="0 0 360 65" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<linearGradient id="s3-top-color" x1="0" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#88405c"/><stop offset=".32" stop-color="#762b48"/><stop offset=".68" stop-color="#762b48"/><stop offset="1" stop-color="#602138"/></linearGradient>
+<linearGradient id="s3-top-shine"><stop offset="0" stop-color="#fff5ed" stop-opacity="0"/><stop offset=".48" stop-color="#fff5ed" stop-opacity=".23"/><stop offset=".65" stop-color="#fff5ed" stop-opacity=".04"/><stop offset="1" stop-color="#fff5ed" stop-opacity="0"/></linearGradient>
+<clipPath id="s3-top-mask"><path class="clip"/></clipPath>
+</defs>
+<path class="shadow" fill="#762b48" opacity=".08" transform="translate(0 2.5)"/>
+<path class="body" fill="url(#s3-top-color)"/>
+<g clip-path="url(#s3-top-mask)"><path class="fold-dark" fill="#44132b" opacity="0"/><path class="fold-light" fill="url(#s3-top-shine)" opacity="0"/></g>
+<g fill="#542238" stroke="none" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="23" letter-spacing="-.8"><text x="60" y="40">Shop</text><text x="180" y="40">For you</text><text x="300" y="40">Social</text></g>
+<g fill="#fff5ed" stroke="none" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="23" letter-spacing="-.8" clip-path="url(#s3-top-mask)"><text x="60" y="40">Shop</text><text x="180" y="40">For you</text><text x="300" y="40">Social</text></g>
+</svg>
+<button class="tab" aria-pressed="true"><span class="sr">Shop</span></button>
+<button class="tab" aria-pressed="false"><span class="sr">For you</span></button>
+<button class="tab" aria-pressed="false"><span class="sr">Social</span></button>
+</div>
+<div class="divider"></div>
+<div class="sections">
+<svg class="fabric" viewBox="0 0 350 83" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<linearGradient id="s3-bottom-color" x1="0" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#88405c"/><stop offset=".4" stop-color="#762b48"/><stop offset="1" stop-color="#602138"/></linearGradient>
+<linearGradient id="s3-bottom-shine"><stop offset="0" stop-color="#fff5ed" stop-opacity="0"/><stop offset=".5" stop-color="#fff5ed" stop-opacity=".35"/><stop offset="1" stop-color="#fff5ed" stop-opacity="0"/></linearGradient>
+<clipPath id="s3-bottom-mask"><path class="clip"/></clipPath>
+</defs>
+<path class="shadow" fill="#762b48" opacity=".1" transform="translate(0 1.7)"/>
+<path class="body" fill="url(#s3-bottom-color)"/>
+<g clip-path="url(#s3-bottom-mask)"><path class="fold-dark" fill="#44132b" opacity="0"/><path class="fold-light" fill="url(#s3-bottom-shine)" opacity="0"/></g>
+<g class="icons-base" fill="none" stroke="#542238" stroke-width="1.65"></g>
+<g class="icons-light" fill="none" stroke="#fff5ed" stroke-width="1.65" clip-path="url(#s3-bottom-mask)"></g>
+</svg>
+</div>
+<div class="extras" style="display:none"></div>
+<div class="current-extra" hidden></div>
+</div>
+<div class="foot"><span class="micro">FORM &amp; FEELING / TRADE</span><svg viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></div>
+<div class="headline">A study in individuality.</div>
+<div class="spread"><div class="sample"></div><div class="sample"></div></div>
+<div class="caption">FORM &nbsp;&nbsp; — &nbsp;&nbsp; PERSPECTIVE</div>
+</div>
+<label class="controls"><input type="checkbox" class="slow"> Slow motion — explore both silk animations</label>
+<script>
+(()=>{
+const root=document.getElementById('silk3');
+const menus=[['Trade','Stores','Auction','Trending','More'],['Match','Looks','Random','Trending','More'],['Following','Moments','Looks','Gossips','More']];
+const extras=[['Random','Offers','Filters','Campaigns'],['Stores','Creators','Pieces','Play','Auction','Campaigns'],['Fashion feed','Creators','Play','Stores','Trade','Campaigns']];
+const icons={
+music:'<path d="M9 18V5l12-2v13M9 18c0 4-7 4-7 1s7-5 7-1M21 16c0 4-7 4-7 1s7-5 7-1"/>',
+search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',
+message:'<path d="M21 11a9 9 0 0 1-13 8l-5 2 1.5-5A9 9 0 1 1 21 11Z"/>',
+bag:'<path d="M4 7h16l1 14H3L4 7ZM8 9V6a4 4 0 0 1 8 0v3"/>',
+Trade:'<path d="M3 7h18l-5-5M21 17H3l5 5M21 7l-5 5M3 17l5-5"/>',
+Stores:'<path d="M3 9l2-6h14l2 6M4 9v12h16V9M9 21v-7h6v7M3 9h18"/>',
+Auction:'<g transform="rotate(-45 12 12)"><rect x="6" y="3" width="12" height="7" rx="1"/><path d="M12 10v11"/></g><path d="M3 21h10"/>',
+Trending:'<path d="m3 18 7-7 4 4 7-11M14 4h7v7"/>',
+More:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
+Match:'<path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z"/>',
+Looks:'<path d="m8 3-6 4 3 5 3-2v11h8V10l3 2 3-5-6-4c-1 4-7 4-8 0Z"/>',
+Random:'<path d="M3 5h3c4 0 8 14 12 14h3m-4-4 4 4-4 4M3 19h3c2 0 3-3 5-6m3-5c2-3 3-3 7-3m-4-4 4 4-4 4"/>',
+Following:'<circle cx="9" cy="7" r="4"/><path d="M2 21v-3a7 7 0 0 1 14 0v3M17 3a4 4 0 0 1 0 8m2 3c2 1 3 3 3 7"/>',
+Moments:'<path d="M3 6h5l2-3h4l2 3h5v15H3Z"/><circle cx="12" cy="13" r="4"/>',
+Gossips:'<path d="M21 11a9 9 0 0 1-13 8l-5 2 1.5-5A9 9 0 1 1 21 11Z"/><path d="M8 11h8"/>'
+};
+const icon=n=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+(icons[n]||icons.More)+'</svg>';
+root.querySelector('.tools').innerHTML=['music','search','message','bag'].map(icon).join('');
+root.querySelectorAll('.sample').forEach((el,i)=>el.innerHTML=icon(i?'bag':'Looks'));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),mix=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{t=clamp(t,0,1);return t*t*(3-2*t)};
+const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function silk(svg,small){
+const body=svg.querySelector('.body'),clip=svg.querySelector('.clip'),shadow=svg.querySelector('.shadow'),fold=svg.querySelector('.fold-light'),dark=svg.querySelector('.fold-dark');
+let state=small?{l:17,r:53,w:0,tilt:0}:{l:6,r:114,w:0,tilt:0},raf=0,targetIndex=0;
+const step=small?70:120,offset=small?17:6,width=small?36:108;
+function draw(s,phase=0){
+state={...s};
+let {l,r,w,tilt:a}=s,b=r-l;
+const y=small?8:5,h=small?37:54,cy=y+h/2,fy=y+h;
+const d=['M',l+2,cy+a*.3,
+'C',l-1,y+h*.16+a*.3,l+b*.12,y-2+a*.5,l+b*.29,y+w*.35,
+'C',l+b*.45,y+1-w,l+b*.60,y+w*.7,l+b*.76,y+1-w*.4,
+'C',r-5,y-a*.4,r+1,y+h*.25-a*.3,r-1,cy-a*.3,
+'C',r+1,fy-8-a*.5,r-b*.13,fy+1+w*.4,r-b*.3,fy-w*.7,
+'C',l+b*.54,fy-2+w,l+b*.38,fy+2-w*.5,l+b*.22,fy-1+w*.4,
+'C',l+5,fy-3+a*.3,l-1,fy-h*.25,l+2,cy+a*.3,'Z'].join(' ');
+[body,clip,shadow].forEach(p=>p.setAttribute('d',d));
+const f=l+b*(.2+phase*.52),fw=Math.min(small?45:70,b*.35);
+fold.setAttribute('d','M '+(f-fw)+' 0 Q '+(f+fw*.4)+' '+cy+' '+(f-fw*.3)+' '+(fy+12)+' L '+(f+fw*.65)+' '+(fy+12)+' Q '+(f+fw*1.25)+' '+cy+' '+(f+fw*.1)+' 0 Z');
+dark.setAttribute('d','M '+(f-fw*.6)+' 0 Q '+(f+fw*.45)+' '+cy+' '+(f-fw*.15)+' '+(fy+12)+' L '+(f+fw*.1)+' '+(fy+12)+' Q '+(f+fw*.7)+' '+cy+' '+(f-fw*.25)+' 0 Z');
+const intensity=clamp((Math.abs(w)+Math.abs(a))/(small?7:12),0,1);
+fold.setAttribute('opacity',intensity*.85);dark.setAttribute('opacity',intensity*.13);
+}
+function move(next,instant=false){
+if(next===targetIndex&&!instant)return;
+targetIndex=next;cancelAnimationFrame(raf);
+const from={...state},target={l:next*step+offset,r:next*step+offset+width,w:0,tilt:0};
+const dir=target.l+target.r>=from.l+from.r?1:-1,distance=Math.abs((target.l+target.r-from.l-from.r)/2);
+if(reduced()||instant){draw(target);return}
+const duration=root.querySelector('.slow').checked?(small?2000:2600):(small?490+Math.min(180,distance*.5):distance>150?850:720);
+const start=performance.now();
+function tick(now){
+const t=clamp((now-start)/duration,0,1),leading=smooth(t/.70),trailing=smooth((t-.13)/.80);
+let l=mix(from.l,target.l,dir>0?trailing:leading),r=mix(from.r,target.r,dir>0?leading:trailing);
+const ripple=Math.sin(t*Math.PI*3.3)*Math.pow(1-t,1.6)*Math.sin(Math.min(1,t/.15)*Math.PI/2);
+const settle=t>.72?Math.sin((t-.72)/.28*Math.PI*2)*(1-t)*(small?4:7):0;
+l=clamp(l+settle,offset,(small?4:2)*step+offset);r=clamp(r-settle,offset+width,(small?4:2)*step+offset+width);
+if(r-l<width*.7)r=l+width*.7;
+const w=mix(from.w,0,smooth(t/.35))+ripple*(small?5:9),tilt=mix(from.tilt,0,smooth(t/.4))+dir*Math.sin(Math.PI*t)*(small?4:7);
+draw({l,r,w,tilt},dir>0?t:1-t);
+if(t<1)raf=requestAnimationFrame(tick);else draw(target);
+}
+raf=requestAnimationFrame(tick);
+}
+draw(state);
+return {move};
+}
+const top=silk(root.querySelector('.track .fabric'),false),bottom=silk(root.querySelector('.sections .fabric'),true);
+const tabs=[...root.querySelectorAll('.tab')],sections=root.querySelector('.sections'),extra=root.querySelector('.extras');
+let current=0,active='Trade',opened=false;
+const remembered=[0,0,0];
+function selectedIndex(){return opened?4:menus[current].includes(active)?menus[current].indexOf(active):4}
+function updateSelection(){
+const idx=selectedIndex();
+sections.querySelectorAll('.section').forEach((b,i)=>{b.classList.toggle('active',idx===i);b.setAttribute('aria-pressed',String(idx===i));if(i===4)b.setAttribute('aria-expanded',String(opened))});
+bottom.move(idx);
+extra.style.display=opened?'flex':'none';
+extra.innerHTML=opened?extras[current].map(n=>'<button class="'+(n===active?'active':'')+'">'+n+'</button>').join(''):'';
+[...extra.children].forEach((b,i)=>b.onclick=()=>{active=extras[current][i];opened=false;updateSelection()});
+const extraLabel=root.querySelector('.current-extra');
+extraLabel.hidden=menus[current].includes(active)||opened;
+extraLabel.textContent='Selected: '+active;
+root.querySelector('.micro').textContent='FORM & FEELING / '+active.toUpperCase();
+}
+function render(animate){
+sections.querySelectorAll('button').forEach(b=>b.remove());
+const art=menus[current].map((n,i)=>'<g transform="translate('+(35+70*i-10)+' 16) scale(.8333 1)">'+icons[n]+'</g>').join('');
+sections.querySelector('.icons-base').innerHTML=art;
+sections.querySelector('.icons-light').innerHTML=art;
+menus[current].forEach((n,i)=>{
+let b=document.createElement('button');b.className='section';b.innerHTML='<span>'+n+'</span><span class="dot"></span>';
+b.onclick=()=>{if(n==='More')opened=!opened;else{active=n;opened=false;remembered[current]=i}updateSelection()};
+sections.appendChild(b);
+});
+tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===current)));
+updateSelection();
+if(animate&&!reduced()){
+sections.querySelectorAll('.icons-base,.icons-light,.section').forEach(el=>el.animate([{opacity:.25},{opacity:1}],{duration:320,easing:'ease-out'}));
+}
+}
+tabs.forEach((b,i)=>b.onclick=()=>{
+if(i===current)return;
+current=i;active=menus[i][remembered[i]];opened=false;top.move(i);render(true);
+});
+render(false);
+})();
+</script></div></body></html>
