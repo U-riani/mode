@@ -115,7 +115,7 @@ export function CanvasNavigation(props:Props){
     if(!delta)return;
     // Keep a focused shortcut accessible, including keyboard-driven scrolling.
     const focus=document.activeElement;
-    if(focus&&root.current?.contains(focus)&&focus.closest('.wn-fold,.wn-components')){travel.current=0;return}
+    if(focus?.matches(':focus-visible')&&root.current?.contains(focus)&&focus.closest('.wn-fold,.wn-components')){travel.current=0;return}
     if(delta>0){
      travel.current=Math.max(0,travel.current)+delta;
      if(!current.current&&travel.current>=24&&y>=100)change(true);
