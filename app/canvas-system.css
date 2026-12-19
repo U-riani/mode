@@ -67,3 +67,11 @@
  .site .marketplace-content .universe-grid:has(.canvas-match-card){grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media(max-width:360px){.site .canvas-product-grid,.site .canvas-store-grid{gap:10px 8px}.site .canvas-store-actions{gap:3px}}
+
+/* Keep contextual navigation accessible as the feed scrolls. */
+.site .canvas-navigation{position:sticky;top:0;background:var(--bg);padding-bottom:4px}
+.site .canvas-navigation .canvas-more{max-height:min(45dvh,320px);overflow:auto}
+.site .marketplace-content #catalog{scroll-margin-top:140px}
+.site .canvas-page-actions button[aria-expanded=true]{background:var(--accent);color:var(--on)}
+@media(max-width:360px){.site .home-stream{gap:8px}.site .home-stream .home-card:is([data-kind=store],[data-kind=look]){padding:8px}}
+@media(max-height:420px){.site .canvas-navigation{position:relative}}
