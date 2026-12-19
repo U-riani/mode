@@ -23,6 +23,7 @@ import './signature.css';
 import './profile-photo.css';
 import './living-canvas.css';
 import './seller-campaigns.css';
+import './canvas-system.css';
 import '@fontsource-variable/manrope';
 import '@fontsource-variable/playfair-display';
 import '@fontsource-variable/space-grotesk';

@@ -1,26 +1,10 @@
-/* Living Canvas — homepage only. Shared profile, catalogue, dock and world styles stay intact. */
+/* Living Canvas feed foundation. Shared application styles are in canvas-system.css. */
 .site [data-home-canvas=true] .home-modes{gap:0;padding:0 14px;margin:0 auto 4px;max-width:640px}
 .site [data-home-canvas=true] .home-modes button{border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:var(--ink);min-height:44px;padding:6px 4px}
 .site [data-home-canvas=true] .home-modes button[aria-pressed=true]{border-bottom-color:var(--accent);font-weight:800;color:var(--ink)}
 .site .canvas-shortcuts{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:4px 14px 10px;position:relative;z-index:4;scroll-padding-inline:14px}
 .site .canvas-shortcuts button{flex:1 0 51px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:transparent;padding:4px 2px;min-height:52px;color:var(--ink);font-size:10px;white-space:nowrap}
 .site .canvas-shortcuts button[aria-pressed=true]{background:var(--accent);color:var(--on);border-radius:var(--radius)}
-.site [data-home-canvas=true] .campaign{height:auto;min-height:218px;margin:0 14px 8px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius)}
-.site [data-home-canvas=true] .campaign-media{left:54%;background:var(--bg)}
-.site [data-home-canvas=true] .campaign-image img{object-fit:cover;opacity:1}
-.site [data-home-canvas=true] .campaign-copy{position:relative;inset:auto;width:54%;min-height:218px;padding:13px 12px 54px;background:none;justify-content:center;color:var(--ink);gap:5px}
-.site [data-home-canvas=true] .campaign-copy small{font-size:9px;line-height:1.35}
-.site [data-home-canvas=true] .campaign-copy h1{font-size:clamp(23px,6vw,46px);line-height:1;letter-spacing:var(--display-tracking);margin:0;overflow-wrap:anywhere}
-.site [data-home-canvas=true] .campaign-copy p{font-size:11px;line-height:1.35;margin:1px 0}
-.site [data-home-canvas=true] .campaign-copy .accent{font-size:11px;line-height:1.25;background:transparent;color:var(--ink);padding:6px 0;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
-.site [data-home-canvas=true] .campaign-controls{left:10px;right:10px;bottom:4px;color:var(--ink);gap:0}
-.site [data-home-canvas=true] .campaign-controls button{background:var(--panel);border:0;color:var(--ink)}
-.site [data-home-canvas=true] .campaign-dots button{background:transparent;min-width:44px;width:44px}
-.site [data-home-canvas=true] .campaign-dots span{background:var(--line)}
-.site [data-home-canvas=true] .campaign-dots [aria-current=true] span{background:var(--ink)}
-.site [data-home-canvas=true] .campaign-progress{background:var(--accent)}
-.site [data-home-canvas=true] .campaign-count{background:var(--panel);padding:3px 7px;border-radius:var(--radius);text-shadow:none}
-.site [data-home-canvas=true] .japan-hero-art{left:54%}
 .site [data-home-canvas=true] .spot-ribbon{margin:4px 14px 2px;min-height:48px;padding-block:0}
 .site .home-feed{gap:10px}
 .site .home-intro.canvas-feed-heading{display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;padding:12px 0 3px;gap:8px}
@@ -69,14 +53,8 @@
 @media(min-width:720px){
  .site .canvas-shortcuts{max-width:760px;margin:auto;padding-bottom:14px}
  .site .canvas-shortcuts button{font-size:12px}
- .site [data-home-canvas=true] .campaign{min-height:264px}
- .site [data-home-canvas=true] .campaign-copy{min-height:264px;padding:22px 30px 64px}
- .site [data-home-canvas=true] .campaign-copy p{font-size:14px}
- .site [data-home-canvas=true] .campaign-copy .accent{font-size:13px}
- .site [data-home-canvas=true] .campaign-controls{left:20px;right:20px}
  .site .home-stream{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
  .site .home-stream .home-card[data-size=wide]{grid-column:span 2}
  .site .home-feed[data-feed-mode=Social] .home-stream{grid-template-columns:repeat(2,minmax(0,1fr));max-width:900px;margin:auto;width:100%}
  .site .home-feed[data-feed-mode=Social] .home-card[data-size=wide]{grid-column:1/-1}
 }
-@media(max-width:360px){.site .canvas-shortcuts{padding-inline:10px}.site [data-home-canvas=true] .campaign{margin-inline:10px}.site .home-stream{gap:8px}.site .home-stream .home-card:is([data-kind=store],[data-kind=look]){padding:8px}}
