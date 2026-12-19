@@ -1,0 +1,29 @@
+{
+  "hybrid": {
+    "version": "1.0.0",
+    "design": "Liquid Compact Capsule",
+    "status": "approved",
+    "reference": "hybrid-liquid-capsule.html"
+  },
+  "editorial": {
+    "version": "3.0.0",
+    "design": "Liquid Silk",
+    "status": "approved",
+    "reference": "editorial-liquid-silk-v3.html"
+  },
+  "urban": {
+    "version": "3.3.0",
+    "design": "Street Signature",
+    "status": "approved",
+    "reference": "urban-street-signature-3.3.0.html"
+  },
+  "social": {
+    "status": "exploring"
+  },
+  "japan": {
+    "status": "exploring"
+  },
+  "cyber": {
+    "status": "exploring"
+  }
+}

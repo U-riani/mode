@@ -1,0 +1,176 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Urban — Street Signature — 3.3.0</title><style>
+body{margin:0;padding:20px;background:#202020;color:#eee}
+#urban330{font-family:system-ui,sans-serif;max-width:550px;margin:auto;--acid:#ddf568}
+#urban330 *{box-sizing:border-box}
+#urban330 .screen{background:#161616;color:#f3f3ed;border:1px solid #3c3c38;border-radius:10px;padding:13px;overflow:hidden}
+#urban330 .header{display:flex;align-items:center;justify-content:space-between;padding-bottom:10px}
+#urban330 .brand{font-size:29px;font-weight:900;letter-spacing:-2px}
+#urban330 .brand b{color:var(--acid)}
+#urban330 .tools{display:flex;gap:14px}
+#urban330 .ico{width:20px;height:20px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linejoin:round;stroke-linecap:round}
+#urban330 .tag{display:block;width:100%;height:58px;overflow:visible}
+#urban330 .track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;position:relative}
+#urban330 button{font:inherit;border:0;cursor:pointer;background:transparent;color:inherit;-webkit-tap-highlight-color:transparent}
+#urban330 button:focus-visible{outline:2px solid var(--acid);outline-offset:2px}
+#urban330 .tab{height:44px;border:1px solid #5a5a54;font-size:14px;font-weight:900;font-style:italic;letter-spacing:-.7px;text-transform:uppercase;position:relative;overflow:hidden;isolation:isolate;transition:color .25s,border-color .25s}
+#urban330 .tab .fill{position:absolute;inset:0;background:var(--acid);transform:scaleX(0);transform-origin:left;z-index:-1;transition:transform .3s cubic-bezier(.2,.75,.2,1)}
+#urban330 .tab.active{color:#171717;border-color:var(--acid)}
+#urban330 .tab.active .fill{transform:scaleX(1)}
+#urban330 .scratch{position:absolute;right:5px;bottom:4px;display:flex;gap:2px;opacity:.45}
+#urban330 .scratch i{width:2px;height:8px;background:currentColor;transform:skew(-25deg)}
+#urban330 .connector{display:block;width:100%;height:33px;overflow:visible}
+#urban330 .sections{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+#urban330 .section{min-width:0;min-height:67px;border:1px solid #494943;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font-size:10px;position:relative;padding:3px 0;background:#1e1e1d;transition:background .2s,color .2s,border-color .2s}
+#urban330 .section .ico{width:22px;height:22px}
+#urban330 .section.active{border-color:var(--acid);color:var(--acid);background:#2a2e20;font-weight:700}
+#urban330 .section.active:after{content:'';position:absolute;bottom:0;left:20%;width:60%;height:2px;background:var(--acid)}
+#urban330 .corner{position:absolute;top:-1px;right:-1px;width:8px;height:8px;background:linear-gradient(45deg,transparent 44%,#494943 45% 54%,#161616 55%)}
+#urban330 .section.active .corner{background:linear-gradient(45deg,transparent 44%,var(--acid) 45% 54%,#161616 55%)}
+#urban330 .extras{display:flex;gap:5px;flex-wrap:wrap;padding:8px 0}
+#urban330 .extras button{border:1px dashed #777;padding:7px 9px;font-size:11px}
+#urban330 .extras button.active{color:#161616;background:var(--acid)}
+#urban330 .footer-line{display:block;width:100%;height:20px;margin-top:3px}
+#urban330 .foot{padding-top:13px;display:flex;justify-content:space-between;align-items:center}
+#urban330 .micro{font-size:9px;color:var(--acid);font-weight:750;letter-spacing:1.7px}
+#urban330 h2{font-size:25px;letter-spacing:-1.1px;font-weight:900;font-style:italic;line-height:1.1;margin:6px 0}
+#urban330 .sample-row{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding-top:8px}
+#urban330 .sample{height:68px;background:#2a2a28;display:grid;place-items:center;position:relative}
+#urban330 .sample .ico{width:36px;height:36px;opacity:.35}
+#urban330 .sample:after{content:'';position:absolute;right:0;bottom:0;border-top:10px solid transparent;border-right:10px solid var(--acid);opacity:.65}
+#urban330 .controls{display:flex;justify-content:center;align-items:center;gap:7px;font-size:12px;padding:15px 0}
+#urban330 input{accent-color:#9bae3d}
+@media(prefers-reduced-motion:reduce){#urban330 *{transition:none!important}}
+</style></head><body><div id="urban330"><div class="screen">
+<div class="header"><div class="brand">mode<b>.</b></div><div class="tools"></div></div>
+<svg class="tag" viewBox="0 0 360 58" aria-hidden="true">
+<g stroke="#ddf568" fill="none" stroke-linecap="round"><path d="M0 47H53l13-12h25M278 35h46l14-19h22" opacity=".7"/><path d="M10 15l15-9M13 25l25-17M20 33l25-12" stroke-width="2.4"/><path d="M320 4l-9 17m18-16-9 17m18-15-9 17" opacity=".7"/><path d="M8 52l24-3m4 1 21-4" opacity=".55"/></g>
+<g transform="translate(76 0) rotate(-5 100 24)"><text x="100" y="34" font-size="36" font-style="italic" font-weight="950" font-family="Impact,Arial Black,sans-serif" letter-spacing="-1.7" text-anchor="middle" fill="#ddf568">NO RULES.</text><path d="M20 40Q95 30 185 36L48 46M42 43l128-7" stroke="#ddf568" fill="none" stroke-width="2.7" stroke-linecap="round"/><path d="M39 39v11m124-13v8" stroke="#ddf568" stroke-width="2" stroke-linecap="round"/></g>
+<g class="spray" fill="#ddf568"></g><text x="350" y="55" text-anchor="end" font-size="7" fill="#a7a7a0" letter-spacing="1.3">STREET / ART / CULTURE</text></svg>
+<div class="track"></div>
+<svg class="connector" viewBox="0 0 360 33" preserveAspectRatio="none" aria-hidden="true"><g class="roads" stroke="#55554d" fill="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></g><g class="junctions"></g><path class="route" stroke="#ddf568" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle class="traveler" r="2.3" fill="#f3ffc4" opacity="0"/></svg>
+<div class="sections"></div><div class="extras" style="display:none"></div>
+<svg class="footer-line" viewBox="0 0 360 20" aria-hidden="true"><path d="M0 4H360M0 10H90l6 5h65" fill="none" stroke="#777" stroke-width=".8"/><path d="M2 2l8 9m-2-9 8 9m-2-9 8 9" stroke="#ddf568" stroke-width="1.5"/><g class="barcode" fill="#85857f"></g></svg>
+<div class="foot"><div><div class="micro">INDEPENDENT BY NATURE.</div><h2>OWN YOUR STYLE.</h2></div><div class="arrow"></div></div>
+<div class="sample-row"><div class="sample"></div><div class="sample"></div></div></div>
+<label class="controls"><input type="checkbox" class="slow"> Slow motion — watch the color follow the tracks</label>
+<script>
+(()=>{
+const root=document.getElementById('urban330');
+const modes=['Shop','For you','Social'];
+const menus=[['Trade','Stores','Auction','Trending','More'],['Match','Looks','Random','Trending','More'],['Following','Moments','Looks','Gossips','More']];
+const extras=[['Random','Offers','Filters','Campaigns'],['Stores','Creators','Pieces','Play','Auction','Campaigns'],['Fashion feed','Creators','Play','Stores','Trade','Campaigns']];
+const paths={
+Trade:'M3 7h18l-5-5M21 17H3l5 5M21 7l-5 5M3 17l5-5',
+Stores:'M3 9l2-6h14l2 6M4 9v12h16V9M9 21v-7h6v7M3 9h18',
+Auction:'M5 5l7-3 5 7-7 4zM13 11l7 8M3 21h10',
+Trending:'m3 18 7-7 4 4 7-11M14 4h7v7',
+More:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+Match:'m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z',
+Looks:'m8 3-6 4 3 5 3-2v11h8V10l3 2 3-5-6-4c-1 4-7 4-8 0Z',
+Random:'M3 5h3c4 0 8 14 12 14h3m-4-4 4 4-4 4M3 19h3c2 0 3-3 5-6m3-5c2-3 3-3 7-3m-4-4 4 4-4 4',
+Following:'M9 3a4 4 0 1 0 0 8 4 4 0 1 0 0-8M2 21v-3a7 7 0 0 1 14 0v3M17 3a4 4 0 0 1 0 8m2 3c2 1 3 3 3 7',
+Moments:'M3 6h5l2-3h4l2 3h5v15H3ZM16 13a4 4 0 1 0-8 0 4 4 0 1 0 8 0',
+Gossips:'M21 11a9 9 0 0 1-13 8l-5 2 1.5-5A9 9 0 1 1 21 11ZM8 11h8',
+music:'M9 18V5l12-2v13M9 18c0 4-7 4-7 1s7-5 7-1M21 16c0 4-7 4-7 1s7-5 7-1',
+search:'M17 10.5a6.5 6.5 0 1 0-13 0 6.5 6.5 0 1 0 13 0m-1 5.5 5 5',
+bag:'M4 7h16l1 14H3L4 7ZM8 9V6a4 4 0 0 1 8 0v3',
+arrow:'M5 19 19 5M5 5h14v14',
+headphones:'M3 14v-3a9 9 0 0 1 18 0v3M3 13h4v8H3zM17 13h4v8h-4z'
+};
+const icon=n=>'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[n]+'"/></svg>';
+root.querySelector('.tools').innerHTML=['music','search','Gossips','bag'].map(icon).join('');
+root.querySelector('.arrow').innerHTML=icon('arrow');
+root.querySelectorAll('.sample').forEach((e,i)=>e.innerHTML=icon(i?'headphones':'Looks'));
+root.querySelector('.barcode').innerHTML=Array.from({length:32},(_,i)=>'<rect x="'+(226+i*4)+'" y="9" width="'+(i%3?1:2)+'" height="9"/>').join('');
+root.querySelector('.spray').innerHTML=Array.from({length:15},(_,i)=>'<circle cx="'+(12+(i*47)%335)+'" cy="'+(5+(i*19)%43)+'" r="'+(.4+(i%3)*.35)+'" opacity="'+(.2+(i%4)*.13)+'"/>').join('');
+const track=root.querySelector('.track'),sections=root.querySelector('.sections'),extra=root.querySelector('.extras'),connector=root.querySelector('.connector'),route=root.querySelector('.route'),dot=root.querySelector('.traveler');
+track.innerHTML=modes.map(n=>'<button class="tab"><span class="fill"></span>'+n+'<span class="scratch"><i></i><i></i><i></i></span></button>').join('');
+const tabs=[...track.children];
+let current=0,history=['Trade','Match','Following'],opened=false,raf=0;
+let topX=[60,180,300],bottomX=[36,108,180,252,324],junctionY=13;
+let previous={mode:0,index:0},target={mode:0,index:0};
+let busy=false,initialized=false;
+const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=t=>Math.max(0,Math.min(1,t));
+const smooth=t=>{t=clamp(t);return t*t*(3-2*t)};
+function selected(){const n=history[current];return opened||!menus[current].includes(n)?4:menus[current].indexOf(n)}
+function fullRoute(m,i){return [[topX[m],0],[topX[m],junctionY],[bottomX[i],junctionY],[bottomX[i],33]]}
+function pathOf(p){return p.map((v,i)=>(i?'L':'M')+v[0]+' '+v[1]).join(' ')}
+function lengthOf(p){let n=0;for(let i=1;i<p.length;i++)n+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);return n}
+function prefix(p,len){
+const result=[p[0]];
+for(let i=1;i<p.length;i++){
+const a=p[i-1],b=p[i],d=Math.hypot(b[0]-a[0],b[1]-a[1]);
+if(d<.00001)continue;
+if(len>=d){result.push(b);len-=d}
+else{result.push([a[0]+(b[0]-a[0])*len/d,a[1]+(b[1]-a[1])*len/d]);break}
+}
+return result;
+}
+function partial(p,len,showDot){
+const pts=prefix(p,Math.max(0,len));
+route.setAttribute('d',pathOf(pts));
+const last=pts[pts.length-1];dot.setAttribute('cx',last[0]);dot.setAttribute('cy',last[1]);dot.setAttribute('opacity',showDot?1:0);
+}
+function paintFinal(m,i){route.setAttribute('d',pathOf(fullRoute(m,i)));dot.setAttribute('opacity',0);busy=false;previous={mode:m,index:i}}
+function layout(){
+const r=connector.getBoundingClientRect();
+if(!r.width)return;
+const center=e=>{const b=e.getBoundingClientRect();return (b.left+b.width/2-r.left)*360/r.width};
+topX=tabs.map(center);
+bottomX=[...sections.querySelectorAll('.section')].map(center);
+if(bottomX.length!==5)bottomX=[36,108,180,252,324];
+const xs=[...topX,...bottomX];
+root.querySelector('.roads').innerHTML='<path d="M'+Math.min(...xs)+' '+junctionY+' H'+Math.max(...xs)+'"/>'+topX.map(x=>'<path d="M'+x+' 0 V'+junctionY+'"/>').join('')+bottomX.map(x=>'<path d="M'+x+' '+junctionY+' V33"/>').join('');
+const unique=[...new Set(xs.map(x=>Math.round(x*100)/100))];
+root.querySelector('.junctions').innerHTML=unique.map(x=>'<circle cx="'+x+'" cy="'+junctionY+'" r="1.4" fill="#55554d"/>').join('');
+cancelAnimationFrame(raf);target={mode:current,index:selected()};paintFinal(target.mode,target.index);
+initialized=true;
+}
+function animateRoute(m,i,animate){
+if(target.mode===m&&target.index===i&&initialized)return;
+const from={...previous};
+if(busy){cancelAnimationFrame(raf);paintFinal(target.mode,target.index);from.mode=previous.mode;from.index=previous.index}
+target={mode:m,index:i};
+if(!animate||!initialized||reduced()){paintFinal(m,i);return}
+const oldPath=fullRoute(from.mode,from.index),newPath=fullRoute(m,i);
+const oldLen=lengthOf(oldPath),newLen=lengthOf(newPath);
+let shared=0;
+if(from.mode===m){
+shared=junctionY;
+const a=bottomX[from.index]-topX[m],b=bottomX[i]-topX[m];
+if(a*b>0)shared+=Math.min(Math.abs(a),Math.abs(b));
+}
+const retreat=Math.max(0,oldLen-shared),advance=Math.max(0,newLen-shared);
+const total=retreat+advance;
+if(total<.1){paintFinal(m,i);return}
+const duration=root.querySelector('.slow').checked?2300:Math.min(750,Math.max(360,280+total*.85));
+const start=performance.now();busy=true;
+function tick(now){
+const t=clamp((now-start)/duration),distance=smooth(t)*total;
+if(distance<retreat){partial(oldPath,oldLen-distance,true)}
+else{partial(newPath,shared+distance-retreat,true)}
+if(t<1)raf=requestAnimationFrame(tick);else paintFinal(m,i);
+}
+raf=requestAnimationFrame(tick);
+}
+function update(animate){
+const active=history[current],idx=selected();
+tabs.forEach((b,i)=>{b.classList.toggle('active',i===current);b.setAttribute('aria-pressed',String(i===current))});
+sections.querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('active',i===idx);b.setAttribute('aria-pressed',String(i===idx));if(i===4)b.setAttribute('aria-expanded',String(opened))});
+animateRoute(current,idx,animate);
+extra.style.display=opened?'flex':'none';
+extra.innerHTML=opened?extras[current].map(n=>'<button class="'+(n===active?'active':'')+'">'+n+'</button>').join(''):'';
+[...extra.children].forEach((b,i)=>b.onclick=()=>{history[current]=extras[current][i];opened=false;update(true)});
+}
+function render(animate){
+sections.innerHTML=menus[current].map(n=>'<button class="section"><span class="corner"></span>'+icon(n)+'<span>'+n+'</span></button>').join('');
+[...sections.children].forEach((b,i)=>b.onclick=()=>{const n=menus[current][i];if(n==='More')opened=!opened;else{history[current]=n;opened=false}update(true)});
+update(animate);
+if(animate&&!reduced())sections.querySelectorAll('button').forEach((b,i)=>b.animate([{opacity:.25},{opacity:1}],{duration:210,delay:i*22,easing:'ease-out',fill:'backwards'}));
+}
+tabs.forEach((b,i)=>b.onclick=()=>{if(i===current)return;current=i;opened=false;render(true)});
+render(false);layout();
+new ResizeObserver(()=>layout()).observe(connector);
+})();
+</script></div></body></html>
