@@ -103,8 +103,6 @@
 .site .world-nav[data-navigation-world=Social] .wn-extras button{padding:6px 10px;border:1px solid var(--line);border-radius:13px;font-size:11px}
 .site .world-nav[data-navigation-world=Social] .wn-extras button.wn-active{background:var(--accent);color:var(--on)}
 .site .world-nav[data-navigation-world=Social] .wn-extra-label{font-size:10px;text-align:center;margin:5px 0}
-.site .world-nav[data-navigation-world=Social] .wn-tab .wn-ico{display:none}
-.site .world-nav[data-navigation-world=Social] .wn-tab{font-size:13px}
 .site .world-nav[data-navigation-world=Japan] *{box-sizing:border-box}
 .site .world-nav[data-navigation-world=Japan] .wn-screen{background:#f8eddb;color:#40332b;border:1px solid #d4bda0;border-radius:15px;padding:12px;overflow:hidden}
 .site .world-nav[data-navigation-world=Japan] .wn-ico{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -134,8 +132,6 @@
 .site .world-nav[data-navigation-world=Japan] .wn-extras button{padding:6px 9px;border:1px solid #c8ae8e;border-radius:4px;font-size:11px}
 .site .world-nav[data-navigation-world=Japan] .wn-extras button.wn-active{background:#a82f25;color:#fff2de}
 .site .world-nav[data-navigation-world=Japan] .wn-extra-label{font-size:10px;text-align:center}
-.site .world-nav[data-navigation-world=Japan] .wn-component{font-size:9px}
-.site .world-nav[data-navigation-world=Japan] .wn-mode{font-size:12px}
 .site .world-nav[data-navigation-world=Cyber]{--bg:#111618;--panel:#192327;--cell:#151e22;--ink:#d0e4e8;--accent:#65f5ff;--line:#38555d;--activeCell:#203d43;--activeInk:#102427;--glow:#65f5ff66}
 .site .world-nav[data-navigation-world=Cyber] *{box-sizing:border-box}
 .site .world-nav[data-navigation-world=Cyber] .wn-screen{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px;overflow:hidden}

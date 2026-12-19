@@ -71,7 +71,7 @@ function cyberSignal(root,mode,i,motion,scale=1){
  if(!motion||i<0)return ()=>{};
  const len=route.getTotalLength(),start=performance.now(),ms=460*scale;
  if(feedback)feedback.textContent='TRANSMITTING...';
- pulse.style.strokeDasharray='12 '+(len+12);route.style.strokeDasharray=len+' '+len;route.style.strokeDashoffset=String(len);
+ pulse.style.strokeDasharray='12 '+(len+12);route.style.strokeDasharray=len+' '+len;route.style.strokeDashoffset=String(len);pulse.style.strokeDashoffset='12';
  let raf=0;
  function tick(now){
  const t=Math.min(1,(now-start)/ms),v=1-Math.pow(1-t,2);
