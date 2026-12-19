@@ -6,7 +6,8 @@ import {navigationArt,navigationPaths,editorialIcons} from './world-navigation-a
 import {createWorldMotion} from './world-navigation-motion';
 
 export type NavigationWorld='Hybrid'|'Editorial'|'Urban'|'Social'|'Japan'|'Cyber';
-type Props={mode:HomeMode;active:string;onMode:(mode:HomeMode)=>void;onAction:(action:HomeShortcut)=>void;theme:NavigationWorld;effects:string};
+type Props={mode:HomeMode;active:string;onMode:(mode:HomeMode)=>void;onAction:(action:HomeShortcut)=>void;theme:NavigationWorld;effects:string;visible:boolean};
+type WorldProps=Props&{collapsed:boolean};
 const modes:HomeMode[]=['Shop','For you','Social'];
 const patches=['#e6d5b0','#d5dfcc','#e7ceca','#dfd3be','#d8cfc1'];
 const angles=[-5,4,-3,5,-4];
@@ -23,12 +24,17 @@ function Lantern({name,id}:{name:string;id:string}){
  </defs><ellipse className="wn-aura" cx="26" cy="34" rx="33" ry="32" fill={'url(#'+id+'a)'}/><path d="M26 0V8" stroke="#80654a" strokeWidth="1.5"/><rect x="8" y="11" width="36" height="43" rx="12" fill="#dcc6a6" stroke="#b5a082"/>
  <rect className="wn-bulb" x="8" y="11" width="36" height="43" rx="12" fill={'url(#'+id+'g)'} stroke="#c97837"/><g className="wn-ribs">{[18,25,32,39,46].map(y=><path key={y} d={'M10 '+y+'Q26 '+(y+2)+' 42 '+y}/>)}</g><rect x="15" y="8" width="22" height="5" rx="1" fill="#514437"/><rect x="15" y="52" width="22" height="5" rx="1" fill="#514437"/><g className="wn-lamp-icon" transform="translate(16 22) scale(.84)"><path d={navigationPaths[name]||navigationPaths.More}/></g></svg>
 }
-function WorldNavigation({mode,active,onMode,onAction,theme,effects}:Props){
+function Fold({collapsed,children}:{collapsed:boolean;children:ReactNode}){
+ return <div className="wn-fold" inert={collapsed}><div className="wn-fold-inner">{children}</div></div>;
+}
+function WorldNavigation({mode,active,onMode,onAction,theme,effects,collapsed}:WorldProps){
  const root=useRef<HTMLDivElement>(null),motion=useRef<ReturnType<typeof createWorldMotion>|null>(null);
  const [expanded,setExpanded]=useState(false),id=useId().replace(/:/g,'');
  const previousMode=useRef(mode);
- const more=previousMode.current===mode&&expanded;
+ const more=!collapsed&&previousMode.current===mode&&expanded;
  useEffect(()=>{previousMode.current=mode;setExpanded(false)},[mode]);
+ useEffect(()=>{if(collapsed)setExpanded(false)},[collapsed]);
+ const fold=(children:ReactNode)=><Fold collapsed={collapsed}>{children}</Fold>;
  const names:string[]=[...primary[mode].map(([name])=>name),'More'];
  const activePrimary=names.slice(0,4).indexOf(active);
  const secondaryActive=!!active&&activePrimary<0;
@@ -61,7 +67,7 @@ function WorldNavigation({mode,active,onMode,onAction,theme,effects}:Props){
   if(theme==='Cyber')return <><span className="wn-port" aria-hidden="true"/><span className="wn-corner" aria-hidden="true"/><span className="wn-bubble"><Icon name={n}/></span><span>{label}</span><span className="wn-meter" aria-hidden="true"><i/><i/><i/></span></>;
   return <><span className="wn-bubble" style={theme==='Social'?{'--bubble':patches[i],'--angle':angles[i]+'deg'} as CSSProperties:undefined}><Icon name={n}/></span><span>{label}</span><span className={theme==='Hybrid'?'wn-indicator':'wn-mark'} aria-hidden="true"/></>;
  }
- const bottom=<nav className={theme==='Japan'?'wn-components':theme==='Hybrid'?'wn-shortcuts':'wn-sections'} aria-label={mode+' shortcuts'}>
+ const bottom=<nav inert={collapsed} className={theme==='Japan'?'wn-components':theme==='Hybrid'?'wn-shortcuts':'wn-sections'} aria-label={mode+' shortcuts'}>
   {theme==='Editorial'&&<Art name="editorialBottom"/>}
   {names.map((n,i)=><button type="button" key={n} className={cls(theme==='Japan'?'wn-component':theme==='Hybrid'?'wn-shortcut':'wn-section',i===selected)}
    aria-pressed={i===4?undefined:i===selected}
@@ -75,16 +81,60 @@ function WorldNavigation({mode,active,onMode,onAction,theme,effects}:Props){
  {secondaryActive&&!more&&<div className={theme==='Editorial'?'wn-current-extra':'wn-extra-label'} aria-label="Current section">{active}</div>}</>;
  let content:ReactNode;
  switch(theme){
- case 'Hybrid':content=<div className="wn-capsule">{top}{bottom}{extras}</div>;break;
- case 'Editorial':content=<div className="wn-navigation">{top}<div className="wn-divider" aria-hidden="true"/>{bottom}{extras}</div>;break;
- case 'Urban':content=<div className="wn-screen"><Art name="urbanTag"/>{top}<Art name="urbanConnector"/>{bottom}{extras}<Art name="urbanFooter"/></div>;break;
- case 'Social':content=<div className="wn-screen"><Art name="socialArt"/><div className="wn-nav">{top}<Art name="socialBridge"/>{bottom}{extras}</div></div>;break;
- case 'Japan':content=<div className="wn-screen"><div className="wn-gate"><Art name="japanSky"/>{top}{bottom}</div>{extras}</div>;break;
- case 'Cyber':content=<div className="wn-screen"><Art name="cyberStatus"/><div className="wn-frame"><div className="wn-nav">{top}<Art name="cyberCircuit"/>{bottom}<Art name="cyberBoard"/>{extras}</div></div><Art name="cyberReadout"/></div>;break;
+ case 'Hybrid':content=<div className="wn-capsule">{top}{fold(<>{bottom}{extras}</>)}</div>;break;
+ case 'Editorial':content=<div className="wn-navigation">{top}{fold(<><div className="wn-divider" aria-hidden="true"/>{bottom}{extras}</>)}</div>;break;
+ case 'Urban':content=<div className="wn-screen">{fold(<Art name="urbanTag"/>)}{top}{fold(<><Art name="urbanConnector"/>{bottom}{extras}<Art name="urbanFooter"/></>)}</div>;break;
+ case 'Social':content=<div className="wn-screen">{fold(<Art name="socialArt"/>)}<div className="wn-nav">{top}{fold(<><Art name="socialBridge"/>{bottom}{extras}</>)}</div></div>;break;
+ case 'Japan':content=<div className="wn-screen"><div className="wn-gate"><Art name="japanSky"/>{top}{bottom}</div>{fold(extras)}</div>;break;
+ case 'Cyber':content=<div className="wn-screen">{fold(<Art name="cyberStatus"/>)}<div className="wn-frame"><div className="wn-nav">{top}{fold(<><Art name="cyberCircuit"/>{bottom}<Art name="cyberBoard"/>{extras}</>)}</div></div>{fold(<Art name="cyberReadout"/>)}</div>;break;
  }
  return <div ref={root} className="world-nav" data-navigation-world={theme}>{content}</div>;
 }
-/** Keep real navigation callbacks and selected section; Clean retains the existing plain controls. */
+/** Scroll-driven accordion. Direction hysteresis and a short settle window prevent
+ * layout/scroll anchoring adjustments from immediately reversing a fold. */
 export function CanvasNavigation(props:Props){
- return <div className="canvas-navigation">{props.effects==='Clean'?<><HomeModes mode={props.mode} onMode={props.onMode}/><HomeShortcuts key={props.mode} mode={props.mode} active={props.active} onAction={props.onAction}/></>:<WorldNavigation key={props.theme} {...props}/>}</div>;
+ const root=useRef<HTMLDivElement>(null);
+ const [collapsed,setCollapsed]=useState(false);
+ const current=useRef(false),settleUntil=useRef(0),lastY=useRef(0),travel=useRef(0);
+ const change=(next:boolean)=>{
+  if(current.current===next)return;
+  current.current=next;travel.current=0;settleUntil.current=performance.now()+320;setCollapsed(next);
+ };
+ useEffect(()=>{
+  lastY.current=Math.max(0,window.scrollY);travel.current=0;
+  if(!props.visible)return;
+  let frame=0;
+  const short=window.matchMedia('(max-height:420px)');
+  const onScroll=()=>{
+   if(frame)return;
+   frame=requestAnimationFrame(()=>{
+    frame=0;
+    const y=Math.max(0,window.scrollY),delta=y-lastY.current;lastY.current=y;
+    if(short.matches||y<=48){change(false);travel.current=0;return}
+    if(performance.now()<settleUntil.current){travel.current=0;return}
+    if(!delta)return;
+    // Keep a focused shortcut accessible, including keyboard-driven scrolling.
+    const focus=document.activeElement;
+    if(focus&&root.current?.contains(focus)&&focus.closest('.wn-fold,.wn-components')){travel.current=0;return}
+    if(delta>0){
+     travel.current=Math.max(0,travel.current)+delta;
+     if(!current.current&&travel.current>=24&&y>=100)change(true);
+    }else{
+     travel.current=Math.min(0,travel.current)+delta;
+     if(current.current&&travel.current<=-16)change(false);
+    }
+   });
+  };
+  const onResize=()=>{if(short.matches)change(false);lastY.current=Math.max(0,window.scrollY);travel.current=0};
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onResize,{passive:true});
+  return ()=>{window.removeEventListener('scroll',onScroll);window.removeEventListener('resize',onResize);cancelAnimationFrame(frame)};
+ },[props.visible]);
+ const onMode=(mode:HomeMode)=>{
+  change(false);settleUntil.current=performance.now()+450;travel.current=0;
+  props.onMode(mode);
+ };
+ return <div ref={root} className="canvas-navigation" data-collapsed={collapsed}>
+ {props.effects==='Clean'?<><HomeModes mode={props.mode} onMode={onMode}/><Fold collapsed={collapsed}><HomeShortcuts key={props.mode} mode={props.mode} active={props.active} onAction={props.onAction}/></Fold></>:<WorldNavigation key={props.theme} {...props} onMode={onMode} collapsed={collapsed}/>}
+ </div>;
 }

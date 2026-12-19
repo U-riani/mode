@@ -108,16 +108,14 @@
 .site .world-nav[data-navigation-world=Japan] .wn-ico{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .site .world-nav[data-navigation-world=Japan] button{font:inherit;background:none;color:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .site .world-nav[data-navigation-world=Japan] button:focus-visible{outline:2px solid #c9964c;outline-offset:-2px}
-.site .world-nav[data-navigation-world=Japan] .wn-gate{position:relative;height:173px;width:100%;isolation:isolate}
-.site .world-nav[data-navigation-world=Japan] .wn-sun{position:absolute;top:2px;left:50%;width:66px;height:66px;transform:translateX(-50%);border-radius:50%;background:#c44632;z-index:0}
-.site .world-nav[data-navigation-world=Japan] .wn-clouds,.site .world-nav[data-navigation-world=Japan] .wn-torii{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
-.site .world-nav[data-navigation-world=Japan] .wn-clouds{z-index:1}
+.site .world-nav[data-navigation-world=Japan] .wn-gate{position:relative;height:143px;width:100%;isolation:isolate}
+.site .world-nav[data-navigation-world=Japan] .wn-torii{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 .site .world-nav[data-navigation-world=Japan] .wn-torii{z-index:2}
-.site .world-nav[data-navigation-world=Japan] .wn-modes{position:absolute;left:10.5%;right:10.5%;top:65px;height:32px;display:grid;grid-template-columns:repeat(3,1fr);isolation:isolate;z-index:3}
+.site .world-nav[data-navigation-world=Japan] .wn-modes{position:absolute;left:10.5%;right:10.5%;top:35px;height:32px;display:grid;grid-template-columns:repeat(3,1fr);isolation:isolate;z-index:3}
 .site .world-nav[data-navigation-world=Japan] .wn-mode{position:relative;z-index:1;font-size:13px;font-weight:650;color:#fff2de;transition:color .3s;padding:0}
 .site .world-nav[data-navigation-world=Japan] .wn-mode.wn-active{color:#713123}
 .site .world-nav[data-navigation-world=Japan] .wn-selection{position:absolute;top:2px;bottom:2px;left:0;width:33.3333%;background:linear-gradient(110deg,#e9c48a,#f8dfae,#e4ba7d);border:1px solid #d1a469;box-shadow:inset 0 0 0 2px #ffe9b750;transition:transform .45s cubic-bezier(.2,.75,.2,1)}
-.site .world-nav[data-navigation-world=Japan] .wn-components{position:absolute;left:11.5%;right:11.5%;top:101px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));z-index:3}
+.site .world-nav[data-navigation-world=Japan] .wn-components{position:absolute;left:11.5%;right:11.5%;top:71px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));z-index:3}
 .site .world-nav[data-navigation-world=Japan] .wn-component{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;padding:0;min-width:0;font-size:10px;position:relative}
 .site .world-nav[data-navigation-world=Japan] .wn-component.wn-active{font-weight:700;color:#87372a}
 .site .world-nav[data-navigation-world=Japan] .wn-lantern{display:block;width:100%;max-width:55px;height:56px;overflow:visible}
@@ -207,5 +205,31 @@
 .site[data-effects=Minimal] .world-nav *::before,
 .site[data-effects=Minimal] .world-nav *::after{animation:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){.site .world-nav *,.site .world-nav *::before,.site .world-nav *::after{transition:none!important;animation:none!important}}
-.site:not([data-effects=Clean]) .marketplace-content #catalog{scroll-margin-top:240px}
-@media(max-height:420px){.site:not([data-effects=Clean]) .marketplace-content #catalog{scroll-margin-top:16px}}
+
+
+/* Scroll accordion: keep the measured art/shortcut DOM mounted. The inner grid
+ * keeps its natural width, so resize observers and existing motion paths remain valid. */
+.site .canvas-navigation{overflow-anchor:none;gap:0}
+.site .canvas-navigation .wn-fold{display:grid;grid-template-rows:1fr;opacity:1;transition:grid-template-rows 220ms cubic-bezier(.2,.75,.2,1),opacity 160ms ease}
+.site .canvas-navigation .wn-fold-inner{min-height:0;overflow:hidden}
+.site .canvas-navigation[data-collapsed=true] .wn-fold{grid-template-rows:0fr;opacity:0;pointer-events:none}
+.site .canvas-navigation .wn-gate{overflow:hidden;transition:height 220ms cubic-bezier(.2,.75,.2,1)}
+.site .world-nav[data-navigation-world=Japan] .wn-torii{height:143px;transition:transform 220ms cubic-bezier(.2,.75,.2,1)}
+.site .world-nav[data-navigation-world=Japan] .wn-modes{transition:transform 220ms cubic-bezier(.2,.75,.2,1)}
+.site .world-nav[data-navigation-world=Japan] .wn-components{transition:opacity 160ms ease}
+.site .canvas-navigation[data-collapsed=true] .world-nav[data-navigation-world=Japan] .wn-gate{height:36px}
+.site .canvas-navigation[data-collapsed=true] .world-nav[data-navigation-world=Japan] :is(.wn-torii,.wn-modes){transform:translateY(-35px)}
+.site .canvas-navigation[data-collapsed=true] .world-nav[data-navigation-world=Japan] .wn-components{opacity:0;pointer-events:none}
+.site .canvas-navigation[data-collapsed=true] .world-nav :is(.wn-screen,.wn-capsule){padding:4px}
+.site .canvas-navigation[data-collapsed=true] .world-nav[data-navigation-world=Social] .wn-nav{padding:3px}
+.site .canvas-navigation[data-collapsed=true] .world-nav[data-navigation-world=Cyber] .wn-nav{padding:8px 5px 5px}
+.site .canvas-navigation[data-collapsed=true] .world-nav[data-navigation-world=Editorial] .wn-track{height:50px}
+.site .canvas-navigation[data-collapsed=true] .world-nav[data-navigation-world=Editorial] .wn-navigation{border-radius:28px}
+.site .canvas-navigation[data-collapsed=true] .home-modes{margin-bottom:0}
+.site .marketplace-content #catalog{scroll-margin-top:240px}
+.site .marketplace-content:has(.canvas-navigation[data-collapsed=true]) #catalog{scroll-margin-top:80px}
+.site[data-effects=Clean] .marketplace-content #catalog{scroll-margin-top:140px}
+.site[data-effects=Clean] .marketplace-content:has(.canvas-navigation[data-collapsed=true]) #catalog{scroll-margin-top:64px}
+.site[data-effects=Minimal] .canvas-navigation .wn-fold{transition:none!important}
+@media(prefers-reduced-motion:reduce){.site .canvas-navigation .wn-fold{transition:none!important}}
+@media(max-height:420px){.site .marketplace-content #catalog,.site[data-effects=Clean] .marketplace-content #catalog{scroll-margin-top:16px}}
