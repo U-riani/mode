@@ -24,7 +24,10 @@
     "reference": "social-creative-club-3.2.0.html"
   },
   "japan": {
-    "status": "exploring"
+    "version": "3.6.3",
+    "design": "Festival Torii",
+    "status": "approved",
+    "reference": "japan-festival-torii-3.6.3.html"
   },
   "cyber": {
     "status": "exploring"
