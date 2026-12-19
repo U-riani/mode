@@ -22,6 +22,7 @@ import './spotlight-ribbon.css';
 import './signature.css';
 import './profile-photo.css';
 import './living-canvas.css';
+import './seller-campaigns.css';
 import '@fontsource-variable/manrope';
 import '@fontsource-variable/playfair-display';
 import '@fontsource-variable/space-grotesk';
