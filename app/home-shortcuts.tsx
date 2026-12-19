@@ -3,8 +3,8 @@ import {useState} from 'react';
 import {Package,Store,Gavel,TrendingUp,Sparkles,Shirt,Shuffle,Users,Camera,MessageCircle,LayoutGrid,Search,SlidersHorizontal,Gift,Tag,PlusCircle} from 'lucide-react';
 import type {HomeMode} from './mixed-home';
 export type HomeShortcut='Trade'|'Stores'|'Auction'|'Trending'|'Match'|'Looks'|'Random'|'Following'|'Moments'|'Gossips'|'Search'|'Filters'|'Play'|'Creators'|'Pieces'|'Offers'|'Campaigns'|'Fashion feed';
-const primary={Shop:[['Trade',Package],['Stores',Store],['Auction',Gavel],['Trending',TrendingUp]],'For you':[['Match',Sparkles],['Looks',Shirt],['Random',Shuffle],['Trending',TrendingUp]],Social:[['Following',Users],['Moments',Camera],['Looks',Shirt],['Gossips',MessageCircle]]} as const;
-const extra={Shop:[['Random',Shuffle],['Offers',Tag],['Filters',SlidersHorizontal],['Campaigns',PlusCircle]],'For you':[['Stores',Store],['Creators',Users],['Pieces',Package],['Play',Gift],['Auction',Gavel],['Campaigns',PlusCircle]],Social:[['Fashion feed',Shirt],['Creators',Users],['Play',Gift],['Stores',Store],['Trade',Package],['Campaigns',PlusCircle]]} as const;
+export const primary={Shop:[['Trade',Package],['Stores',Store],['Auction',Gavel],['Trending',TrendingUp]],'For you':[['Match',Sparkles],['Looks',Shirt],['Random',Shuffle],['Trending',TrendingUp]],Social:[['Following',Users],['Moments',Camera],['Looks',Shirt],['Gossips',MessageCircle]]} as const;
+export const extra={Shop:[['Random',Shuffle],['Offers',Tag],['Filters',SlidersHorizontal],['Campaigns',PlusCircle]],'For you':[['Stores',Store],['Creators',Users],['Pieces',Package],['Play',Gift],['Auction',Gavel],['Campaigns',PlusCircle]],Social:[['Fashion feed',Shirt],['Creators',Users],['Play',Gift],['Stores',Store],['Trade',Package],['Campaigns',PlusCircle]]} as const;
 export function HomeShortcuts({mode,onAction,active}:{mode:HomeMode;onAction:(a:HomeShortcut)=>void;active:string}){
  const [more,setMore]=useState(false);
  const act=(a:HomeShortcut)=>{setMore(false);onAction(a)};
