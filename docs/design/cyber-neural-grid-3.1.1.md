@@ -1,0 +1,3 @@
+# Cyber — Neural Grid — 3.1.1 (approved)
+
+Standalone HTML reference reconstructed from approved interactive preview. Cyan #65f5ff, dark #111618, panel #192327, muted #d0e4e8, lines #38555d. Chamfered frame, central notch, 43px mode tabs, 26px circuit, 72px modules and 17px lower circuit. Two parallel miniature traces and terminals at each outer edge under Shop and Social. No added height. Signal grows along the fixed circuit with white pulse (460ms), selected chip brightens (420ms), interior light (520ms), sequential LEDs, mode slider 400ms, contextual fade 260ms with 25ms stagger. Slow motion and reduced motion. Real navigation uses existing app state rather than the preview's mock history.

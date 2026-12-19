@@ -30,6 +30,9 @@
     "reference": "japan-festival-torii-3.6.3.html"
   },
   "cyber": {
-    "status": "exploring"
+    "version": "3.1.1",
+    "design": "Neural Grid",
+    "status": "approved",
+    "reference": "cyber-neural-grid-3.1.1.html"
   }
 }
