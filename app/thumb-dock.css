@@ -139,3 +139,35 @@
 .site[data-effects=Minimal] .dock-utility-tray,.site[data-effects=Clean] .dock-utility-tray{animation:none}
 .site[data-effects=Minimal] .dock-utility-trigger svg,.site[data-effects=Clean] .dock-utility-trigger svg{transition:none}
 @media(prefers-reduced-motion:reduce){.site .dock-utility-tray{animation:none!important}.site .dock-utility-trigger svg{transition:none!important}}
+
+/* Option B: direct catalog filter access, independent of the sticky header. */
+.site button.floating-filters{
+ position:fixed;z-index:5;right:calc(12px + env(safe-area-inset-right,0px));
+ bottom:calc(var(--filter-dock-height,64px) + 10px);
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;
+ min-height:44px;padding:9px 15px;border:1px solid var(--ink);
+ border-radius:999px;background:var(--ink);color:var(--bg);
+ font-size:12px;font-weight:750;line-height:1.15;white-space:nowrap;
+ box-shadow:0 4px 16px #0003;transition:background-color 160ms,color 160ms;
+}
+.site button.floating-filters[data-active=true]{border-color:var(--ink)}
+.site .floating-filters svg{width:18px;height:18px;flex-shrink:0}
+.site .floating-filter-count{
+ display:grid;place-items:center;min-width:19px;height:19px;padding:0 4px;
+ border-radius:999px;background:var(--accent);color:var(--on);
+ font-size:10px;font-weight:800;font-variant-numeric:tabular-nums;
+}
+.site[data-theme=Editorial] button.floating-filters{background:#762b48;color:#fff5ed;border-color:#762b48;border-radius:22px}
+.site[data-theme=Urban] button.floating-filters{background:#161616;color:#ddf568;border-color:#ddf568;border-radius:3px}
+.site[data-theme=Social] button.floating-filters{background:#52684e;color:#fffdf6;border-color:#52684e;border-radius:15px}
+.site[data-theme=Japan] button.floating-filters{background:#a82f25;color:#fff2de;border-color:#74221b;border-radius:6px}
+.site[data-theme=Cyber] button.floating-filters{background:#192327;color:#65f5ff;border-color:#65f5ff;border-radius:3px;box-shadow:0 0 12px #65f5ff26}
+.site:has(.dock-utilities[data-open=true],.dock-quick-controls) button.floating-filters{visibility:hidden;pointer-events:none}
+.site:has(dialog[open]) button.floating-filters{opacity:0;pointer-events:none}
+@media(min-width:720px){.site button.floating-filters{bottom:calc(16px + env(safe-area-inset-bottom,0px))}}
+@media(max-width:719px) and (min-height:400px){
+ .site:is([data-dock=left],[data-dock=right]) button.floating-filters{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+ .site[data-dock=right] button.floating-filters{left:calc(12px + env(safe-area-inset-left,0px));right:auto}
+}
+.site[data-effects=Minimal] button.floating-filters,.site[data-effects=Clean] button.floating-filters{transition:none}
+@media(prefers-reduced-motion:reduce){.site button.floating-filters{transition:none!important}}

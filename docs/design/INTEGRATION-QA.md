@@ -24,3 +24,10 @@ Feature branch: feature/living-canvas-home. Six approved references remain in do
 - Outside pointer press, Escape, action selection, dock position changes, dock collapse and marketplace dialogs dismiss the tray. Keyboard focus returns to the arrow when activating a tool.
 - Existing left/right dock gesture controls remain independent. Floating side dock grows by one 52px slot; tray opens inward. Collapsed floating dock hides utilities until expanded. Desktop retains its existing footer placement.
 - Check 320px width, short landscape, both hand positions, dock drag/hold, profile navigation, audio continuity, modal focus, cart count, all themes/effects and browser zoom. Browser verification pending.
+
+## Option B — floating catalog filters
+
+- Dedicated 44px minimum-height Filters capsule remains available during scrolling on Shop catalog, Trade, Auction, Trending, Random, Saved and an individual storefront. Not shown for store directory, social/discovery feeds or profiles.
+- Reuses original live filter sheet, filterCount and query state; no parallel filter implementation. The heading filter remains available. Restores the captured document offset on close when the catalog is unchanged, clamped to available results.
+- Measures actual bottom dock height with ResizeObserver. Opposite corner from side docks. Uses theme-specific styles, active-count badge, safe-area offsets and reduced motion. Hides while Quick Tools, dock settings or a native dialog is open.
+- Verify scroll deeply, filter to fewer/no matches, reset, close via X/Escape/show results, dock tray and side positions, safe areas, desktop and all themes. Browser testing pending.
