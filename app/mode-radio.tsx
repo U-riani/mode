@@ -1,5 +1,5 @@
 'use client';
-import {useEffect,useRef,useState} from 'react';
+import {useEffect,useImperativeHandle,useRef,useState,type Ref} from 'react';
 import {Headphones,Radio,Volume2,VolumeX,Play,Pause,X,AudioLines} from 'lucide-react';
 type Theme='Hybrid'|'Editorial'|'Urban'|'Social'|'Japan'|'Cyber';
 const profiles:Record<Theme,{name:string;description:string;hz:number;filter:number;wave:OscillatorType;rate:number}>={
@@ -20,9 +20,12 @@ function createEngine():Engine{
  const mod=ctx.createOscillator(),depth=ctx.createGain();mod.frequency.value=.2;depth.gain.value=.025;mod.connect(depth).connect(toneGain.gain);
  noise.start();tone.start();mod.start();return {ctx,master,nodes:[noise,tone,mod],filter,tone,mod};
 }
-export default function ModeRadio({theme}:{theme:Theme}){
+export type ModeRadioHandle={open:()=>void};
+export default function ModeRadio({theme,controlRef,onPlayingChange}:{theme:Theme;controlRef?:Ref<ModeRadioHandle>;onPlayingChange?:(playing:boolean)=>void}){
  const [mode,setMode]=useState<'world'|'radio'>('world'),[playing,setPlaying]=useState(false),[volume,setVolume]=useState(35),[url,setUrl]=useState(''),[error,setError]=useState(''),[busy,setBusy]=useState(false);
  const panel=useRef<HTMLDialogElement>(null),audio=useRef<HTMLAudioElement>(null),engine=useRef<Engine|null>(null),attempt=useRef(0);
+ useImperativeHandle(controlRef,()=>({open:()=>{if(panel.current&&!panel.current.open)panel.current.showModal()}}),[]);
+ useEffect(()=>{onPlayingChange?.(playing)},[playing,onPlayingChange]);
  const profile=profiles[theme];
  useEffect(()=>{try{const v=localStorage.getItem('mode-radio-volume');if(v!==null&&Number.isFinite(+v))setVolume(Math.max(0,Math.min(100,+v)))}catch{}},[]);
  useEffect(()=>{try{localStorage.setItem('mode-radio-volume',String(volume))}catch{}if(audio.current)audio.current.volume=volume/100;if(engine.current){const {ctx,master}=engine.current;master.gain.setTargetAtTime(playing&&mode==='world'?volume/100:0,ctx.currentTime,.12)}},[volume,playing,mode]);

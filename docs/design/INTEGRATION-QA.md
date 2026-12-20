@@ -16,3 +16,11 @@ Feature branch: feature/living-canvas-home. Six approved references remain in do
 - Folded shortcuts remain mounted for the motion geometry but are inert and clipped. Focused shortcut controls remain accessible while keyboard scrolling. No sticky accordion on short landscape viewports.
 - Japan live gate trimmed from 173px to 143px (excluding wrapper), with sun/clouds removed and the lantern row retained. Collapsed gate shows only the 36px crossbeam. Approved 3.6.3 archive remains unchanged.
 - Test slow/fast scroll, near-bottom scroll anchoring, mode switches with restored scroll positions, keyboard focus, More, profile return, all worlds/effects and mobile Safari. Build/visual verification pending for this change.
+
+## Option E — floating dock utilities
+
+- Right-end arrow toggles a theme-aware floating tray with Radio, Search, Messages and Cart. No extra permanent bottom row. Original header remains a direct-access alternative when visible; no second top arrow.
+- Single ModeRadio instance shares the same playback/volume/stream state and live indicator. Cart badge and actions use real marketplace state. Search/messages/cart call the existing handlers.
+- Outside pointer press, Escape, action selection, dock position changes, dock collapse and marketplace dialogs dismiss the tray. Keyboard focus returns to the arrow when activating a tool.
+- Existing left/right dock gesture controls remain independent. Floating side dock grows by one 52px slot; tray opens inward. Collapsed floating dock hides utilities until expanded. Desktop retains its existing footer placement.
+- Check 320px width, short landscape, both hand positions, dock drag/hold, profile navigation, audio continuity, modal focus, cart count, all themes/effects and browser zoom. Browser verification pending.
