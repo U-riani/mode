@@ -171,3 +171,11 @@
 }
 .site[data-effects=Minimal] button.floating-filters,.site[data-effects=Clean] button.floating-filters{transition:none}
 @media(prefers-reduced-motion:reduce){.site button.floating-filters{transition:none!important}}
+
+/* Movable Filters: viewport-safe drag bounds, independent of document scroll. */
+.site .filter-move-bounds{
+ position:fixed;pointer-events:none;visibility:hidden;
+ inset:calc(12px + env(safe-area-inset-top,0px)) calc(12px + env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) calc(12px + env(safe-area-inset-left,0px));
+}
+.site button.floating-filters{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
+.site button.floating-filters[data-moving=true]{cursor:grabbing;box-shadow:0 6px 20px #0004;outline:1px dashed currentColor;outline-offset:3px;transition:none!important}

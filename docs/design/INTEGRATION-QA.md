@@ -31,3 +31,11 @@ Feature branch: feature/living-canvas-home. Six approved references remain in do
 - Reuses original live filter sheet, filterCount and query state; no parallel filter implementation. The heading filter remains available. Restores the captured document offset on close when the catalog is unchanged, clamped to available results.
 - Measures actual bottom dock height with ResizeObserver. Opposite corner from side docks. Uses theme-specific styles, active-count badge, safe-area offsets and reduced motion. Hides while Quick Tools, dock settings or a native dialog is open.
 - Verify scroll deeply, filter to fewer/no matches, reset, close via X/Escape/show results, dock tray and side positions, safe areas, desktop and all themes. Browser testing pending.
+
+## Movable filter capsule
+
+- Drag the existing Filters capsule in two dimensions; on release it snaps to the nearest left/right edge and keeps the chosen relative vertical position. A normal tap opens the original filter sheet. An 8px movement threshold separates tap from drag; pointer cancel restores the previous saved position.
+- Local storage saves edge and relative height across page changes, theme changes and reloads. If unavailable, placement still works for the mounted component. Default remains lower right (opposite a right-side thumb dock).
+- Safe-area bounds, visible header/sticky navigation, actual bottom dock and side dock collision checks constrain placement. Same-side dock overlap shifts the capsule inward. Reflow on viewport and navigation size changes.
+- Keyboard arrow keys move/switch edges; Home/End move to top/bottom of available area; Enter/Space opens filters. Existing count, visibility and modal behavior retained.
+- Verify touch/mouse drag, drag without opening sheet, pointer cancellation, reload, small viewport, rotation, dock movement/collapse, keyboard and all themes. Browser testing pending.
