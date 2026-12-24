@@ -89,7 +89,7 @@ function WorldNavigation({mode,active,onMode,onAction,theme,effects,collapsed}:W
  case 'Japan':content=<div className="wn-screen"><div className="wn-gate"><Art name="japanSky"/>{top}{bottom}</div>{fold(extras)}</div>;break;
  case 'Cyber':content=<div className="wn-screen">{fold(<Art name="cyberStatus"/>)}<div className="wn-frame"><div className="wn-nav">{top}{fold(<><Art name="cyberCircuit"/>{bottom}<Art name="cyberBoard"/>{extras}</>)}</div></div>{fold(<Art name="cyberReadout"/>)}</div>;break;
  }
- return <div ref={root} className="world-nav" data-navigation-world={theme}>{content}</div>;
+ return <div ref={root} className="world-nav" data-navigation-world={theme} data-more-open={more}>{content}</div>;
 }
 /** Scroll-driven accordion. Direction hysteresis and a short settle window prevent
  * layout/scroll anchoring adjustments from immediately reversing a fold. */
@@ -116,11 +116,15 @@ export function CanvasNavigation(props:Props){
     frame=0;
     const y=Math.max(0,window.scrollY),delta=y-lastY.current;lastY.current=y;
     if(short.matches||atTop(y)){change(false);travel.current=0;return}
+    // More is an explicit choice. Its added rows can move the scroll anchor
+    // even though the shopper has not scrolled. Keep all shortcuts available
+    // until they close More, select a shortcut, or collapse the branch.
+    if(root.current?.querySelector('[data-more-open="true"]')){travel.current=0;return}
     if(performance.now()<settleUntil.current){travel.current=0;return}
     if(!delta)return;
     // Keep a focused shortcut accessible, including keyboard-driven scrolling.
     const focus=document.activeElement;
-    if(focus?.matches(':focus-visible')&&root.current?.contains(focus)&&focus.closest('.wn-fold,.wn-components')){travel.current=0;return}
+    if(focus?.matches(':focus-visible')&&root.current?.contains(focus)&&focus.closest('.wn-fold,.wn-components,.wn-branch')){travel.current=0;return}
     if(delta>0){
      travel.current=Math.max(0,travel.current)+delta;
      if(!current.current&&travel.current>=24&&y>=100)change(true);
@@ -135,12 +139,17 @@ export function CanvasNavigation(props:Props){
   window.addEventListener('resize',onResize,{passive:true});
   return ()=>{window.removeEventListener('scroll',onScroll);window.removeEventListener('resize',onResize);cancelAnimationFrame(frame)};
  },[props.visible]);
+ const settleNavigation=()=>{
+  lastY.current=Math.max(0,window.scrollY);
+  travel.current=0;
+  settleUntil.current=Math.max(settleUntil.current,performance.now()+450);
+ };
  const onMode=(mode:HomeMode)=>{
   if(!window.matchMedia('(max-width:719px)').matches||window.scrollY<=1)change(false);
   settleUntil.current=performance.now()+450;travel.current=0;
   props.onMode(mode);
  };
- return <div ref={root} className="canvas-navigation" data-collapsed={collapsed} data-branch-theme={props.effects==='Clean'?'Clean':props.theme}>
+ return <div ref={root} className="canvas-navigation" onClickCapture={settleNavigation} data-collapsed={collapsed} data-branch-theme={props.effects==='Clean'?'Clean':props.theme}>
  <div className="wn-branch-anchor" id={contentId}>
  {props.effects==='Clean'?<><HomeModes mode={props.mode} onMode={onMode}/><Fold collapsed={collapsed}><HomeShortcuts key={props.mode+':'+collapsed} mode={props.mode} active={props.active} onAction={props.onAction}/></Fold></>:<WorldNavigation key={props.theme} {...props} onMode={onMode} collapsed={collapsed}/>}
  <NavigationBranch theme={props.theme} clean={props.effects==='Clean'} collapsed={collapsed} controls={contentId} onToggle={()=>{lastY.current=Math.max(0,window.scrollY);change(!current.current)}}/>

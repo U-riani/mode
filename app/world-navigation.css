@@ -284,3 +284,6 @@
 @keyframes wn-branch-signal{0%{stroke-dashoffset:55;opacity:0}20%{opacity:1}80%{opacity:1}100%{stroke-dashoffset:0;opacity:0}}
 .site[data-effects=Minimal] .wn-branch *, .site[data-effects=Clean] .wn-branch *{transition:none!important;animation:none!important}
 @media(prefers-reduced-motion:reduce){.site .wn-branch *{transition:none!important;animation:none!important}}
+
+/* More shortcuts should scroll within their own panel, not chain into the page. */
+.site .canvas-navigation :is(.wn-extras,.canvas-more){overscroll-behavior-y:contain;scrollbar-width:thin;}

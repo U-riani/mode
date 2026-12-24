@@ -50,3 +50,8 @@ Feature branch: feature/living-canvas-home. Six approved references remain in do
 ### Branch refinement
 
 - Removed the two lime dots from Hybrid Liquid Drop; retained its oval control, arrow and expanded accent. Restored the original 4px navigation bottom padding and original catalog scroll margins. Only the branch itself overlaps the content underneath; no full-width gap. Mobile returning to the page origin reopens the menu even during the scroll settle interval. Browser QA pending.
+
+### More shortcuts while scrolled
+
+- Opening/closing More changes navigation height and may move the browser's scroll anchor. A capture-phase click settle window resets the scroll baseline before navigation actions, and an explicit data-more-open flag suppresses scroll-driven accordion collapse while More is open, in both themed and Clean navigation. This keeps the open panel accessible until Close, selection, a mode change or explicit branch collapse. Normal auto-collapse resumes once More closes. Existing return-to-top expansion retained.
+- Contain vertical overscroll inside More to avoid scroll chaining. Test Shop/For you/Social More while deep in feed, Close, selection, branch collapse/reopen, keyboard, all effects, desktop and short screens. Browser QA pending.
