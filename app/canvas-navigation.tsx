@@ -4,6 +4,7 @@ import {HomeModes,type HomeMode} from './mixed-home';
 import {HomeShortcuts,primary,extra,type HomeShortcut} from './home-shortcuts';
 import {navigationArt,navigationPaths,editorialIcons} from './world-navigation-art';
 import {createWorldMotion} from './world-navigation-motion';
+import {NavigationBranch} from './navigation-branch';
 
 export type NavigationWorld='Hybrid'|'Editorial'|'Urban'|'Social'|'Japan'|'Cyber';
 type Props={mode:HomeMode;active:string;onMode:(mode:HomeMode)=>void;onAction:(action:HomeShortcut)=>void;theme:NavigationWorld;effects:string;visible:boolean};
@@ -95,6 +96,7 @@ function WorldNavigation({mode,active,onMode,onAction,theme,effects,collapsed}:W
 export function CanvasNavigation(props:Props){
  const root=useRef<HTMLDivElement>(null);
  const [collapsed,setCollapsed]=useState(false);
+ const contentId=useId();
  const current=useRef(false),settleUntil=useRef(0),lastY=useRef(0),travel=useRef(0);
  const change=(next:boolean)=>{
   if(current.current===next)return;
@@ -105,12 +107,13 @@ export function CanvasNavigation(props:Props){
   if(!props.visible)return;
   let frame=0;
   const short=window.matchMedia('(max-height:420px)');
+  const mobile=window.matchMedia('(max-width:719px)');
   const onScroll=()=>{
    if(frame)return;
    frame=requestAnimationFrame(()=>{
     frame=0;
     const y=Math.max(0,window.scrollY),delta=y-lastY.current;lastY.current=y;
-    if(short.matches||y<=48){change(false);travel.current=0;return}
+    if(short.matches||(!mobile.matches&&y<=48)){change(false);travel.current=0;return}
     if(performance.now()<settleUntil.current){travel.current=0;return}
     if(!delta)return;
     // Keep a focused shortcut accessible, including keyboard-driven scrolling.
@@ -121,7 +124,7 @@ export function CanvasNavigation(props:Props){
      if(!current.current&&travel.current>=24&&y>=100)change(true);
     }else{
      travel.current=Math.min(0,travel.current)+delta;
-     if(current.current&&travel.current<=-16)change(false);
+     if(!mobile.matches&&current.current&&travel.current<=-16)change(false);
     }
    });
   };
@@ -131,10 +134,14 @@ export function CanvasNavigation(props:Props){
   return ()=>{window.removeEventListener('scroll',onScroll);window.removeEventListener('resize',onResize);cancelAnimationFrame(frame)};
  },[props.visible]);
  const onMode=(mode:HomeMode)=>{
-  change(false);settleUntil.current=performance.now()+450;travel.current=0;
+  if(!window.matchMedia('(max-width:719px)').matches)change(false);
+  settleUntil.current=performance.now()+450;travel.current=0;
   props.onMode(mode);
  };
- return <div ref={root} className="canvas-navigation" data-collapsed={collapsed}>
- {props.effects==='Clean'?<><HomeModes mode={props.mode} onMode={onMode}/><Fold collapsed={collapsed}><HomeShortcuts key={props.mode} mode={props.mode} active={props.active} onAction={props.onAction}/></Fold></>:<WorldNavigation key={props.theme} {...props} onMode={onMode} collapsed={collapsed}/>}
+ return <div ref={root} className="canvas-navigation" data-collapsed={collapsed} data-branch-theme={props.effects==='Clean'?'Clean':props.theme}>
+ <div className="wn-branch-anchor" id={contentId}>
+ {props.effects==='Clean'?<><HomeModes mode={props.mode} onMode={onMode}/><Fold collapsed={collapsed}><HomeShortcuts key={props.mode+':'+collapsed} mode={props.mode} active={props.active} onAction={props.onAction}/></Fold></>:<WorldNavigation key={props.theme} {...props} onMode={onMode} collapsed={collapsed}/>}
+ <NavigationBranch theme={props.theme} clean={props.effects==='Clean'} collapsed={collapsed} controls={contentId} onToggle={()=>{lastY.current=Math.max(0,window.scrollY);change(!current.current)}}/>
+ </div>
  </div>;
 }
