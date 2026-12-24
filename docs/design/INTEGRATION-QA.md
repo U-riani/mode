@@ -57,3 +57,7 @@ Feature branch: feature/living-canvas-home. Six approved references remain in do
 - Contain vertical overscroll inside More to avoid scroll chaining. Test Shop/For you/Social More while deep in feed, Close, selection, branch collapse/reopen, keyboard, all effects, desktop and short screens. Browser QA pending.
 
 - Regression: expand while deep in feed, tap More without selecting anything, verify it stays open without a gesture, then swipe upward on the product feed immediately or after a delay. The full menu must auto-collapse at the original scroll threshold (24px, page offset >=100px). Reopening the branch must show primary shortcuts, not stale More. Scroll within the More list must not collapse it. Browser verification pending.
+
+### Hide the expansion branch at page origin
+
+- At the very top (scrollY <= 1px), the menu stays expanded and the branch is not rendered, so it cannot intercept taps or be tab-focused. Away from the origin the existing mobile branch returns, reflecting expansion state. Scroll, viewport resize and marketplace visibility changes synchronize the top-state flag; the toggle also checks the live scroll position. No additional layout space. Desktop, short viewport, More and filter collision rules remain unchanged. Browser QA pending.

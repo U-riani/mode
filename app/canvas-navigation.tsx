@@ -96,6 +96,7 @@ function WorldNavigation({mode,active,onMode,onAction,theme,effects,collapsed}:W
 export function CanvasNavigation(props:Props){
  const root=useRef<HTMLDivElement>(null);
  const [collapsed,setCollapsed]=useState(false);
+ const [atPageTop,setAtPageTop]=useState(true);
  const contentId=useId();
  const current=useRef(false),settleUntil=useRef(0),lastY=useRef(0),travel=useRef(0);
  const change=(next:boolean)=>{
@@ -109,12 +110,14 @@ export function CanvasNavigation(props:Props){
   const short=window.matchMedia('(max-height:420px)');
   const mobile=window.matchMedia('(max-width:719px)');
   const atTop=(y:number)=>y<=(mobile.matches?1:48);
+  setAtPageTop(lastY.current<=1);
   if(atTop(lastY.current)||short.matches)change(false);
   const onScroll=()=>{
    if(frame)return;
    frame=requestAnimationFrame(()=>{
     frame=0;
     const y=Math.max(0,window.scrollY),delta=y-lastY.current;lastY.current=y;
+    setAtPageTop(y<=1);
     if(short.matches||atTop(y)){change(false);travel.current=0;return}
     // Ignore the brief scroll-anchor adjustment after opening More, not
     // subsequent browsing. A fresh downward gesture can end this grace period.
@@ -156,7 +159,7 @@ export function CanvasNavigation(props:Props){
   const onWheel=(e:WheelEvent)=>{
    if(!e.ctrlKey&&e.deltaY>0&&Math.abs(e.deltaY)>Math.abs(e.deltaX)&&!inMore(e.target))resumeScroll();
   };
-  const onResize=()=>{lastY.current=Math.max(0,window.scrollY);if(short.matches||atTop(lastY.current))change(false);travel.current=0};
+  const onResize=()=>{lastY.current=Math.max(0,window.scrollY);setAtPageTop(lastY.current<=1);if(short.matches||atTop(lastY.current))change(false);travel.current=0};
   window.addEventListener('touchstart',onTouchStart,{passive:true});
   window.addEventListener('touchmove',onTouchMove,{passive:true});
   window.addEventListener('touchend',onTouchEnd,{passive:true});
@@ -184,7 +187,7 @@ export function CanvasNavigation(props:Props){
  return <div ref={root} className="canvas-navigation" onClickCapture={settleNavigation} data-collapsed={collapsed} data-branch-theme={props.effects==='Clean'?'Clean':props.theme}>
  <div className="wn-branch-anchor" id={contentId}>
  {props.effects==='Clean'?<><HomeModes mode={props.mode} onMode={onMode}/><Fold collapsed={collapsed}><HomeShortcuts key={props.mode+':'+collapsed} mode={props.mode} active={props.active} onAction={props.onAction}/></Fold></>:<WorldNavigation key={props.theme} {...props} onMode={onMode} collapsed={collapsed}/>}
- <NavigationBranch theme={props.theme} clean={props.effects==='Clean'} collapsed={collapsed} controls={contentId} onToggle={()=>{lastY.current=Math.max(0,window.scrollY);change(!current.current)}}/>
+ {!atPageTop&&<NavigationBranch theme={props.theme} clean={props.effects==='Clean'} collapsed={collapsed} controls={contentId} onToggle={()=>{lastY.current=Math.max(0,window.scrollY);if(lastY.current<=1){setAtPageTop(true);change(false);return}change(!current.current)}}/>}
  </div>
  </div>;
 }
