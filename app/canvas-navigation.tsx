@@ -116,10 +116,8 @@ export function CanvasNavigation(props:Props){
     frame=0;
     const y=Math.max(0,window.scrollY),delta=y-lastY.current;lastY.current=y;
     if(short.matches||atTop(y)){change(false);travel.current=0;return}
-    // More is an explicit choice. Its added rows can move the scroll anchor
-    // even though the shopper has not scrolled. Keep all shortcuts available
-    // until they close More, select a shortcut, or collapse the branch.
-    if(root.current?.querySelector('[data-more-open="true"]')){travel.current=0;return}
+    // Ignore the brief scroll-anchor adjustment after opening More, not
+    // subsequent browsing. A fresh downward gesture can end this grace period.
     if(performance.now()<settleUntil.current){travel.current=0;return}
     if(!delta)return;
     // Keep a focused shortcut accessible, including keyboard-driven scrolling.
@@ -134,10 +132,44 @@ export function CanvasNavigation(props:Props){
     }
    });
   };
+  // An intentional page-scroll gesture immediately after opening More must
+  // not be swallowed by the click settle window. Scrolling inside More itself
+  // is not a request to collapse the page navigation.
+  let touch:{id:number;x:number;y:number;insideMore:boolean}|null=null;
+  const inMore=(target:EventTarget|null)=>target instanceof Element&&!!target.closest('.wn-extras,.canvas-more');
+  const resumeScroll=()=>{
+   if(!root.current?.querySelector('[data-more-open="true"]'))return;
+   if(performance.now()<settleUntil.current){
+    lastY.current=Math.max(0,window.scrollY);travel.current=0;settleUntil.current=0;
+   }
+  };
+  const onTouchStart=(e:TouchEvent)=>{
+   const t=e.touches[0];
+   touch=e.touches.length===1&&t?{id:t.identifier,x:t.clientX,y:t.clientY,insideMore:inMore(e.target)}:null;
+  };
+  const onTouchMove=(e:TouchEvent)=>{
+   if(!touch||touch.insideMore||e.touches.length!==1)return;
+   const t=Array.from(e.touches).find(t=>t.identifier===touch?.id);
+   if(t&&touch.y-t.clientY>=8&&touch.y-t.clientY>Math.abs(t.clientX-touch.x))resumeScroll();
+  };
+  const onTouchEnd=()=>{touch=null};
+  const onWheel=(e:WheelEvent)=>{
+   if(!e.ctrlKey&&e.deltaY>0&&Math.abs(e.deltaY)>Math.abs(e.deltaX)&&!inMore(e.target))resumeScroll();
+  };
   const onResize=()=>{lastY.current=Math.max(0,window.scrollY);if(short.matches||atTop(lastY.current))change(false);travel.current=0};
+  window.addEventListener('touchstart',onTouchStart,{passive:true});
+  window.addEventListener('touchmove',onTouchMove,{passive:true});
+  window.addEventListener('touchend',onTouchEnd,{passive:true});
+  window.addEventListener('touchcancel',onTouchEnd,{passive:true});
+  window.addEventListener('wheel',onWheel,{passive:true});
   window.addEventListener('scroll',onScroll,{passive:true});
   window.addEventListener('resize',onResize,{passive:true});
-  return ()=>{window.removeEventListener('scroll',onScroll);window.removeEventListener('resize',onResize);cancelAnimationFrame(frame)};
+  return ()=>{
+   window.removeEventListener('touchstart',onTouchStart);window.removeEventListener('touchmove',onTouchMove);
+   window.removeEventListener('touchend',onTouchEnd);window.removeEventListener('touchcancel',onTouchEnd);
+   window.removeEventListener('wheel',onWheel);
+   window.removeEventListener('scroll',onScroll);window.removeEventListener('resize',onResize);cancelAnimationFrame(frame);
+  };
  },[props.visible]);
  const settleNavigation=()=>{
   lastY.current=Math.max(0,window.scrollY);
