@@ -108,12 +108,14 @@ export function CanvasNavigation(props:Props){
   let frame=0;
   const short=window.matchMedia('(max-height:420px)');
   const mobile=window.matchMedia('(max-width:719px)');
+  const atTop=(y:number)=>y<=(mobile.matches?1:48);
+  if(atTop(lastY.current)||short.matches)change(false);
   const onScroll=()=>{
    if(frame)return;
    frame=requestAnimationFrame(()=>{
     frame=0;
     const y=Math.max(0,window.scrollY),delta=y-lastY.current;lastY.current=y;
-    if(short.matches||(!mobile.matches&&y<=48)){change(false);travel.current=0;return}
+    if(short.matches||atTop(y)){change(false);travel.current=0;return}
     if(performance.now()<settleUntil.current){travel.current=0;return}
     if(!delta)return;
     // Keep a focused shortcut accessible, including keyboard-driven scrolling.
@@ -128,13 +130,13 @@ export function CanvasNavigation(props:Props){
     }
    });
   };
-  const onResize=()=>{if(short.matches)change(false);lastY.current=Math.max(0,window.scrollY);travel.current=0};
+  const onResize=()=>{lastY.current=Math.max(0,window.scrollY);if(short.matches||atTop(lastY.current))change(false);travel.current=0};
   window.addEventListener('scroll',onScroll,{passive:true});
   window.addEventListener('resize',onResize,{passive:true});
   return ()=>{window.removeEventListener('scroll',onScroll);window.removeEventListener('resize',onResize);cancelAnimationFrame(frame)};
  },[props.visible]);
  const onMode=(mode:HomeMode)=>{
-  if(!window.matchMedia('(max-width:719px)').matches)change(false);
+  if(!window.matchMedia('(max-width:719px)').matches||window.scrollY<=1)change(false);
   settleUntil.current=performance.now()+450;travel.current=0;
   props.onMode(mode);
  };

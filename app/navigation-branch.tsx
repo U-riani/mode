@@ -11,7 +11,7 @@ export function NavigationBranch({theme,collapsed,clean,onToggle,controls}:{them
  <path d="M0 0H83" stroke="#fff" strokeWidth="2"/>
  <path d="M17 7Q23 22 41.5 23Q60 22 66 7" stroke="#eeece6" fill="none"/>
  <rect className="wn-branch-pill" x="27" y="4" width="29" height="18" rx="9" fill="#efeee9"/>
- {arrow}<circle cx="20" cy="12.5" r="2" fill="#c9dc79"/><circle cx="63" cy="12.5" r="2" fill="#c9dc79"/>
+ {arrow}
  </>;break;
  case 'Editorial':art=<>
  <path d="M19 0H64V31L41.5 24L19 31Z" fill="#762b48"/>

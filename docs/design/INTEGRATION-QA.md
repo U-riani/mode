@@ -42,7 +42,11 @@ Feature branch: feature/living-canvas-home. Six approved references remain in do
 
 ## Mobile manual accordion — seamless thematic branches
 
-- Mobile width <=719px, height >420px: scrolling down automatically collapses; upward scrolling (including returning to top) no longer opens it. Bottom-right attached branch manually toggles either state. Switching modes preserves expansion state on mobile; desktop retains original scroll behavior. Very short viewports retain full non-sticky navigation and no branch.
-- Branch sits outside clipped theme artwork and follows actual accordion height. No reduction in the three mode tabs' width. 83x44px touch area; reserved 44px strip includes the branch in filter collision calculations. Clean uses a plain branch; Minimal and reduced motion suppress decorative animation.
+- Mobile width <=719px, height >420px: scrolling down automatically collapses; upward scrolling away from the top leaves it compact. Returning to the page origin (within 1px) automatically expands. Bottom-right attached branch manually toggles either state. Switching modes preserves expansion state on mobile except at the page origin; desktop retains original scroll behavior. Very short viewports retain full non-sticky navigation and no branch.
+- Branch sits outside clipped theme artwork and follows actual accordion height. No reduction in the three mode tabs' width. 83x44px touch area; absolute overlay adds no container height. Filter collision calculations include the protruding branch separately. Clean uses a plain branch; Minimal and reduced motion suppress decorative animation.
 - Hybrid Liquid Drop and Cyber Neural Connector use the enhanced 1.1.0 preview artwork; Editorial Silk Bookmark, Urban Street Tag, Social Sticker Flap and Japan wooden Ema use 1.0.0 concepts. Ema selected as the default from the Japan alternatives. Existing theme artwork and paths remain unchanged.
 - Test mobile scroll in both directions, top return, toggling, switching modes while compact, More, keyboard focus, modal/profile navigation, screen resizing, all themes and effects, desktop and movable filter interactions. Browser QA pending.
+
+### Branch refinement
+
+- Removed the two lime dots from Hybrid Liquid Drop; retained its oval control, arrow and expanded accent. Restored the original 4px navigation bottom padding and original catalog scroll margins. Only the branch itself overlaps the content underneath; no full-width gap. Mobile returning to the page origin reopens the menu even during the scroll settle interval. Browser QA pending.

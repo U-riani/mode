@@ -27,10 +27,12 @@ export function FloatingFilters({count,side,onOpen}:{count:number;side:DockSide;
   const sideDock=!!(fixed&&dock&&dock.height>dock.width&&side!=='bottom');
   const topNav=site?.querySelector<HTMLElement>('.marketplace-content .canvas-navigation');
   const header=site?.querySelector<HTMLElement>('header');
+  const branch=topNav?.querySelector<HTMLElement>('.wn-branch');
   let top=area.top,bottom=area.bottom-rect.height;
   if(fixed&&dock&&!sideDock)bottom=Math.min(bottom,dock.top-10-rect.height);
   // Leave the visible header and sticky navigation available for normal taps.
-  for(const node of [header,topNav]){
+  // The branch is an absolute overlay, so include its touch bounds separately.
+  for(const node of [header,topNav,branch]){
    if(!node||!node.getClientRects().length)continue;
    const r=node.getBoundingClientRect();
    if(r.bottom>top&&r.top<Math.min(area.bottom,bottom+rect.height))top=Math.max(top,r.bottom+8);

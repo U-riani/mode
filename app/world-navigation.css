@@ -239,8 +239,9 @@
 .site .wn-branch-anchor{position:relative;min-width:0}
 .site .wn-branch{display:none}
 @media(max-width:719px) and (min-height:421px){
- .site .canvas-navigation{padding-bottom:44px;background:linear-gradient(var(--bg) 0 calc(100% - 44px),transparent calc(100% - 44px));pointer-events:none}
- .site .wn-branch-anchor{pointer-events:auto}
+ /* Overlay the branch on content, not a full-width reserved row. Keep the original 4px navigation padding. */
+ .site .canvas-navigation{padding-bottom:4px;background:var(--bg);overflow:visible}
+ .site .wn-branch-anchor{overflow:visible}
  .site .canvas-navigation .wn-branch{
   position:absolute;z-index:6;top:100%;right:calc(max(12px,(100% - 640px)/2) + 16px);margin:0;
   width:83px;height:44px;min-height:44px;display:grid;place-items:start center;
@@ -273,11 +274,7 @@
  .site .wn-branch-signal{stroke-dasharray:8 45;opacity:0}
  .site .canvas-navigation[data-collapsed=false] .wn-branch-signal{animation:wn-branch-signal .65s ease-out}
  .site .canvas-navigation[data-collapsed=false] .wn-branch-led{fill:#baffff;filter:drop-shadow(0 0 3px #65f5ff)}
- /* The reserved touch strip is included in the filter collision bounds. */
- .site .marketplace-content #catalog{scroll-margin-top:284px}
- .site .marketplace-content:has(.canvas-navigation[data-collapsed=true]) #catalog{scroll-margin-top:124px}
- .site[data-effects=Clean] .marketplace-content #catalog{scroll-margin-top:184px}
- .site[data-effects=Clean] .marketplace-content:has(.canvas-navigation[data-collapsed=true]) #catalog{scroll-margin-top:108px}
+ /* Use the existing catalog scroll margins; the branch is out of normal flow. */
 }
 @keyframes wn-branch-gel{0%{transform:scaleX(1.08) scaleY(.68)}48%{transform:scaleX(.96) scaleY(1.15)}76%{transform:scaleX(1.025) scaleY(.96)}100%{transform:none}}
 @keyframes wn-branch-silk{0%{transform:scaleY(.6) skewX(-6deg)}65%{transform:scaleY(1.1) skewX(3deg)}100%{transform:none}}
