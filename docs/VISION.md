@@ -4,16 +4,18 @@
 **Document status:** Living product reference, revision 1 — 15 December 2026  
 **Current prototype baseline:** v0.12.0 (frontend, fictional data).  
 **Product name:** mode. (working name).  
-**Principle:** Commerce first. Community makes commerce better.
+**Principle:** Simple by default. Powerful by choice. Commerce and community reinforce one another.
 
 ## 1. North star
-Build a mobile-first independent fashion marketplace that feels like a living fashion community. Buyers discover and shop, sellers find audiences and grow, and creators inspire and earn. Social content, entertainment and personalization support commerce rather than turning mode. into a general-purpose social network or a TikTok/Facebook copy.
+Build a mobile-first fashion and lifestyle ecosystem that combines independent commerce, social interaction, creative expression and professional growth. Buyers discover and shop, sellers find audiences and grow, and creators inspire and can eventually earn. Fashion is the connecting identity, not a clothing-only boundary: style-related technology, collectible design, beauty, culture and creative services can belong. Ordinary social participation requires neither selling nor monetization. Do not copy general-purpose social networks or become an unrestricted general marketplace.
 
 The experience combines a fashion magazine's visual quality, a marketplace's usability, a collector's auction room, personal fashion discovery, and a community where independent businesses and creative people can thrive.
 
 Brand language under consideration: “Fashion is alive”, “Your fashion. Your community”, “One community. Six living worlds”, “Your fashion. Your frequency.” These are working copy, not final branding.
 
 ## 2. Product principles
+- Progressive disclosure at every stage: clear default actions, optional advanced control, shared drafts/state and no compulsory professional mode. Reveal complexity where it is useful, not in the entry experience.
+- Roles are additive: anyone may shop, socialize, sell, offer services or grow as a creator. Commercial actions may require appropriate permissions, verification and safety controls.
 - Commerce first: keep buying, selling, product discovery and trading easy to find.
 - Community with purpose: fashion posts, recommendations, outfits and creator partnerships connect back to products, sellers or fashion knowledge.
 - Opportunity for everyone: independent and new sellers, small stores and emerging creators deserve meaningful discovery without having to buy ads.
@@ -284,3 +286,10 @@ The approved Magazine design has no public interest-chip row. The cover story us
 
 ### Archive profile experiment
 The cover-first reference is an alternative to Magazine: broad cover and discreet signature, portrait beside the name and quick actions, full biography and optional public location/site, icon-only accessible standard tabs and a three-column visual gallery. Commerce facts remain available in Shop and About. Use real public content and preserve owner choice of presentation. The Magazine baseline is preserved on a separate branch.
+
+## Revision 15 — Progressive fashion and lifestyle ecosystem
+- Preserve the six visual themes, established top/bottom navigation design, navigation continuity, radio and profile expression. Shop is commerce; For You is inspiration and discovery; Social is people and relationships. Shared content is allowed where relevant, but each section has a clear primary purpose.
+- Expand categories intentionally around style, identity, creativity and culture, including retro phones and cameras, design objects, beauty and collectibles. Services such as styling, tailoring, photography and creative work need distinct quotation/booking flows; do not treat services as products in a shopping bag.
+- Let anyone grow into an influencer without needing an existing audience. Build fair organic discovery and optional introductory promotion, shoppable content, creator portfolios, analytics, brand matching, partnerships and eventually disclosed monetization. No fake metrics, guaranteed reach or pay-to-be-discovered requirement.
+- Professional tools should be contextual and adaptable to the activities a user chooses, with accessible quick and advanced workflows at every stage. Keep Personal Studio as profile expression. Real targeting, commercial permissions, payouts, booking, authentication and analytics remain backend work.
+- Implementation order: extensible catalogue and Shop clarity; distinct For You and Social experiences; first-visit guidance; creator growth and adaptive professional tools; service and partnership flows. Work on feature/progressive-experience, review and test before merging into dev.

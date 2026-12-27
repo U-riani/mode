@@ -340,9 +340,13 @@ export const demoProducts=[
     "method": "Offer",
     "store": "Your Style Edit",
     "art": "demo-piece-32"
-  }
+  },
+  {id:33,name:'Retro Nokia 3310',kind:'Style & technology',size:'',price:95,seller:'alexstudio',rating:4.9,method:'Fixed',store:'VOID Studio',art:'retro-phone',attributes:{Model:'3310','Release year':'2000','Working condition':'Tested / working'}},
+  {id:34,name:'Retro Nokia 8210',kind:'Style & technology',size:'',price:145,seller:'alexstudio',rating:4.9,method:'Offer',store:'VOID Studio',art:'retro-phone-compact',attributes:{Model:'8210','Release year':'1999','Working condition':'Tested / working'}}
 ];
 export const demoProductDetails:Record<number,{condition:string;color:string;brand:string;verified:boolean}>={
+  33:{condition:'Good',color:'Blue',brand:'Nokia',verified:true},
+  34:{condition:'Like new',color:'Silver',brand:'Nokia',verified:true},
   "5": {
     "condition": "Like new",
     "color": "Olive",

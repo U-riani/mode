@@ -75,3 +75,8 @@
 .site .canvas-page-actions button[aria-expanded=true]{background:var(--accent);color:var(--on)}
 @media(max-width:360px){.site .home-stream{gap:8px}.site .home-stream .home-card:is([data-kind=store],[data-kind=look]){padding:8px}}
 @media(max-height:420px){.site .canvas-navigation{position:relative}}
+
+/* Progressive catalogue controls: same theme tokens and filter sheet, optional depth. */
+.catalogue-advanced-filters{border:1px solid var(--line, currentColor);border-radius:12px;padding:0 12px;margin:8px 0}
+.catalogue-advanced-filters>summary{cursor:pointer;min-height:44px;padding:12px 0;font-weight:600;list-style-position:inside}
+.catalogue-advanced-fields{display:grid;gap:12px;padding:4px 0 12px}
