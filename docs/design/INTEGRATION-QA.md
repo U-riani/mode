@@ -61,3 +61,9 @@ Feature branch: feature/living-canvas-home. Six approved references remain in do
 ### Hide the expansion branch at page origin
 
 - At the very top (scrollY <= 1px), the menu stays expanded and the branch is not rendered, so it cannot intercept taps or be tab-focused. Away from the origin the existing mobile branch returns, reflecting expansion state. Scroll, viewport resize and marketplace visibility changes synchronize the top-state flag; the toggle also checks the live scroll position. No additional layout space. Desktop, short viewport, More and filter collision rules remain unchanged. Browser QA pending.
+
+## Saved theme on reload — prevent Hybrid flash
+
+- The existing `mode-style` local storage format remains unchanged. The document-head bootstrap validates the saved theme/effects before marketplace markup paints; a non-default saved style displays its matching background and hides only the mismatched server markup. React restores the preference in a layout effect and removes the gate after the correct world and effects commit. Theme selection is persisted synchronously after commit; initial default markup remains hydration-compatible. Invalid/unavailable storage safely uses Hybrid/Immersive. No new loader animation, delay, or theme transition on startup. If hydration fails entirely after a successful non-default boot, only the themed background is shown until the page reloads successfully.
+- Verify reloads for every world/effects combination, throttled JS/network, invalid/blocked storage, first visit, immediate refresh after selection and console hydration errors. Browser QA pending.
+- Frontend workflow now runs on dev pushes, so subsequent fixes to dev get build/typecheck validation.

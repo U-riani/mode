@@ -25,10 +25,12 @@ import './living-canvas.css';
 import './seller-campaigns.css';
 import './canvas-system.css';
 import './world-navigation.css';
+import './style-boot.css';
+import {styleBootScript} from './style-preferences';
 import '@fontsource-variable/manrope';
 import '@fontsource-variable/playfair-display';
 import '@fontsource-variable/space-grotesk';
 import type {Metadata} from 'next';
 import type {ReactNode} from 'react';
 export const metadata:Metadata={title:'mode. — Fashion community',description:'Discover your style. Connect with independent fashion lovers. Buy, sell and explore.'};
-export default function Layout({children}:{children:ReactNode}){return <html lang="en"><body>{children}</body></html>}
+export default function Layout({children}:{children:ReactNode}){return <html lang="en" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{__html:styleBootScript}}/></head><body>{children}</body></html>}

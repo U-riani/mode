@@ -23,8 +23,7 @@ import {StoreFront,CommunityInbox} from './community';
 import {LivingAtmosphere,FilterSignature} from './living-worlds';
 import {AuctionRoom,OfferRoom} from './trade-rooms';
 import {Home,Compass,PlusCircle,Heart,UserRound,Gem,Zap,Sparkles,Flower2,Cpu,ShoppingBag,SlidersHorizontal,Search,Shuffle,X,ArrowUpRight,Check,Store,Gavel,ChevronLeft,ChevronRight,Pause,Play,ZoomIn,ZoomOut,ShieldCheck,ArrowLeft,Package,MessageCircle} from 'lucide-react';
-const themes=['Hybrid','Editorial','Urban','Social','Japan','Cyber'] as const;
-type Theme=typeof themes[number];
+import {themes,type Theme,defaultStyle,readStylePreferences,styleStorageKey} from './style-preferences';
 const themeIcons={Hybrid:Sparkles,Editorial:Gem,Urban:Zap,Social:Heart,Japan:Flower2,Cyber:Cpu};
 const sections=['Trade','Stores','Auction','Random','Trending','Saved','Discover','Gossips','Home'] as const;
 type Section=typeof sections[number];
@@ -45,13 +44,19 @@ Social:{label:'The Club',headline:'Find your people.',description:'Good style is
 Japan:{label:'Tokyo Dreams',headline:'Quiet rebellion.',description:'A different rhythm. A different wardrobe.',colors:['#f1eee5','#20201e','#bd302a']},
 Cyber:{label:'Future Protocol',headline:'FUTURE / FORM',description:'Engineered for individuality.',colors:['#151719','#c5cbce','#65f5ff']}};
 export default function Marketplace(){
-const [theme,T]=useState<Theme>('Hybrid'),[effects,E]=useState('Immersive'),[ready,R]=useState(false),[section,S]=useState<Section>('Home'),[query,Q]=useState(''),[category,C]=useState('All'),[size,Z]=useState('All'),[max,M]=useState(500),[sort,O]=useState('Recommended'),[store,U]=useState(''),[saved,F]=useState<number[]>(demoSavedProducts),[cart,K]=useState<number[]>(demoBag),[order,B]=useState(products.map(p=>p.id)),[dialog,setDialog]=useState(''),[selected,P]=useState<Product>(products[0]),[amount,A]=useState(''),[bids,J]=useState<Record<number,number>>({}),[notice,N]=useState(''),[conditions,SC]=useState<string[]>([]),[colors,CL]=useState<string[]>([]),[method,SM]=useState('All'),[verified,SV]=useState(false),[min,MI]=useState(0);
+const [theme,T]=useState<Theme>(defaultStyle.theme),[effects,E]=useState(defaultStyle.effects),[ready,R]=useState(false),[section,S]=useState<Section>('Home'),[query,Q]=useState(''),[category,C]=useState('All'),[size,Z]=useState('All'),[max,M]=useState(500),[sort,O]=useState('Recommended'),[store,U]=useState(''),[saved,F]=useState<number[]>(demoSavedProducts),[cart,K]=useState<number[]>(demoBag),[order,B]=useState(products.map(p=>p.id)),[dialog,setDialog]=useState(''),[selected,P]=useState<Product>(products[0]),[amount,A]=useState(''),[bids,J]=useState<Record<number,number>>({}),[notice,N]=useState(''),[conditions,SC]=useState<string[]>([]),[colors,CL]=useState<string[]>([]),[method,SM]=useState('All'),[verified,SV]=useState(false),[min,MI]=useState(0);
 const radioControl=useRef<ModeRadioHandle>(null),[radioPlaying,setRadioPlaying]=useState(false);
 const [dockSide,setDockSide]=useState<DockSide>('bottom'),[dockHeight,setDockHeight]=useState(250),[dockOpacity,setDockOpacity]=useState(50),[dockCollapsed,setDockCollapsed]=useState(false),[dockReady,setDockReady]=useState(false);
 useEffect(()=>{try{const p=JSON.parse(localStorage.getItem('mode-dock')||'{}');if(['left','right','bottom'].includes(p.side))setDockSide(p.side);if(typeof p.height==='number'&&Number.isFinite(p.height))setDockHeight(Math.max(150,Math.min(400,Math.round(p.height))));if(typeof p.opacity==='number'&&Number.isFinite(p.opacity))setDockOpacity(Math.max(20,Math.min(100,Math.round(p.opacity/5)*5)))}catch{}setDockReady(true)},[]);
 useEffect(()=>{if(dockReady)try{localStorage.setItem('mode-dock',JSON.stringify({side:dockSide,height:dockHeight,opacity:dockOpacity}))}catch{}},[dockReady,dockSide,dockHeight,dockOpacity]);
-useEffect(()=>{try{const p=JSON.parse(localStorage.getItem('mode-style')||'{}');if(themes.includes(p.theme))T(p.theme);if(['Immersive','Minimal','Clean'].includes(p.effects))E(p.effects)}catch{}R(true)},[]);
-useEffect(()=>{if(ready)try{localStorage.setItem('mode-style',JSON.stringify({theme,effects}))}catch{}},[ready,theme,effects]);
+// Preserve identical server/client initial markup; restore the saved world before paint.
+useLayoutEffect(()=>{const p=readStylePreferences();T(p.theme);E(p.effects);R(true)},[]);
+useLayoutEffect(()=>{
+ if(!ready)return;
+ // Remove the startup gate only after the correct theme and effects have committed.
+ document.documentElement.removeAttribute('data-mode-boot');
+ try{localStorage.setItem(styleStorageKey,JSON.stringify({theme,effects}))}catch{}
+},[ready,theme,effects]);
 const [sellerCampaigns,setSellerCampaigns]=useState<SellerCampaign[]>(initialSellerCampaigns),[campaignReady,setCampaignReady]=useState(false);
 const [homeFocus,setHomeFocus]=useState(''),[campaignDetail,setCampaignDetail]=useState<SellerCampaign|null>(null),[discoveryEntry,setDiscoveryEntry]=useState<DiscoveryView>('Match');
 useEffect(()=>{try{const raw=localStorage.getItem('mode-seller-campaigns-v1');if(raw){const v=JSON.parse(raw);if(Array.isArray(v)&&v.every(c=>c&&typeof c.id==='string'&&Array.isArray(c.items)&&Array.isArray(c.placements)))setSellerCampaigns(v)}}catch{}setCampaignReady(true)},[]);
@@ -295,7 +300,7 @@ const renderFrame=(frame:Frame)=>{const isActive=activeFrame?.id===frame.id;cons
 {dialog==='showcase'&&<ShowcaseEditor entries={showcase.filter(e=>e.owner==='your-style')} products={products} onChange={entry=>setShowcase(v=>v.some(e=>e.id===entry.id)?v.map(e=>e.id===entry.id?entry:e):[...v,entry])} onRemove={id=>setShowcase(v=>v.filter(e=>e.id!==id))} onLookbook={()=>D('lookbook')} onBack={returnToOwnProfile} closeRef={isActive?editorCloseRef:undefined} onClose={popFrame}/>}
 {dialog==='account'&&<p>Authentication and seller onboarding are planned.</p>}
 </div>};
-return <div className="site" data-theme={theme} data-effects={effects} data-dock={dockSide} data-dock-collapsed={dockCollapsed} style={{"--thumb-height":dockHeight+"px","--thumb-opacity":dockOpacity+"%"} as CSSProperties}>
+return <div className="site" data-style-ready={ready} data-theme={theme} data-effects={effects} data-dock={dockSide} data-dock-collapsed={dockCollapsed} style={{"--thumb-height":dockHeight+"px","--thumb-opacity":dockOpacity+"%"} as CSSProperties}>
 {worldVersion>0&&<div key={worldVersion} className="world-reveal" aria-hidden="true"/>}
 <div className="environment" aria-hidden="true"><LivingAtmosphere key={theme} theme={theme}/>{theme==='Japan'?<svg viewBox="0 0 260 200"><path d="M0 0 Q80 20 130 100 T250 175 M70 35 L150 15 M125 95 L55 145" fill="none" stroke="#765045" strokeWidth="5"/>{[[70,35],[150,15],[125,95],[55,145],[210,148]].map(([x,y],i)=><g key={i} transform={'translate('+x+' '+y+')'}>{[0,72,144,216,288].map(a=><ellipse key={a} cy="-10" rx="7" ry="12" fill="#efb0be" transform={'rotate('+a+')'}/>)}<circle r="4" fill="#b92e39"/></g>)}</svg>:<span>{theme==='Cyber'?'⌬':theme==='Urban'?'✳':theme==='Social'?'♡':'◇'}</span>}<i className="edge-art"/><i className="edge-art edge-art-alt"/>{theme==='Japan'&&<div className="petals">{Array.from({length:7},(_,i)=><i key={i} style={{left:(4+i*3)+'%',animationDelay:(i*1.7)+'s',animationDuration:(10+i)+'s'}}/>)}</div>}</div>
 <header><div className="identity"><button className="world-trigger" onClick={()=>D('theme')} aria-label={'Change visual style. Current: '+theme} aria-haspopup="dialog" title={'Change style · '+theme}><span className="world-emblem" key={theme}><ThemeIcon size={22} strokeWidth={1.55} aria-hidden="true"/></span></button><button className="brand" onClick={()=>go('Home')}>mode<span>.</span></button></div><div className="header-tools"><ModeRadio theme={theme} controlRef={radioControl} onPlayingChange={setRadioPlaying}/><button aria-label="Search marketplace" onClick={searchFromHome}><Search size={20}/></button><button className="community-inbox-trigger" aria-label="Messages" onClick={()=>{setContact('');D('inbox')}}><MessageCircle size={20}/></button><button className="header-bag" onClick={()=>D('cart')} aria-label={'Shopping bag, '+cart.length+' items'}><ShoppingBag key={bagVersion} className={bagVersion?"bag-bump":undefined} size={20}/><span key={"count"+bagVersion} className={bagVersion?"bag-count-bump":undefined}>{cart.length}</span></button></div></header>

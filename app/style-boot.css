@@ -1,0 +1,10 @@
+/* A saved world can be known before React hydration, even though the
+ * static server markup still uses Hybrid. Never reveal the mismatched UI. */
+html[data-mode-boot]{background:#faf9f6}
+html[data-mode-boot=Editorial]{background:#f5f1e9}
+html[data-mode-boot=Urban]{background:#161616;color-scheme:dark}
+html[data-mode-boot=Social]{background:#fff8f6}
+html[data-mode-boot=Japan]{background:#f1eee5}
+html[data-mode-boot=Cyber]{background:#151719;color-scheme:dark}
+html[data-mode-boot] body{background:transparent}
+html[data-mode-boot] .site[data-style-ready=false]{visibility:hidden;pointer-events:none;opacity:0}
