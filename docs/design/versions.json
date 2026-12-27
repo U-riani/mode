@@ -1,0 +1,38 @@
+{
+  "hybrid": {
+    "version": "1.0.0",
+    "design": "Liquid Compact Capsule",
+    "status": "approved",
+    "reference": "hybrid-liquid-capsule.html"
+  },
+  "editorial": {
+    "version": "3.0.0",
+    "design": "Liquid Silk",
+    "status": "approved",
+    "reference": "editorial-liquid-silk-v3.html"
+  },
+  "urban": {
+    "version": "3.3.0",
+    "design": "Street Signature",
+    "status": "approved",
+    "reference": "urban-street-signature-3.3.0.html"
+  },
+  "social": {
+    "version": "3.2.0",
+    "design": "Creative Club",
+    "status": "approved",
+    "reference": "social-creative-club-3.2.0.html"
+  },
+  "japan": {
+    "version": "3.6.3",
+    "design": "Festival Torii",
+    "status": "approved",
+    "reference": "japan-festival-torii-3.6.3.html"
+  },
+  "cyber": {
+    "version": "3.1.1",
+    "design": "Neural Grid",
+    "status": "approved",
+    "reference": "cyber-neural-grid-3.1.1.html"
+  }
+}

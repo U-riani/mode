@@ -1,0 +1,147 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Japan — Festival Torii — 3.6.3</title><style>
+body{margin:0;padding:20px;background:#ede5d7;color:#40332b}
+#japan363{font-family:system-ui,sans-serif;max-width:550px;margin:auto}
+#japan363 *{box-sizing:border-box}
+#japan363 .screen{background:#f8eddb;color:#40332b;border:1px solid #d4bda0;border-radius:15px;padding:12px;overflow:hidden}
+#japan363 .header{display:flex;align-items:center;justify-content:space-between;margin-bottom:3px}
+#japan363 .brand{font-size:29px;font-weight:800;letter-spacing:-2px}
+#japan363 .brand b{color:#a82f25}
+#japan363 .tools{display:flex;gap:13px}
+#japan363 .ico{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#japan363 button{font:inherit;background:none;color:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#japan363 button:focus-visible{outline:2px solid #c9964c;outline-offset:-2px}
+#japan363 .gate{position:relative;height:173px;width:100%;isolation:isolate}
+#japan363 .sun{position:absolute;top:2px;left:50%;width:66px;height:66px;transform:translateX(-50%);border-radius:50%;background:#c44632;z-index:0}
+#japan363 .clouds,#japan363 .torii{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+#japan363 .clouds{z-index:1}
+#japan363 .torii{z-index:2}
+#japan363 .modes{position:absolute;left:10.5%;right:10.5%;top:65px;height:32px;display:grid;grid-template-columns:repeat(3,1fr);isolation:isolate;z-index:3}
+#japan363 .mode{position:relative;z-index:1;font-size:13px;font-weight:650;color:#fff2de;transition:color .3s;padding:0}
+#japan363 .mode.active{color:#713123}
+#japan363 .selection{position:absolute;top:2px;bottom:2px;left:0;width:33.3333%;background:linear-gradient(110deg,#e9c48a,#f8dfae,#e4ba7d);border:1px solid #d1a469;box-shadow:inset 0 0 0 2px #ffe9b750;transition:transform .45s cubic-bezier(.2,.75,.2,1)}
+#japan363 .components{position:absolute;left:11.5%;right:11.5%;top:101px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));z-index:3}
+#japan363 .component{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;padding:0;min-width:0;font-size:10px;position:relative}
+#japan363 .component.active{font-weight:700;color:#87372a}
+#japan363 .lantern{display:block;width:100%;max-width:55px;height:56px;overflow:visible}
+#japan363 .bulb{opacity:0;transition:opacity .55s ease}
+#japan363 .aura{opacity:0;transition:opacity .65s ease}
+#japan363 .active .bulb{opacity:1}
+#japan363 .active .aura{opacity:.85}
+#japan363 .ribs{stroke:#ad8a61;stroke-width:.65;opacity:.7;fill:none}
+#japan363 .active .ribs{stroke:#b77a3f}
+#japan363 .lamp-icon{stroke:#543f2f;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#japan363 .extras{display:flex;flex-wrap:wrap;gap:6px;padding:6px 0}
+#japan363 .extras button{padding:6px 9px;border:1px solid #c8ae8e;border-radius:4px;font-size:11px}
+#japan363 .extras button.active{background:#a82f25;color:#fff2de}
+#japan363 .extra-label{font-size:10px;text-align:center}
+#japan363 .foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #d4bda0;padding-top:9px;margin-top:7px}
+#japan363 .micro{color:#a33c2c;font-size:9px;letter-spacing:1.6px;font-weight:650}
+#japan363 h3{font:400 24px Georgia,serif;letter-spacing:-.8px;margin:5px 0;color:#40332b}
+#japan363 .samples{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+#japan363 .sample{height:58px;background:#e5c3a4;display:grid;place-items:center}
+#japan363 .sample:nth-child(2){background:#d8d0aa}
+#japan363 .sample .ico{width:30px;height:30px;opacity:.4}
+#japan363 .slow{display:flex;justify-content:center;align-items:center;gap:7px;font-size:12px;margin:13px 0 5px}
+#japan363 input{accent-color:#a82f25}
+#japan363.slow-motion .bulb,#japan363.slow-motion .aura{transition-duration:1.8s}
+#japan363.slow-motion .selection{transition-duration:1.4s}
+@media(max-width:365px){#japan363 .component{font-size:9px}#japan363 .mode{font-size:12px}}
+@media(prefers-reduced-motion:reduce){#japan363 *{transition:none!important}}
+</style></head><body><div id="japan363">
+<div class="screen">
+<div class="header"><div class="brand">mode<b>.</b></div><div class="tools"></div></div>
+<div class="gate">
+<div class="sun" aria-hidden="true"></div>
+<svg class="clouds" viewBox="0 0 360 173" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<g id="j363large" fill="#f8eddb" stroke="#756451" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M0 28C18 34 24 12 42 17C39 3 55-5 68 4C82-13 106-4 110 13C127 3 141 14 141 24C157 20 164 37 181 29C172 47 153 37 144 38C130 51 117 49 106 40C93 52 77 47 68 40C51 51 37 41 29 36C16 45 6 39 0 28Z"/>
+<path d="M110 13C115 28 97 34 91 22C86 12 99 6 103 16M68 40C76 30 68 18 58 22C46 25 52 38 60 33M144 38C129 40 123 29 131 23C137 18 144 27 139 30" fill="none"/>
+</g>
+<g id="j363small" fill="#f8eddb" stroke="#756451" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M0 28C14 34 23 16 36 20C27 2 45-10 60 1C75 5 79 17 73 25C92 17 104 30 119 24C108 39 91 33 80 37C61 49 43 40 35 33C22 43 6 38 0 28Z"/>
+<path d="M73 25C62 39 44 29 48 16C51 7 64 8 64 18" fill="none"/>
+</g>
+</defs>
+<use href="#j363small" transform="translate(13 3) scale(.43)"/>
+<use href="#j363large" transform="translate(94 9) scale(.49)"/>
+<use href="#j363small" transform="translate(257 0) scale(-.47 .47)"/>
+<use href="#j363large" transform="translate(339 10) scale(-.38 .38)"/>
+</svg>
+<svg class="torii" viewBox="0 0 360 173" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<linearGradient id="j363red"><stop stop-color="#74221b"/><stop offset=".25" stop-color="#a82f25"/><stop offset=".65" stop-color="#bd3a2a"/><stop offset="1" stop-color="#74221b"/></linearGradient>
+<linearGradient id="j363beam" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b83b2c"/><stop offset=".5" stop-color="#a82f25"/><stop offset="1" stop-color="#8d251e"/></linearGradient>
+</defs>
+<path d="M43 55L38 166H52L57 55ZM317 55L322 166H308L303 55Z" fill="url(#j363red)"/>
+<path d="M37 157H53V166H38ZM307 157H323V166H308Z" fill="#252723"/>
+<path d="M2 34Q180 62 358 34L352 45Q180 73 8 45Z" fill="#252723"/>
+<path d="M8 45Q180 73 352 45L346 54Q180 81 14 54Z" fill="url(#j363red)"/>
+<path d="M3 35Q180 63 357 35" stroke="#837060" stroke-width="1.3" fill="none"/>
+<path d="M10 47Q180 75 350 47" stroke="#db9674" stroke-width="1" fill="none"/>
+<rect x="169" y="58" width="22" height="10" fill="#a82f25"/>
+<rect x="16" y="65" width="328" height="32" rx="1" fill="url(#j363beam)" stroke="#74221b" stroke-width="1.4"/>
+<path d="M19 68H341" stroke="#e7ad7f" opacity=".6" stroke-width="1"/>
+<path d="M132 69V93M228 69V93" stroke="#74221b"/>
+<rect x="12" y="97" width="336" height="4" fill="#252723"/>
+</svg>
+<div class="modes"><div class="selection"></div><button class="mode active">Shop</button><button class="mode">For you</button><button class="mode">Social</button></div>
+<div class="components"></div>
+</div>
+<div class="extras" style="display:none"></div>
+<div class="extra-label" hidden></div>
+<div class="foot"><div><div class="micro">祭り / CELEBRATION</div><h3>Find a little joy.</h3></div><div class="arrow"></div></div>
+<div class="samples"><div class="sample"></div><div class="sample"></div></div>
+</div>
+<label class="slow"><input type="checkbox" class="slowcheck"> Slow motion — lantern illumination</label>
+<script>
+(()=>{
+const r=document.getElementById('japan363');
+const menus=[['Trade','Stores','Auction','Trending','More'],['Match','Looks','Random','Trending','More'],['Following','Moments','Looks','Gossips','More']];
+const extras=[['Random','Offers','Filters','Campaigns'],['Stores','Creators','Pieces','Play','Auction','Campaigns'],['Fashion feed','Creators','Play','Stores','Trade','Campaigns']];
+const paths={
+Trade:'M3 7h18l-5-5M21 17H3l5 5M21 7l-5 5M3 17l5-5',
+Stores:'M3 9l2-6h14l2 6M4 9v12h16V9M9 21v-7h6v7M3 9h18',
+Auction:'M5 5l7-3 5 7-7 4zM13 11l7 8M3 21h10',
+Trending:'m3 18 7-7 4 4 7-11M14 4h7v7',
+More:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+Match:'m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z',
+Looks:'m8 3-6 4 3 5 3-2v11h8V10l3 2 3-5-6-4c-1 4-7 4-8 0Z',
+Random:'M3 5h3c4 0 8 14 12 14h3m-4-4 4 4-4 4M3 19h3c2 0 3-3 5-6m3-5c2-3 3-3 7-3m-4-4 4 4-4 4',
+Following:'M9 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8M2 21v-3a7 7 0 0 1 14 0v3M17 3a4 4 0 0 1 0 8m2 3c2 1 3 3 3 7',
+Moments:'M3 6h5l2-3h4l2 3h5v15H3ZM16 13a4 4 0 1 0-8 0 4 4 0 1 0 8 0',
+Gossips:'M21 11a9 9 0 0 1-13 8l-5 2 1.5-5A9 9 0 1 1 21 11ZM8 11h8',
+music:'M9 18V5l12-2v13M9 18c0 4-7 4-7 1s7-5 7-1M21 16c0 4-7 4-7 1s7-5 7-1',
+search:'M17 10.5a6.5 6.5 0 1 0-13 0 6.5 6.5 0 1 0 13 0m-1 5.5 5 5',
+bag:'M4 7h16l1 14H3L4 7ZM8 9V6a4 4 0 0 1 8 0v3',
+arrow:'M5 19 19 5M5 5h14v14'};
+const ico=n=>'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[n]+'"/></svg>';
+r.querySelector('.tools').innerHTML=['music','search','Gossips','bag'].map(ico).join('');
+r.querySelector('.arrow').innerHTML=ico('arrow');
+r.querySelectorAll('.sample').forEach((e,i)=>e.innerHTML=ico(i?'bag':'Looks'));
+const tabs=[...r.querySelectorAll('.mode')],bottom=r.querySelector('.components'),ext=r.querySelector('.extras'),label=r.querySelector('.extra-label');
+let m=0,history=['Trade','Match','Following'],opened=false;
+function lantern(n,i){
+const id='j363lamp'+i;
+return '<svg class="lantern" viewBox="0 0 52 65" aria-hidden="true"><defs><radialGradient id="'+id+'g"><stop stop-color="#fffbd6"/><stop offset=".46" stop-color="#ffdf87"/><stop offset="1" stop-color="#e38b41"/></radialGradient><radialGradient id="'+id+'a"><stop stop-color="#ffb73b" stop-opacity=".6"/><stop offset="1" stop-color="#ffb73b" stop-opacity="0"/></radialGradient></defs><ellipse class="aura" cx="26" cy="34" rx="33" ry="32" fill="url(#'+id+'a)"/><path d="M26 0V8" stroke="#80654a" stroke-width="1.5"/><rect x="8" y="11" width="36" height="43" rx="12" fill="#dcc6a6" stroke="#b5a082"/><rect class="bulb" x="8" y="11" width="36" height="43" rx="12" fill="url(#'+id+'g)" stroke="#c97837"/><g class="ribs">'+[18,25,32,39,46].map(y=>'<path d="M10 '+y+'Q26 '+(y+2)+' 42 '+y+'"/>').join('')+'</g><rect x="15" y="8" width="22" height="5" rx="1" fill="#514437"/><rect x="15" y="52" width="22" height="5" rx="1" fill="#514437"/><g class="lamp-icon" transform="translate(16 22) scale(.84)"><path d="'+paths[n]+'"/></g></svg>';
+}
+function update(){
+const n=history[m],i=opened||!menus[m].includes(n)?4:menus[m].indexOf(n);
+tabs.forEach((b,j)=>{b.classList.toggle('active',j===m);b.setAttribute('aria-pressed',String(j===m))});
+r.querySelector('.selection').style.transform='translateX('+(m*100)+'%)';
+[...bottom.children].forEach((b,j)=>{b.classList.toggle('active',j===i);b.setAttribute('aria-pressed',String(j===i));if(j===4)b.setAttribute('aria-expanded',String(opened))});
+ext.style.display=opened?'flex':'none';
+ext.innerHTML=opened?extras[m].map(x=>'<button class="'+(x===n?'active':'')+'">'+x+'</button>').join(''):'';
+[...ext.children].forEach((b,j)=>b.onclick=()=>{history[m]=extras[m][j];opened=false;update()});
+label.hidden=opened||menus[m].includes(n);label.textContent=n;
+}
+function render(){
+bottom.innerHTML=menus[m].map((n,i)=>'<button class="component">'+lantern(n,i)+'<span>'+n+'</span></button>').join('');
+[...bottom.children].forEach((b,i)=>b.onclick=()=>{const n=menus[m][i];if(n==='More')opened=!opened;else{history[m]=n;opened=false}update()});
+update();
+}
+tabs.forEach((b,i)=>b.onclick=()=>{if(i!==m){m=i;opened=false;render()}});
+render();
+r.querySelector('.slowcheck').onchange=e=>r.classList.toggle('slow-motion',e.target.checked);
+})();
+</script></div></body></html>

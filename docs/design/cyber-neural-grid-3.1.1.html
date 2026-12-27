@@ -1,0 +1,123 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cyber — Neural Grid — 3.1.1</title><style>body{margin:0;padding:20px;background:#101416;color:#d0e4e8}
+#neural311{font-family:system-ui,sans-serif;max-width:550px;margin:auto;--bg:#111618;--panel:#192327;--cell:#151e22;--ink:#d0e4e8;--accent:#65f5ff;--line:#38555d;--activeCell:#203d43;--activeInk:#102427;--glow:#65f5ff66}
+#neural311 *{box-sizing:border-box}
+#neural311 .screen{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px;overflow:hidden}
+#neural311 .header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+#neural311 .brand{font-size:29px;font-weight:850;letter-spacing:-2px}
+#neural311 .brand b{color:var(--accent);text-shadow:0 0 12px var(--glow)}
+#neural311 .tools{display:flex;gap:14px}
+#neural311 .ico{width:20px;height:20px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#neural311 .status{height:32px;display:flex;align-items:center;justify-content:space-between;font:9px ui-monospace,monospace;letter-spacing:1px;color:var(--accent)}
+#neural311 .online{display:flex;align-items:center;gap:6px}
+#neural311 .led{width:5px;height:5px;background:var(--accent);box-shadow:0 0 9px var(--accent)}
+#neural311 .bars{display:flex;align-items:center;gap:3px;height:16px}
+#neural311 .bars i{display:block;width:3px;background:var(--accent);opacity:.65}
+#neural311 .frame{position:relative;background:var(--line);padding:1px;clip-path:polygon(0 10px,10px 0,39% 0,42% 7px,58% 7px,61% 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px))}
+#neural311 .nav{background-color:var(--panel);background-image:linear-gradient(#65f5ff06 1px,transparent 1px),linear-gradient(90deg,#65f5ff06 1px,transparent 1px);background-size:12px 12px;padding:10px 7px 7px;position:relative;clip-path:polygon(0 10px,10px 0,39% 0,42% 7px,58% 7px,61% 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px))}
+#neural311 button{font:inherit;border:0;background:transparent;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#neural311 button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+#neural311 .track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative;isolation:isolate}
+#neural311 .tab{height:43px;font-size:14px;font-weight:700;position:relative;z-index:1;border:1px solid var(--line);margin:0 2px;letter-spacing:.1px;padding:0;transition:color .2s}
+#neural311 .tab.active{color:var(--activeInk);border-color:transparent}
+#neural311 .selector{position:absolute;left:0;top:0;bottom:0;width:33.3333%;pointer-events:none;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+#neural311 .selector-inner{position:absolute;inset:0 2px;background:var(--accent);clip-path:polygon(0 7px,7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%);overflow:hidden}
+#neural311 .selector-inner:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,#ffffff24 3px 4px)}
+#neural311 .circuit{width:100%;height:26px;display:block;overflow:visible}
+#neural311 .sections{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
+#neural311 .section{height:72px;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:10px;position:relative;padding:2px 0;margin:0 2px;border:1px solid var(--line);background:var(--cell);transition:background .25s,color .25s,border-color .25s;clip-path:polygon(0 6px,6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%)}
+#neural311 .section.active{color:var(--accent);font-weight:700;border-color:var(--accent);background:var(--activeCell)}
+#neural311 .bubble{position:relative;width:34px;height:34px;display:grid;place-items:center;isolation:isolate}
+#neural311 .bubble .ico{width:23px;height:23px;position:relative;z-index:2}
+#neural311 .bubble:before{content:'';position:absolute;inset:1px;border:1px solid var(--line);clip-path:polygon(0 0,40% 0,40% 8%,60% 8%,60% 0,100% 0,100% 40%,92% 40%,92% 60%,100% 60%,100% 100%,60% 100%,60% 92%,40% 92%,40% 100%,0 100%,0 60%,8% 60%,8% 40%,0 40%)}
+#neural311 .active .bubble:before{border-color:var(--accent)}
+#neural311 .section.active .ico{filter:drop-shadow(0 0 4px var(--glow))}
+#neural311 .corner{position:absolute;right:2px;top:2px;width:7px;height:7px;border-top:1px solid var(--accent);border-right:1px solid var(--accent);opacity:.3}
+#neural311 .active .corner{opacity:1}
+#neural311 .port{position:absolute;top:-3px;left:calc(50% - 4px);width:8px;height:4px;background:var(--line)}
+#neural311 .active .port{background:var(--accent);box-shadow:0 0 6px var(--accent)}
+#neural311 .meter{display:flex;gap:2px}
+#neural311 .meter i{width:5px;height:2px;background:var(--line)}
+#neural311 .active .meter i{background:var(--accent);box-shadow:0 0 4px var(--glow)}
+#neural311 .board-bottom{display:block;width:100%;height:17px}
+#neural311 .extras{display:flex;gap:5px;flex-wrap:wrap;padding:8px 2px 2px}
+#neural311 .extras button{font-size:11px;border:1px solid var(--line);padding:6px 9px}
+#neural311 .extras button.active{color:var(--activeInk);background:var(--accent)}
+#neural311 .extra-label{font:10px ui-monospace,monospace;color:var(--accent);text-align:center;padding:5px}
+#neural311 .readout{display:flex;justify-content:space-between;font:8px ui-monospace,monospace;letter-spacing:.8px;color:var(--accent);padding-top:7px}
+#neural311 .foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:9px;border-top:1px solid var(--line)}
+#neural311 .micro{font:9px ui-monospace,monospace;color:var(--accent);letter-spacing:1.4px}
+#neural311 h3{font-size:23px;font-weight:850;letter-spacing:-.7px;margin:5px 0;line-height:1.1}
+#neural311 .samples{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}
+#neural311 .sample{height:62px;border:1px solid var(--line);background:var(--cell);display:grid;place-items:center;position:relative;overflow:hidden;clip-path:polygon(0 8px,8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%)}
+#neural311 .sample .ico{width:31px;height:31px;color:var(--accent);opacity:.45}
+#neural311 .sample:after{content:'';position:absolute;bottom:5px;right:5px;width:20px;height:4px;background:repeating-linear-gradient(90deg,var(--accent) 0 2px,transparent 2px 4px);opacity:.5}
+#neural311 .slow{font-size:12px;display:flex;justify-content:center;align-items:center;gap:7px;margin:14px 0 5px}
+#neural311 input{accent-color:#318c96}
+#neural311.slow-motion .selector{transition-duration:1.4s}
+#neural311.slow-motion .section{transition-duration:1s}
+@media(prefers-reduced-motion:reduce){#neural311 *{transition:none!important}}
+</style></head><body><div id="neural311"><div class="screen"><div class="header"><div class="brand">mode<b>.</b></div><div class="tools"></div></div><div class="status" aria-hidden="true"><span class="online"><span class="led"></span>SYSTEM ONLINE</span><span class="bars"><i style="height:4px"></i><i style="height:7px"></i><i style="height:10px"></i><i style="height:13px"></i><i style="height:16px"></i></span></div><div class="frame"><div class="nav"><div class="track"><div class="selector"><div class="selector-inner"></div></div><button class="tab">Shop</button><button class="tab">For you</button><button class="tab">Social</button></div><svg class="circuit" viewBox="0 0 360 26" preserveAspectRatio="none" aria-hidden="true"><path d="M60 0V8L66 14M180 0V14M300 0V8L294 14M36 14H324M36 14V26M108 14V26M180 14V26M252 14V26M324 14V26" fill="none" stroke="#38555d" stroke-width=".9"/><g fill="none" stroke="#65f5ff" stroke-width=".9" opacity=".55" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4H18V21H24M4 8H14V24H24"/><path d="M356 4H342V21H336M356 8H346V24H336"/><circle cx="4" cy="4" r="1.3" fill="#192327"/><circle cx="4" cy="8" r="1.2" fill="#192327"/><circle cx="356" cy="4" r="1.3" fill="#192327"/><circle cx="356" cy="8" r="1.2" fill="#192327"/><rect x="24" y="19.5" width="3" height="3" fill="#65f5ff" stroke="none"/><rect x="333" y="19.5" width="3" height="3" fill="#65f5ff" stroke="none"/></g><path class="route" fill="none" stroke="#65f5ff" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><path class="pulse" fill="none" stroke="#f2ffff" stroke-width="2.3" stroke-linecap="round" opacity="0"/></svg><div class="sections"></div><svg class="board-bottom" viewBox="0 0 360 17" preserveAspectRatio="none" aria-hidden="true"><g stroke="#38555d" fill="none" stroke-width=".9"><path d="M6 1L14 9H95L103 16H257L265 9H346L354 1M26 1L32 7H86M334 1L328 7H274"/><path d="M112 10H248"/></g><g stroke="#65f5ff" fill="none" stroke-width="1.3"><path d="M3 3L9 9M8 3L14 9M346 9L352 3M351 9L357 3"/></g><g class="power-bars"></g><path d="M172 3L180 8L188 3" fill="none" stroke="#65f5ff" opacity=".7"/></svg><div class="extras" style="display:none"></div><div class="extra-label" hidden></div></div></div><div class="readout" aria-hidden="true"><span class="channel">CHANNEL / SHOP</span><span class="feedback">LINK ESTABLISHED</span></div><div class="foot"><div><div class="micro">CONNECTED // UNRESTRICTED</div><h3>Beyond the ordinary.</h3></div><div class="arrow"></div></div><div class="samples"><div class="sample"></div><div class="sample"></div></div></div><label class="slow"><input type="checkbox" class="slowcheck"> Slow motion — explore the digital animations</label><script>
+(()=>{
+const root=document.getElementById('neural311');const modes=['Shop','For you','Social'];
+const menus=[['Trade','Stores','Auction','Trending','More'],['Match','Looks','Random','Trending','More'],['Following','Moments','Looks','Gossips','More']];
+const extras=[['Random','Offers','Filters','Campaigns'],['Stores','Creators','Pieces','Play','Auction','Campaigns'],['Fashion feed','Creators','Play','Stores','Trade','Campaigns']];
+const paths={"Trade":"M3 7h18l-5-5M21 17H3l5 5M21 7l-5 5M3 17l5-5","Stores":"M3 9l2-6h14l2 6M4 9v12h16V9M9 21v-7h6v7M3 9h18","Auction":"M5 5l7-3 5 7-7 4zM13 11l7 8M3 21h10","Trending":"m3 18 7-7 4 4 7-11M14 4h7v7","More":"M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z","Match":"m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z","Looks":"m8 3-6 4 3 5 3-2v11h8V10l3 2 3-5-6-4c-1 4-7 4-8 0Z","Random":"M3 5h3c4 0 8 14 12 14h3m-4-4 4 4-4 4M3 19h3c2 0 3-3 5-6m3-5c2-3 3-3 7-3m-4-4 4 4-4 4","Following":"M9 3a4 4 0 1 0 0 8 4 4 0 1 0 0-8M2 21v-3a7 7 0 0 1 14 0v3M17 3a4 4 0 0 1 0 8m2 3c2 1 3 3 3 7","Moments":"M3 6h5l2-3h4l2 3h5v15H3ZM16 13a4 4 0 1 0-8 0 4 4 0 1 0 8 0","Gossips":"M21 11a9 9 0 0 1-13 8l-5 2 1.5-5A9 9 0 1 1 21 11ZM8 11h8","music":"M9 18V5l12-2v13M9 18c0 4-7 4-7 1s7-5 7-1M21 16c0 4-7 4-7 1s7-5 7-1","search":"M17 10.5a6.5 6.5 0 1 0-13 0 6.5 6.5 0 1 0 13 0m-1 5.5 5 5","bag":"M4 7h16l1 14H3L4 7ZM8 9V6a4 4 0 0 1 8 0v3","arrow":"M5 19 19 5M5 5h14v14","headphones":"M3 14v-3a9 9 0 0 1 18 0v3M3 13h4v8H3zM17 13h4v8h-4z"};
+const ico=n=>'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[n]+'"/></svg>';
+root.querySelector('.tools').innerHTML=['music','search','Gossips','bag'].map(ico).join('');
+root.querySelector('.arrow').innerHTML=ico('arrow');
+root.querySelectorAll('.sample').forEach((e,i)=>e.innerHTML=ico(i?'bag':'Looks'));
+
+function cyberSignal(root,mode,i,motion,scale=1){
+ const route=root.querySelector('.route'),pulse=root.querySelector('.pulse'),feedback=root.querySelector('.feedback');
+ if(!route||!pulse)return ()=>{};
+ const x=60+120*mode,y=36+72*i,branch=mode===0?'V8L66 14':mode===2?'V8L294 14':'V14';
+ const line=i<0?'':'M'+x+' 0'+branch+'H'+y+'V26';
+ route.setAttribute('d',line);pulse.setAttribute('d',line);
+ route.style.strokeDasharray='none';route.setAttribute('opacity','.85');pulse.setAttribute('opacity','0');
+ if(feedback)feedback.textContent='LINK ESTABLISHED';
+ const bars=root.querySelector('.power-bars');
+ if(bars)bars.innerHTML=Array.from({length:19},(_,j)=>'<rect x="'+(122+j*6)+'" y="12" width="4" height="3" fill="#65f5ff" opacity="'+(j<(i+1)*3?.9:.13)+'"/>').join('');
+ if(!motion||i<0)return ()=>{};
+ const len=route.getTotalLength(),start=performance.now(),ms=460*scale;
+ if(feedback)feedback.textContent='TRANSMITTING...';
+ pulse.style.strokeDasharray='12 '+(len+12);route.style.strokeDasharray=len+' '+len;route.style.strokeDashoffset=String(len);
+ let raf=0;
+ function tick(now){
+ const t=Math.min(1,(now-start)/ms),v=1-Math.pow(1-t,2);
+ route.style.strokeDashoffset=String(len*(1-v));route.setAttribute('opacity',String(.35+.5*v));
+ pulse.style.strokeDashoffset=String(12-v*(len+12));pulse.setAttribute('opacity',String(Math.sin(Math.PI*t)));
+ if(t<1)raf=requestAnimationFrame(tick);else{route.style.strokeDasharray='none';pulse.setAttribute('opacity','0');if(feedback)feedback.textContent='LINK ESTABLISHED'}
+ }
+ raf=requestAnimationFrame(tick);return ()=>cancelAnimationFrame(raf);
+}
+function cyberActivate(b,scale=1){
+ if(!b)return;
+ const opt=n=>({duration:n*scale,easing:'cubic-bezier(.2,.75,.2,1)'});
+ const animations=[b.querySelector('.bubble').animate([{opacity:.35,filter:'brightness(.7)'},{opacity:1,filter:'brightness(1.7)'},{opacity:1,filter:'brightness(1)'}],opt(420)),b.animate([{boxShadow:'inset 0 0 0 0 #65f5ff00'},{boxShadow:'inset 0 0 16px #65f5ff50'},{boxShadow:'inset 0 0 0 0 #65f5ff00'}],opt(520))];
+ b.querySelectorAll('.meter i').forEach((led,j)=>animations.push(led.animate([{opacity:.1},{opacity:1}],{...opt(180),delay:j*65*scale,fill:'backwards'})));
+ return animations;
+}
+let mode=0,history=['Trade','Match','Following'],opened=false,prev=-1,prevMode=-1,stop=()=>{},animations=[];
+const sections=root.querySelector('.sections'),tabs=[...root.querySelectorAll('.tab')],ext=root.querySelector('.extras'),label=root.querySelector('.extra-label');
+const scale=()=>root.querySelector('.slowcheck').checked?3:1;
+const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function update(motion){
+ const n=history[mode],i=opened||!menus[mode].includes(n)?4:menus[mode].indexOf(n);
+ tabs.forEach((b,j)=>{b.classList.toggle('active',j===mode);b.setAttribute('aria-pressed',String(j===mode))});
+ root.querySelector('.selector').style.transform='translateX('+(mode*100)+'%)';
+ const buttons=[...sections.children];buttons.forEach((b,j)=>{b.classList.toggle('active',i===j);b.setAttribute('aria-pressed',String(i===j));if(j===4)b.setAttribute('aria-expanded',String(opened))});
+ if(i!==prev||mode!==prevMode){stop();animations.forEach(a=>a.cancel());stop=cyberSignal(root,mode,i,motion&&!reduced(),scale());animations=motion&&!reduced()?cyberActivate(buttons[i],scale()):[]}
+ prev=i;prevMode=mode;
+ root.querySelector('.channel').textContent='CHANNEL / '+modes[mode].toUpperCase();
+ ext.style.display=opened?'flex':'none';ext.innerHTML=opened?extras[mode].map(x=>'<button class="'+(x===n?'active':'')+'">'+x+'</button>').join(''):'';
+ [...ext.children].forEach((b,j)=>b.onclick=()=>{history[mode]=extras[mode][j];opened=false;update(true)});
+ label.hidden=opened||menus[mode].includes(n);label.textContent='MODULE / '+n.toUpperCase();
+}
+function render(motion){sections.innerHTML=menus[mode].map(n=>'<button class="section"><span class="port"></span><span class="corner"></span><span class="bubble">'+ico(n)+'</span><span>'+n+'</span><span class="meter"><i></i><i></i><i></i></span></button>').join('');
+ [...sections.children].forEach((b,j)=>b.onclick=()=>{const n=menus[mode][j];if(n==='More')opened=!opened;else{history[mode]=n;opened=false}update(true)});
+ update(motion);if(motion&&!reduced())[...sections.children].forEach((b,j)=>b.animate([{opacity:.2,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}],{duration:260*scale(),delay:j*25*scale(),fill:'backwards',easing:'cubic-bezier(.2,.75,.2,1)'}));
+}
+tabs.forEach((b,j)=>b.onclick=()=>{if(j!==mode){mode=j;opened=false;render(true)}});render(false);
+root.querySelector('.slowcheck').onchange=e=>root.classList.toggle('slow-motion',e.target.checked);
+})();
+</script></div></body></html>

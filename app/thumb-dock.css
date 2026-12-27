@@ -91,3 +91,91 @@
 .site:is([data-dock=right],[data-dock=left])[data-dock-collapsed=true] .bottom .dock-quick-controls{top:var(--quick-offset,0px);bottom:auto}
 .site:is([data-dock=right],[data-dock=left]) .bottom .dock-control-trigger{border-bottom:0}
 }
+
+/* Option E — a floating utility tray, not a second permanent navigation row.
+ * Keep all five destinations and the independent gesture handle. */
+.site .bottom{overflow:visible}
+.site .bottom .dock-utilities{display:flex;align-items:center;justify-content:center;flex:0 0 44px;min-width:44px}
+.site .bottom .dock-utility-trigger{display:grid;place-items:center;min-width:44px;width:44px;min-height:44px;height:44px;padding:0;flex-shrink:0;gap:0;border:1px solid var(--line);border-radius:calc(var(--radius) * .8);background:var(--soft,var(--panel));color:var(--ink)}
+.site .bottom .dock-utility-trigger svg{width:19px;height:19px;transition:transform 220ms cubic-bezier(.2,.75,.2,1)}
+.site .bottom .dock-utilities[data-open=true] .dock-utility-trigger svg{transform:rotate(180deg)}
+.site .bottom .dock-utilities[data-open=true] .dock-utility-trigger{background:var(--accent);color:var(--on);border-color:var(--accent)}
+.site .bottom .dock-utility-tray{position:absolute;right:8px;bottom:calc(100% + 8px);z-index:12;width:min(320px,calc(100vw - 16px));padding:8px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);color:var(--ink);box-shadow:0 6px 24px #0003;animation:dock-tools-in 220ms cubic-bezier(.2,.75,.2,1) both;transform-origin:bottom right}
+.site .dock-utility-title{font-size:9px;font-weight:750;letter-spacing:.12em;color:var(--muted,var(--ink));padding:2px 5px 4px}
+.site .dock-utility-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+.site .bottom .dock-utility-grid .dock-utility{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;width:100%;min-height:50px;height:auto;flex:initial;padding:5px 1px;border:0;border-radius:var(--radius);background:transparent;color:var(--ink);font-size:11px}
+.site .bottom .dock-utility-grid .dock-utility:hover,.site .bottom .dock-utility-grid .dock-utility:focus-visible{background:var(--soft,var(--panel))}
+.site .bottom .dock-utility-grid .dock-utility:active{background:var(--accent);color:var(--on)}
+.site .bottom .dock-utility-grid small{font-size:10px;line-height:1.2;text-shadow:none;white-space:nowrap}
+.site .bottom .dock-utility-icon{display:grid;place-items:center;position:relative;width:28px;height:26px}
+.site .bottom .dock-utility-icon svg{width:22px;height:22px;filter:none}
+.site .bottom .dock-utility-icon .radio-live{right:0;top:0}
+.site .dock-cart-count{position:absolute;right:-7px;top:-3px;min-width:15px;min-height:15px;padding:1px 3px;display:grid;place-items:center;font-size:9px;font-weight:750;line-height:1;background:var(--accent);color:var(--on);border:1px solid var(--panel);border-radius:20px}
+@keyframes dock-tools-in{from{opacity:0;transform:translateY(6px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(min-width:720px){.site .bottom{position:relative}}
+@media(max-width:719px){
+ .site .bottom{gap:0}
+ .site .bottom>button{min-width:0;flex:1 1 0;padding-inline:2px}
+ .site .bottom>button small{font-size:10px}
+ .site .bottom .dock-controller,.site .bottom .dock-utilities{flex:0 0 44px;min-width:44px}
+}
+@media(max-width:360px){
+ .site .bottom>button small{font-size:9px}
+ .site .bottom .dock-utility-trigger{border-radius:6px}
+}
+@media(max-width:719px) and (min-height:400px){
+ .site:is([data-dock=right],[data-dock=left]) .bottom{--dock-length:368px;gap:2px}
+ .site:is([data-dock=right],[data-dock=left]) .bottom>button{flex:0 0 50px;min-width:48px}
+ .site:is([data-dock=right],[data-dock=left]) .bottom .dock-utilities{width:100%;height:50px;flex:0 0 50px}
+ .site:is([data-dock=right],[data-dock=left]) .bottom .dock-utility-trigger{width:100%;height:44px;min-height:44px;flex:0 0 44px}
+ .site:is([data-dock=right],[data-dock=left]) .bottom .dock-utility-tray{width:min(320px,calc(100vw - 82px));bottom:0}
+ .site[data-dock=right] .bottom .dock-utility-tray{right:calc(100% + 8px);left:auto;transform-origin:bottom right}
+ .site[data-dock=left] .bottom .dock-utility-tray{left:calc(100% + 8px);right:auto;transform-origin:bottom left}
+ .site[data-dock=left] .bottom .dock-utility-trigger svg{transform:rotate(180deg)}
+ .site[data-dock=left] .bottom .dock-utilities[data-open=true] .dock-utility-trigger svg{transform:rotate(0)}
+ .site:is([data-dock=right],[data-dock=left])[data-dock-collapsed=true] .bottom{--dock-length:54px}
+ .site:is([data-dock=right],[data-dock=left])[data-dock-collapsed=true] .bottom .dock-utilities{display:none}
+}
+.site[data-effects=Minimal] .dock-utility-tray,.site[data-effects=Clean] .dock-utility-tray{animation:none}
+.site[data-effects=Minimal] .dock-utility-trigger svg,.site[data-effects=Clean] .dock-utility-trigger svg{transition:none}
+@media(prefers-reduced-motion:reduce){.site .dock-utility-tray{animation:none!important}.site .dock-utility-trigger svg{transition:none!important}}
+
+/* Option B: direct catalog filter access, independent of the sticky header. */
+.site button.floating-filters{
+ position:fixed;z-index:5;right:calc(12px + env(safe-area-inset-right,0px));
+ bottom:calc(var(--filter-dock-height,64px) + 10px);
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;
+ min-height:44px;padding:9px 15px;border:1px solid var(--ink);
+ border-radius:999px;background:var(--ink);color:var(--bg);
+ font-size:12px;font-weight:750;line-height:1.15;white-space:nowrap;
+ box-shadow:0 4px 16px #0003;transition:background-color 160ms,color 160ms;
+}
+.site button.floating-filters[data-active=true]{border-color:var(--ink)}
+.site .floating-filters svg{width:18px;height:18px;flex-shrink:0}
+.site .floating-filter-count{
+ display:grid;place-items:center;min-width:19px;height:19px;padding:0 4px;
+ border-radius:999px;background:var(--accent);color:var(--on);
+ font-size:10px;font-weight:800;font-variant-numeric:tabular-nums;
+}
+.site[data-theme=Editorial] button.floating-filters{background:#762b48;color:#fff5ed;border-color:#762b48;border-radius:22px}
+.site[data-theme=Urban] button.floating-filters{background:#161616;color:#ddf568;border-color:#ddf568;border-radius:3px}
+.site[data-theme=Social] button.floating-filters{background:#52684e;color:#fffdf6;border-color:#52684e;border-radius:15px}
+.site[data-theme=Japan] button.floating-filters{background:#a82f25;color:#fff2de;border-color:#74221b;border-radius:6px}
+.site[data-theme=Cyber] button.floating-filters{background:#192327;color:#65f5ff;border-color:#65f5ff;border-radius:3px;box-shadow:0 0 12px #65f5ff26}
+.site:has(.dock-utilities[data-open=true],.dock-quick-controls) button.floating-filters{visibility:hidden;pointer-events:none}
+.site:has(dialog[open]) button.floating-filters{opacity:0;pointer-events:none}
+@media(min-width:720px){.site button.floating-filters{bottom:calc(16px + env(safe-area-inset-bottom,0px))}}
+@media(max-width:719px) and (min-height:400px){
+ .site:is([data-dock=left],[data-dock=right]) button.floating-filters{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+ .site[data-dock=right] button.floating-filters{left:calc(12px + env(safe-area-inset-left,0px));right:auto}
+}
+.site[data-effects=Minimal] button.floating-filters,.site[data-effects=Clean] button.floating-filters{transition:none}
+@media(prefers-reduced-motion:reduce){.site button.floating-filters{transition:none!important}}
+
+/* Movable Filters: viewport-safe drag bounds, independent of document scroll. */
+.site .filter-move-bounds{
+ position:fixed;pointer-events:none;visibility:hidden;
+ inset:calc(12px + env(safe-area-inset-top,0px)) calc(12px + env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) calc(12px + env(safe-area-inset-left,0px));
+}
+.site button.floating-filters{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
+.site button.floating-filters[data-moving=true]{cursor:grabbing;box-shadow:0 6px 20px #0004;outline:1px dashed currentColor;outline-offset:3px;transition:none!important}

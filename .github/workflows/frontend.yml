@@ -3,7 +3,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [feature/marketplace-v01]
+    branches: [feature/marketplace-v01, feature/living-canvas-home]
 permissions:
   contents: read
 jobs:
