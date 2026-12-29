@@ -32,3 +32,13 @@ test('category path and contextual multi-select facets',()=>{
  assert.equal(matchesSelections(cargo,{Fit:['Oversized','Relaxed'],Colour:['Black']}),false);
  assert.deepEqual(pruneSelections(pool,{category:'Style & technology',group:'All',productType:'All'},{Fit:['Oversized'],Model:['3310']}),{Model:['3310']});
 });
+
+import {productIdFromUrl,productShareUrl} from '../app/product-link.ts';
+test('product links identify stable IDs and exclude browsing state',()=>{
+ const current=new URL('https://mode.example/?search=denim&product=4#catalog');
+ const link=productShareUrl(current,35);
+ assert.equal(link,'https://mode.example/?product=35');
+ assert.equal(productIdFromUrl(new URL(link)),35);
+ for(const invalid of ['', '0','-2','3.5','abc','9007199254740992'])assert.equal(productIdFromUrl(new URL('https://mode.example/?product='+invalid)),null);
+ assert.equal(productIdFromUrl(new URL('https://mode.example/')),null);
+});
