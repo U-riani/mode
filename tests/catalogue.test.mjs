@@ -42,3 +42,12 @@ test('product links identify stable IDs and exclude browsing state',()=>{
  for(const invalid of ['', '0','-2','3.5','abc','9007199254740992'])assert.equal(productIdFromUrl(new URL('https://mode.example/?product='+invalid)),null);
  assert.equal(productIdFromUrl(new URL('https://mode.example/')),null);
 });
+
+import {shopRowHeights} from '../app/shop-grid-rows.ts';
+test('Grid reserves only the heights needed by each rendered horizontal row',()=>{
+ const result=shopRowHeights([{top:0,title:18,price:23,description:0},{top:0,title:18,price:23,description:0},{top:400,title:36,price:23,description:24},{top:400,title:18,price:42,description:0},{top:900,title:18.5,price:23,description:0}]);
+ assert.deepEqual(result.get(0),{title:18,price:23,description:0});
+ assert.deepEqual(result.get(400),{title:36,price:42,description:24});
+ assert.deepEqual(result.get(900),{title:19,price:23,description:0});
+ assert.equal(shopRowHeights([]).size,0);
+});

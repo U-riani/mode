@@ -65,7 +65,13 @@ export function ShopProductCard({layout,piece,price,saved,liked,followed,own,ava
    <div className="shop-card-description">{description?<><p>{description}</p><button type="button" onClick={onDescription} aria-label={'Read full description of '+piece.name}>… more</button></>:<p>{piece.productType||piece.kind}</p>}</div>
    <button type="button" className="shop-card-action" onClick={onAction}>{auction?'Place bid':offer?'Make an offer':'Add to bag'}<ArrowUpRight size={14}/></button>
   </div>;
+ const gridCopy=<div key="copy" className="shop-card-copy shop-grid-copy">
+   <button type="button" className="shop-card-title" onClick={()=>onOpen(active)} title={piece.name}><span data-shop-natural="title">{piece.name}</span></button>
+   <div className="shop-grid-price-slot"><div className="shop-grid-price-content" data-shop-natural="price"><strong>₾{new Intl.NumberFormat('en-GE',{maximumFractionDigits:2}).format(price)}</strong><div className="shop-grid-stickers" aria-label="Product attributes">{[size,condition].filter(Boolean).map((value,i)=><span key={i} className="shop-meta-sticker">{value}</span>)}</div></div></div>
+   <div className="shop-grid-description-slot">{description?.trim()&&<div className="shop-card-description" data-shop-natural="description"><p>{description}</p><button type="button" onClick={onDescription} aria-label={'Read full description of '+piece.name}>… more</button></div>}</div>
+   <button type="button" className="shop-card-action" onClick={onAction}>{auction?'Place demo bid':offer?'Make an offer':'Add to bag'}<ArrowUpRight size={14}/></button>
+  </div>;
  // Keyed sections preserve media and menu instances when the reading order changes.
- const sections=layout==='grid'?[mediaSection,actions,seller,copy]:layout==='compact'?[mediaSection,seller,copy,actions]:[seller,mediaSection,actions,copy];
+ const sections=layout==='grid'?[mediaSection,actions,seller,gridCopy]:layout==='compact'?[mediaSection,seller,copy,actions]:[seller,mediaSection,actions,copy];
  return <div className="shop-card" data-method={piece.method} data-layout={layout}>{sections}</div>;
 }
