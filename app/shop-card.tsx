@@ -44,7 +44,7 @@ export function ShopProductCard({layout,piece,price,saved,liked,followed,own,ava
    <div className="shop-seller-identity"><button type="button" className="shop-seller-avatar-button" onClick={onProfile} aria-label={'View profile of @'+piece.seller} title={'@'+piece.seller}><span className="shop-seller-avatar">{avatar&&!avatarFailed?(avatarCrop?<CroppedPhoto photo={avatar} crop={avatarCrop}/>:<img src={avatar} alt="" onError={()=>setAvatarFailed(true)}/>):<UserRound size={17} aria-hidden="true"/>}</span></button><div className="shop-seller-text"><button type="button" className="shop-seller-name" onClick={onProfile} title={'@'+piece.seller}><span>@{piece.seller}</span></button><button type="button" className="shop-seller-store" onClick={onStore} title={piece.store}><span>{piece.store}</span></button></div></div>
    {!own&&<button type="button" className="shop-seller-follow" aria-label={(followed?'Unfollow ':'Follow ')+'@'+piece.seller} aria-pressed={followed} title={followed?'Following':'Follow'} onClick={onFollow}><span className="shop-follow-mark">{followed?<UserCheck size={17}/>:<UserPlus size={17}/>}</span></button>}
   </div>;
- const media=<div key="media" className="shop-card-media">
+ const mediaSection=<div key="media" className="shop-card-media">
    <div ref={rail} className="shop-media-rail" aria-label={piece.name+' images'} onScroll={e=>{const el=e.currentTarget;if(el.clientWidth)setIndex(Math.round(el.scrollLeft/el.clientWidth))}} onPointerDown={begin} onPointerMove={track} onPointerUp={finish} onPointerCancel={()=>{swiped.current=true;finish()}}>
     {media.map((item,i)=><button type="button" className="shop-media-slide" key={item.art} aria-label={'Open '+piece.name+', '+item.label} onClick={e=>{if(!swiped.current||e.detail===0)onOpen(i);swiped.current=false}}><ShopImage {...item} name={piece.name} first={i===0}/></button>)}
    </div>
@@ -66,6 +66,6 @@ export function ShopProductCard({layout,piece,price,saved,liked,followed,own,ava
    <button type="button" className="shop-card-action" onClick={onAction}>{auction?'Place bid':offer?'Make an offer':'Add to bag'}<ArrowUpRight size={14}/></button>
   </div>;
  // Keyed sections preserve media and menu instances when the reading order changes.
- const sections=layout==='grid'?[media,actions,seller,copy]:layout==='compact'?[media,seller,copy,actions]:[seller,media,actions,copy];
+ const sections=layout==='grid'?[mediaSection,actions,seller,copy]:layout==='compact'?[mediaSection,seller,copy,actions]:[seller,mediaSection,actions,copy];
  return <div className="shop-card" data-method={piece.method} data-layout={layout}>{sections}</div>;
 }
