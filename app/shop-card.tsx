@@ -1,22 +1,24 @@
 'use client';
 import {useState,useRef,useEffect,type PointerEvent} from 'react';
 import Image from 'next/image';
-import {Heart,ChevronLeft,ChevronRight,Ellipsis,LayoutGrid,PanelsTopLeft,List,Flag,EyeOff,ArrowUpRight} from 'lucide-react';
+import {Heart,ChevronLeft,ChevronRight,Ellipsis,LayoutGrid,PanelsTopLeft,List,Flag,EyeOff,ArrowUpRight,Bookmark,MessageCircle,Send,Share2,UserPlus,UserCheck,UserRound} from 'lucide-react';
 import type {DiscoveryPiece} from './discovery-engine';
 import type {CatalogueItem} from './catalogue';
+import {CroppedPhoto,type AvatarCrop} from './profile-photo';
 export type ShopLayout='grid'|'gallery'|'compact';
 export function ShopLayoutControls({value,onChange}:{value:ShopLayout;onChange:(v:ShopLayout)=>void}){
  const choices=[['grid','Grid',LayoutGrid],['gallery','Gallery',PanelsTopLeft],['compact','Compact',List]] as const;
  return <div className="shop-layout-controls" role="group" aria-label="Product layout">{choices.map(([id,label,Icon])=><button type="button" key={id} title={label} aria-label={label+' layout'} aria-pressed={value===id} onClick={()=>onChange(id)}><Icon size={17}/></button>)}</div>;
 }
-type Props={piece:DiscoveryPiece&CatalogueItem;price:number;saved:boolean;condition:string;size?:string;onSave:()=>void;onOpen:(index:number)=>void;onStore:()=>void;onDescription:()=>void;onReport:()=>void;onHide:()=>void;onAction:()=>void};
+type Props={piece:DiscoveryPiece&CatalogueItem;price:number;saved:boolean;liked:boolean;followed:boolean;own:boolean;avatar?:string;avatarCrop?:AvatarCrop;commentCount:number;onLike:()=>void;onFollow:()=>void;onProfile:()=>void;onComments:()=>void;onMessage:()=>void;onShare:()=>void;condition:string;size?:string;onSave:()=>void;onOpen:(index:number)=>void;onStore:()=>void;onDescription:()=>void;onReport:()=>void;onHide:()=>void;onAction:()=>void};
 function ShopImage({art,label,name,first}:{art:string;label:string;name:string;first:boolean}){
  const [status,setStatus]=useState<'loading'|'loaded'|'error'>('loading');
  return <span className="shop-image" data-image-status={status}><span className="shop-image-placeholder" aria-hidden="true">mode.</span><Image src={'/art/'+art+'.svg'} alt={name+' — '+label} fill sizes="(max-width:720px) 96vw, (max-width:1200px) 46vw, 360px" loading={first?'lazy':'lazy'} onLoad={()=>setStatus('loaded')} onError={()=>setStatus('error')}/>{status==='error'&&<span className="shop-image-error">Image unavailable</span>}</span>;
 }
-export function ShopProductCard({piece,price,saved,condition,size,onSave,onOpen,onStore,onDescription,onReport,onHide,onAction}:Props){
+export function ShopProductCard({piece,price,saved,liked,followed,own,avatar,avatarCrop,commentCount,condition,size,onLike,onFollow,onProfile,onComments,onMessage,onShare,onSave,onOpen,onStore,onDescription,onReport,onHide,onAction}:Props){
  const media=piece.media?.length?piece.media:[{art:piece.art,label:'Product illustration'}];
- const [index,setIndex]=useState(0),[menuOpen,setMenuOpen]=useState(false),[savePulse,setSavePulse]=useState(0);
+ const [index,setIndex]=useState(0),[menuOpen,setMenuOpen]=useState(false),[savePulse,setSavePulse]=useState(0),[likePulse,setLikePulse]=useState(0),[avatarFailed,setAvatarFailed]=useState(false);
+ useEffect(()=>setAvatarFailed(false),[avatar]);
  const rail=useRef<HTMLDivElement>(null),menu=useRef<HTMLDetailsElement>(null),pointer=useRef<{x:number;y:number}|null>(null),swiped=useRef(false);
  const active=Math.min(index,media.length-1);
  const move=(next:number)=>{
@@ -39,15 +41,26 @@ export function ShopProductCard({piece,price,saved,condition,size,onSave,onOpen,
   return ()=>{document.removeEventListener('pointerdown',outside);document.removeEventListener('keydown',escape)};
  },[menuOpen]);
  return <div className="shop-card" data-method={piece.method}>
+  <div className="shop-seller-header">
+   <button type="button" className="shop-seller-profile" onClick={onProfile} aria-label={'View profile of @'+piece.seller} title={'@'+piece.seller}><span className="shop-seller-avatar">{avatar&&!avatarFailed?(avatarCrop?<CroppedPhoto photo={avatar} crop={avatarCrop}/>:<img src={avatar} alt="" onError={()=>setAvatarFailed(true)}/>):<UserRound size={17} aria-hidden="true"/>}</span><span className="shop-seller-name">@{piece.seller}</span></button>
+   {!own&&<button type="button" className="shop-seller-follow" aria-label={(followed?'Unfollow ':'Follow ')+'@'+piece.seller} aria-pressed={followed} title={followed?'Following':'Follow'} onClick={onFollow}>{followed?<UserCheck size={16}/>:<UserPlus size={16}/>}<span>{followed?'Following':'Follow'}</span></button>}
+   <details ref={menu} className="shop-card-menu" onToggle={e=>setMenuOpen(e.currentTarget.open)}><summary aria-label={'Listing options for '+piece.name}><Ellipsis size={20}/></summary><div className="shop-card-menu-panel"><button type="button" onClick={()=>action(onHide)}><EyeOff size={16}/> Hide listing</button><button type="button" onClick={()=>action(onReport)}><Flag size={16}/> Report listing</button></div></details>
+   <button type="button" className="shop-seller-store" onClick={onStore} title={piece.store}>{piece.store}</button>
+  </div>
   <div className="shop-card-media">
    <div ref={rail} className="shop-media-rail" aria-label={piece.name+' images'} onScroll={e=>{const el=e.currentTarget;if(el.clientWidth)setIndex(Math.round(el.scrollLeft/el.clientWidth))}} onPointerDown={begin} onPointerMove={track} onPointerUp={finish} onPointerCancel={()=>{swiped.current=true;finish()}}>
     {media.map((item,i)=><button type="button" className="shop-media-slide" key={item.art} aria-label={'Open '+piece.name+', '+item.label} onClick={e=>{if(!swiped.current||e.detail===0)onOpen(i);swiped.current=false}}><ShopImage {...item} name={piece.name} first={i===0}/></button>)}
    </div>
-   <button type="button" className="shop-card-save" aria-label={(saved?'Unsave ':'Save ')+piece.name} aria-pressed={saved} onClick={()=>{if(!saved)setSavePulse(v=>v+1);onSave()}}><span key={savePulse} data-pop={saved&&savePulse>0}><Heart size={19} fill={saved?'currentColor':'none'}/></span></button>
    {media.length>1&&<><button type="button" className="shop-image-prev" disabled={active===0} aria-label="Previous product image" onClick={()=>move(active-1)}><ChevronLeft size={17}/></button><button type="button" className="shop-image-next" disabled={active===media.length-1} aria-label="Next product image" onClick={()=>move(active+1)}><ChevronRight size={17}/></button><div className="shop-image-dots" role="group" aria-label="Select product image">{media.map((item,i)=><button type="button" key={item.art} aria-label={item.label+' '+(i+1)+' of '+media.length} aria-current={active===i} onClick={()=>move(i)}><i/></button>)}</div></>}
   </div>
+  <div className="shop-social-actions" role="group" aria-label={'Interactions for '+piece.name}>
+   <button type="button" className="shop-social-like" aria-label={(liked?'Unlike ':'Like ')+piece.name} aria-pressed={liked} onClick={()=>{if(!liked)setLikePulse(v=>v+1);onLike()}}><span key={likePulse} data-pop={liked&&likePulse>0}><Heart size={21} fill={liked?'currentColor':'none'}/></span><small>{liked?'1':'0'}</small></button>
+   <button type="button" className="shop-social-comments" aria-label={'Comments on '+piece.name+(commentCount?' ('+commentCount+')':'')} onClick={onComments}><MessageCircle size={21}/><small>{commentCount}</small></button>
+   {!own&&<button type="button" className="shop-social-message" aria-label={'Message @'+piece.seller+' about '+piece.name} onClick={onMessage}><Send size={20}/></button>}
+   <button type="button" className="shop-social-share" aria-label={'Share '+piece.name} onClick={onShare}><Share2 size={20}/></button>
+   <button type="button" className="shop-social-save" aria-label={(saved?'Unsave ':'Save ')+piece.name} aria-pressed={saved} onClick={()=>{if(!saved)setSavePulse(v=>v+1);onSave()}}><span key={savePulse} data-pop={saved&&savePulse>0}><Bookmark size={21} fill={saved?'currentColor':'none'}/></span></button>
+  </div>
   <div className="shop-card-copy">
-   <div className="shop-card-store-row"><button type="button" className="shop-card-store" onClick={onStore} title={piece.store}><span>{piece.store}</span></button><details ref={menu} className="shop-card-menu" onToggle={e=>setMenuOpen(e.currentTarget.open)}><summary aria-label={'Listing options for '+piece.name}><Ellipsis size={20}/></summary><div className="shop-card-menu-panel"><button type="button" onClick={()=>action(onHide)}><EyeOff size={16}/> Hide listing</button><button type="button" onClick={()=>action(onReport)}><Flag size={16}/> Report listing</button></div></details></div>
    <button type="button" className="shop-card-title" onClick={()=>onOpen(active)} title={piece.name}><span>{piece.name}</span></button>
    <div className="shop-card-meta" title={[size,condition].filter(Boolean).join(' · ')}>{[size,condition].filter(Boolean).join(' · ')}</div>
    <div className="shop-card-price"><strong>₾{new Intl.NumberFormat('en-GE',{maximumFractionDigits:2}).format(price)}</strong><small>{auction?'Auction · demo':offer?'Negotiable':'Buy now'}</small></div>
