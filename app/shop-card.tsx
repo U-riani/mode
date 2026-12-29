@@ -41,10 +41,6 @@ export function ShopProductCard({piece,price,saved,liked,followed,own,avatar,ava
   return ()=>{document.removeEventListener('pointerdown',outside);document.removeEventListener('keydown',escape)};
  },[menuOpen]);
  return <div className="shop-card" data-method={piece.method}>
-  <div className="shop-seller-header">
-   <div className="shop-seller-identity"><button type="button" className="shop-seller-avatar-button" onClick={onProfile} aria-label={'View profile of @'+piece.seller} title={'@'+piece.seller}><span className="shop-seller-avatar">{avatar&&!avatarFailed?(avatarCrop?<CroppedPhoto photo={avatar} crop={avatarCrop}/>:<img src={avatar} alt="" onError={()=>setAvatarFailed(true)}/>):<UserRound size={17} aria-hidden="true"/>}</span></button><div className="shop-seller-text"><button type="button" className="shop-seller-name" onClick={onProfile} title={'@'+piece.seller}><span>@{piece.seller}</span></button><button type="button" className="shop-seller-store" onClick={onStore} title={piece.store}><span>{piece.store}</span></button></div></div>
-   {!own&&<button type="button" className="shop-seller-follow" aria-label={(followed?'Unfollow ':'Follow ')+'@'+piece.seller} aria-pressed={followed} title={followed?'Following':'Follow'} onClick={onFollow}><span className="shop-follow-mark">{followed?<UserCheck size={17}/>:<UserPlus size={17}/>}</span></button>}
-  </div>
   <div className="shop-card-media">
    <div ref={rail} className="shop-media-rail" aria-label={piece.name+' images'} onScroll={e=>{const el=e.currentTarget;if(el.clientWidth)setIndex(Math.round(el.scrollLeft/el.clientWidth))}} onPointerDown={begin} onPointerMove={track} onPointerUp={finish} onPointerCancel={()=>{swiped.current=true;finish()}}>
     {media.map((item,i)=><button type="button" className="shop-media-slide" key={item.art} aria-label={'Open '+piece.name+', '+item.label} onClick={e=>{if(!swiped.current||e.detail===0)onOpen(i);swiped.current=false}}><ShopImage {...item} name={piece.name} first={i===0}/></button>)}
@@ -58,6 +54,10 @@ export function ShopProductCard({piece,price,saved,liked,followed,own,avatar,ava
    <button type="button" className="shop-social-share" aria-label={'Share '+piece.name} onClick={onShare}><Share2 size={20}/></button>
    <button type="button" className="shop-social-save" aria-label={(saved?'Unsave ':'Save ')+piece.name} aria-pressed={saved} onClick={()=>{if(!saved)setSavePulse(v=>v+1);onSave()}}><span key={savePulse} data-pop={saved&&savePulse>0}><Bookmark size={21} fill={saved?'currentColor':'none'}/></span></button>
    <details ref={menu} className="shop-card-menu" onToggle={e=>setMenuOpen(e.currentTarget.open)}><summary aria-label={'Listing options for '+piece.name}><Ellipsis size={20}/></summary><div className="shop-card-menu-panel"><button type="button" onClick={()=>action(onHide)}><EyeOff size={16}/> Hide listing</button><button type="button" onClick={()=>action(onReport)}><Flag size={16}/> Report listing</button></div></details>
+  </div>
+  <div className="shop-seller-header">
+   <div className="shop-seller-identity"><button type="button" className="shop-seller-avatar-button" onClick={onProfile} aria-label={'View profile of @'+piece.seller} title={'@'+piece.seller}><span className="shop-seller-avatar">{avatar&&!avatarFailed?(avatarCrop?<CroppedPhoto photo={avatar} crop={avatarCrop}/>:<img src={avatar} alt="" onError={()=>setAvatarFailed(true)}/>):<UserRound size={17} aria-hidden="true"/>}</span></button><div className="shop-seller-text"><button type="button" className="shop-seller-name" onClick={onProfile} title={'@'+piece.seller}><span>@{piece.seller}</span></button><button type="button" className="shop-seller-store" onClick={onStore} title={piece.store}><span>{piece.store}</span></button></div></div>
+   {!own&&<button type="button" className="shop-seller-follow" aria-label={(followed?'Unfollow ':'Follow ')+'@'+piece.seller} aria-pressed={followed} title={followed?'Following':'Follow'} onClick={onFollow}><span className="shop-follow-mark">{followed?<UserCheck size={17}/>:<UserPlus size={17}/>}</span></button>}
   </div>
   <div className="shop-card-copy">
    <button type="button" className="shop-card-title" onClick={()=>onOpen(active)} title={piece.name}><span>{piece.name}</span></button>
