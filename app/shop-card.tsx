@@ -15,7 +15,7 @@ function ShopImage({art,label,name,first}:{art:string;label:string;name:string;f
  const [status,setStatus]=useState<'loading'|'loaded'|'error'>('loading');
  return <span className="shop-image" data-image-status={status}><span className="shop-image-placeholder" aria-hidden="true">mode.</span><Image src={'/art/'+art+'.svg'} alt={name+' — '+label} fill sizes="(max-width:720px) 96vw, (max-width:1200px) 46vw, 360px" loading={first?'lazy':'lazy'} onLoad={()=>setStatus('loaded')} onError={()=>setStatus('error')}/>{status==='error'&&<span className="shop-image-error">Image unavailable</span>}</span>;
 }
-export function ShopProductCard({piece,price,saved,liked,followed,own,avatar,avatarCrop,commentCount,condition,size,onLike,onFollow,onProfile,onComments,onMessage,onShare,onSave,onOpen,onStore,onDescription,onReport,onHide,onAction}:Props){
+export function ShopProductCard({piece,price,saved,liked,followed,own,avatar,avatarCrop,commentCount,condition,size,onLike,onFollow,onProfile,onComments,onMessage,onShare,onSave,onOpen,onDescription,onReport,onHide,onAction}:Props){
  const media=piece.media?.length?piece.media:[{art:piece.art,label:'Product illustration'}];
  const [index,setIndex]=useState(0),[menuOpen,setMenuOpen]=useState(false),[savePulse,setSavePulse]=useState(0),[likePulse,setLikePulse]=useState(0),[avatarFailed,setAvatarFailed]=useState(false);
  useEffect(()=>setAvatarFailed(false),[avatar]);
@@ -43,9 +43,8 @@ export function ShopProductCard({piece,price,saved,liked,followed,own,avatar,ava
  return <div className="shop-card" data-method={piece.method}>
   <div className="shop-seller-header">
    <button type="button" className="shop-seller-profile" onClick={onProfile} aria-label={'View profile of @'+piece.seller} title={'@'+piece.seller}><span className="shop-seller-avatar">{avatar&&!avatarFailed?(avatarCrop?<CroppedPhoto photo={avatar} crop={avatarCrop}/>:<img src={avatar} alt="" onError={()=>setAvatarFailed(true)}/>):<UserRound size={17} aria-hidden="true"/>}</span><span className="shop-seller-name">@{piece.seller}</span></button>
-   {!own&&<button type="button" className="shop-seller-follow" aria-label={(followed?'Unfollow ':'Follow ')+'@'+piece.seller} aria-pressed={followed} title={followed?'Following':'Follow'} onClick={onFollow}>{followed?<UserCheck size={16}/>:<UserPlus size={16}/>}<span>{followed?'Following':'Follow'}</span></button>}
+   {!own&&<button type="button" className="shop-seller-follow" aria-label={(followed?'Unfollow ':'Follow ')+'@'+piece.seller} aria-pressed={followed} title={followed?'Following':'Follow'} onClick={onFollow}>{followed?<UserCheck size={16}/>:<UserPlus size={16}/>}</button>}
    <details ref={menu} className="shop-card-menu" onToggle={e=>setMenuOpen(e.currentTarget.open)}><summary aria-label={'Listing options for '+piece.name}><Ellipsis size={20}/></summary><div className="shop-card-menu-panel"><button type="button" onClick={()=>action(onHide)}><EyeOff size={16}/> Hide listing</button><button type="button" onClick={()=>action(onReport)}><Flag size={16}/> Report listing</button></div></details>
-   <button type="button" className="shop-seller-store" onClick={onStore} title={piece.store}>{piece.store}</button>
   </div>
   <div className="shop-card-media">
    <div ref={rail} className="shop-media-rail" aria-label={piece.name+' images'} onScroll={e=>{const el=e.currentTarget;if(el.clientWidth)setIndex(Math.round(el.scrollLeft/el.clientWidth))}} onPointerDown={begin} onPointerMove={track} onPointerUp={finish} onPointerCancel={()=>{swiped.current=true;finish()}}>
