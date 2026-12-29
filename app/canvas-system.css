@@ -360,3 +360,9 @@
 @container (max-width:143px){
  .site .shop-product-grid[data-shop-layout=compact] .shop-social-actions .shop-social-message{display:none}
 }
+
+/* Grid-only card outline experiment: keep all existing card geometry and touch areas. */
+.site .shop-product-grid[data-shop-layout=grid] .shop-card{
+ border-radius:var(--radius);
+ box-shadow:0 0 0 1px var(--line);
+}
