@@ -241,13 +241,13 @@
 .site .shop-seller-header .shop-card-menu summary{width:32px;height:40px}
 .site .shop-seller-store{grid-row:2;grid-column:1/-1;display:block;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;padding:0 0 0 2px;border:0;background:transparent;font-size:10px;line-height:19px;color:var(--muted)}
 .site .shop-social-actions{display:flex;align-items:center;justify-content:space-between;gap:0;min-width:0;height:44px}
-.site .shop-social-actions button{flex:1 1 0;min-width:0;min-height:44px;padding:0 1px;border:0;background:transparent;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:3px;border-radius:var(--radius)}
-.site .shop-social-actions button span{display:grid;place-items:center}
-.site .shop-social-actions button small{display:none;font-size:11px;line-height:1}
+.site .shop-social-actions > button{flex:1 1 0;min-width:0;min-height:44px;padding:0 1px;border:0;background:transparent;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:3px;border-radius:var(--radius)}
+.site .shop-social-actions > button span{display:grid;place-items:center}
+.site .shop-social-actions > button small{display:none;font-size:11px;line-height:1}
 .site .shop-social-actions .shop-social-message{display:none}
 .site .shop-social-actions .shop-social-like[aria-pressed=true]{color:#c54e61}
-.site .shop-social-actions button span[data-pop=true]{animation:shop-heart 280ms var(--shop-ease) both}
-.site .shop-social-actions button:active,.site .shop-seller-follow:active{transform:scale(.94)}
+.site .shop-social-actions > button span[data-pop=true]{animation:shop-heart 280ms var(--shop-ease) both}
+.site .shop-social-actions > button:active,.site .shop-seller-follow:active{transform:scale(.94)}
 .site .shop-product-grid .shop-card-copy{grid-template-rows:calc(clamp(14px,3.5vw,17px)*2.5) 16px 36px 20px 44px}
 .site .shop-product-grid[data-shop-layout=gallery] .shop-card-copy{grid-template-rows:calc(clamp(14px,3.5vw,17px)*2.5) 16px 36px 20px 44px}
 .site .shop-product-grid[data-shop-layout=compact] .shop-card{grid-template-columns:minmax(0,32%) minmax(0,1fr);grid-template-rows:64px auto 44px;align-items:start;gap:5px 12px}
@@ -281,49 +281,60 @@
 @container (min-width:290px){
  .site .shop-seller-header{grid-template-columns:minmax(0,1fr) auto 44px}
  .site .shop-seller-header .shop-card-menu summary{width:44px}
- .site .shop-product-grid[data-shop-layout=gallery] .shop-social-actions button small{display:inline}
- .site .shop-social-actions button{min-width:44px}
+ .site .shop-product-grid[data-shop-layout=gallery] .shop-social-actions > button small{display:inline}
+ .site .shop-social-actions > button{min-width:44px}
 }
 @container (max-width:127px){
  .site .shop-seller-avatar{flex-basis:22px;width:22px;height:22px}
  .site .shop-seller-header{grid-template-columns:minmax(0,1fr) 26px 26px}
  .site .shop-seller-follow,.site .shop-seller-header .shop-card-menu summary{width:26px}
- .site .shop-social-actions button svg{width:17px;height:17px}
+ .site .shop-social-actions > button svg{width:17px;height:17px}
 }
-.site[data-effects=Minimal] .shop-social-actions button span[data-pop=true]{animation:none}
-.site[data-effects=Clean] .shop-social-actions button:active,.site[data-effects=Clean] .shop-seller-follow:active{transform:none}
-@media(prefers-reduced-motion:reduce){.site .shop-social-actions button:active,.site .shop-seller-follow:active{transform:none}}
+.site[data-effects=Minimal] .shop-social-actions > button span[data-pop=true]{animation:none}
+.site[data-effects=Clean] .shop-social-actions > button:active,.site[data-effects=Clean] .shop-seller-follow:active{transform:none}
+@media(prefers-reduced-motion:reduce){.site .shop-social-actions > button:active,.site .shop-seller-follow:active{transform:none}}
 
-/* Compact seller header comparison: one aligned 44px row in every layout. */
-.site .shop-product-grid .shop-card{grid-template-rows:44px auto 44px 1fr}
-.site .shop-product-grid[data-shop-layout=compact] .shop-card{grid-template-rows:44px auto 44px}
-.site .shop-seller-header{height:44px;grid-template-columns:minmax(0,1fr) 32px 32px;grid-template-rows:44px;gap:0;align-items:center}
-.site .shop-seller-profile{height:44px;min-height:44px;gap:4px}
+
+/* Chosen B variant: compact identity, outlined Follow and listing overflow in action strip. */
+.site .shop-product-grid .shop-card{grid-template-rows:48px auto 44px 1fr;row-gap:3px}
+.site .shop-product-grid[data-shop-layout=compact] .shop-card{grid-template-rows:48px auto 44px;row-gap:3px}
+.site .shop-seller-header{height:48px;grid-template-columns:minmax(0,1fr) 36px;grid-template-rows:48px;gap:4px;align-items:center}
+.site .shop-seller-identity{display:grid;grid-template-columns:32px minmax(0,1fr);align-items:center;gap:5px;min-width:0;height:48px;grid-column:1;grid-row:1}
+.site .shop-seller-avatar-button{display:grid;place-items:center;width:32px;padding:0;border:0;background:transparent;min-height:44px}
 .site .shop-seller-avatar{width:28px;height:28px;flex-basis:28px}
-.site .shop-seller-follow{width:32px;min-width:0;height:44px;min-height:44px;padding:0;grid-column:2;grid-row:1}
-.site .shop-seller-header .shop-card-menu{grid-column:3;grid-row:1}
-.site .shop-seller-header .shop-card-menu summary{width:32px;height:44px}
-.site .shop-seller-name{font-size:11px}
-@container (min-width:235px){
- .site .shop-seller-header{grid-template-columns:minmax(0,1fr) 40px 40px}
+.site .shop-seller-text{display:grid;grid-template-rows:24px 24px;min-width:0;height:48px}
+.site .shop-seller-text .shop-seller-name,.site .shop-seller-text .shop-seller-store{display:flex;justify-content:flex-start;min-width:0;max-width:100%;height:24px;min-height:24px;padding:0;text-align:left;background:transparent;border:0;gap:0}
+.site .shop-seller-text button span{display:block;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.site .shop-seller-text .shop-seller-name{font-size:11px;line-height:14px;align-items:flex-end;font-weight:750}
+.site .shop-seller-text .shop-seller-store{grid-row:2;grid-column:1;font-size:10px;line-height:13px;align-items:flex-start;color:var(--muted)}
+.site .shop-seller-follow{width:36px;min-width:0;height:44px;min-height:44px;padding:0;grid-column:2;grid-row:1;display:grid;place-items:center;border:0;background:transparent}
+.site .shop-seller-follow .shop-follow-mark{display:grid;place-items:center;width:32px;height:30px;border:1px solid var(--line);border-radius:999px;color:var(--ink);background:var(--panel);transition:background var(--shop-time) var(--shop-ease),border-color var(--shop-time) var(--shop-ease)}
+.site .shop-seller-follow[aria-pressed=true] .shop-follow-mark{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.site .shop-social-actions{position:relative}
+.site .shop-social-actions > .shop-card-menu{flex:1 1 0;min-width:24px;height:44px}
+.site .shop-social-actions > .shop-card-menu summary{width:100%;height:44px;min-width:24px}
+.site .shop-social-actions > .shop-card-menu .shop-card-menu-panel{top:100%;right:0;min-width:166px}
+.site .shop-social-actions > .shop-card-menu .shop-card-menu-panel button{min-height:44px}
+.site .shop-social-actions > button{min-width:24px}
+@container (min-width:200px){
+ .site .shop-seller-header{grid-template-columns:minmax(0,1fr) 44px}
+ .site .shop-seller-identity{grid-template-columns:36px minmax(0,1fr)}
+ .site .shop-seller-avatar-button{width:36px}
  .site .shop-seller-avatar{width:32px;height:32px;flex-basis:32px}
- .site .shop-seller-name{font-size:12px}
- .site .shop-seller-follow,.site .shop-seller-header .shop-card-menu summary{width:40px}
+ .site .shop-seller-follow{width:44px}
+ .site .shop-seller-follow .shop-follow-mark{width:36px;height:32px}
+ .site .shop-seller-text .shop-seller-name{font-size:12px;line-height:15px}
+ .site .shop-seller-text .shop-seller-store{font-size:11px;line-height:13px}
 }
 @container (min-width:290px){
- .site .shop-seller-header{grid-template-columns:minmax(0,1fr) 44px 44px}
- .site .shop-seller-follow,.site .shop-seller-header .shop-card-menu summary{width:44px}
+ .site .shop-social-actions > .shop-card-menu,.site .shop-social-actions > button{min-width:44px}
 }
 @container (max-width:155px){
- .site .shop-seller-header{grid-template-columns:minmax(0,1fr) 28px 28px}
+ .site .shop-seller-header{grid-template-columns:minmax(0,1fr) 32px;gap:2px}
+ .site .shop-seller-identity{grid-template-columns:28px minmax(0,1fr);gap:3px}
+ .site .shop-seller-avatar-button{width:28px}
  .site .shop-seller-avatar{width:24px;height:24px;flex-basis:24px}
- .site .shop-seller-follow,.site .shop-seller-header .shop-card-menu summary{width:28px}
+ .site .shop-seller-follow{width:32px}
+ .site .shop-seller-follow .shop-follow-mark{width:28px;height:28px}
+ .site .shop-social-actions > button svg,.site .shop-social-actions > .shop-card-menu summary svg{width:17px;height:17px}
 }
-
-/* Variant B: name and independently clickable store beside the same avatar. */
-.site .shop-seller-identity{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:4px;min-width:0;height:44px;grid-column:1;grid-row:1}
-.site .shop-seller-avatar-button{display:grid;place-items:center;padding:0;border:0;background:transparent;min-height:44px}
-.site .shop-seller-text{display:grid;grid-template-rows:22px 22px;min-width:0;height:44px;align-items:stretch}
-.site .shop-seller-text .shop-seller-name,.site .shop-seller-text .shop-seller-store{display:block;min-width:0;max-width:100%;padding:0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:transparent;border:0;line-height:22px;min-height:22px}
-.site .shop-seller-text .shop-seller-name{font-weight:750}
-.site .shop-seller-text .shop-seller-store{grid-row:2;grid-column:1;font-size:10px;color:var(--muted)}

@@ -230,3 +230,6 @@ See [VISION.md](VISION.md) for agreed commerce-first principles, the complete li
 
 ## Shop seller header comparison — option B
 - Compact stacked username and store beside the avatar. Store remains a separate direct link. Icon-only Follow and overflow; header is 44px across layouts. Preserve all existing actions below imagery, card alignment, themes and navigation. Compare on-device before choosing a final variant.
+
+## Shop seller header — chosen B and action refinement
+- Merge B into progressive experience (resolve the two alternative header implementations in favor of B). Keep the historical option-B branch for comparison. Tighten username/store baselines; give each independent link a 24px-high target in a 48px header, with 3px row spacing. Follow is an icon in a rounded outlined control, with theme-colored selected state. Move Hide/Report overflow into the right end of the action strip below the image. At narrow widths the existing product-detail messaging fallback remains; all six quick actions appear when space permits. Preserve product alignment and menu/theme architecture. Mobile visual testing pending.
