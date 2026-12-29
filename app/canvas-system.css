@@ -459,3 +459,51 @@
 .site .shop-product-grid[data-shop-layout=compact] .shop-social-actions > .shop-card-menu summary{height:40px}
 .site .shop-product-grid[data-shop-layout=compact] .shop-social-actions > button{min-height:39px;height:39px}
 .site .shop-product-grid[data-shop-layout=compact]{row-gap:12px}
+
+/* Compact right-column refinement; keep Gallery and Grid composition unchanged. */
+.site .shop-product-grid[data-shop-layout=compact] .shop-card{
+ grid-template-rows:48px auto 1fr;row-gap:2px;align-content:start
+}
+.site .shop-product-grid[data-shop-layout=compact] .shop-card-media{
+ grid-column:1;grid-row:1/4;align-self:start
+}
+.site .shop-product-grid[data-shop-layout=compact] .shop-seller-header,
+.site .shop-product-grid[data-shop-layout=compact] .shop-seller-identity{
+ align-items:start;align-self:start
+}
+.site .shop-product-grid[data-shop-layout=compact] .shop-seller-avatar-button,
+.site .shop-product-grid[data-shop-layout=compact] .shop-seller-follow{
+ align-self:start;place-items:start center;margin:0
+}
+.site .shop-product-grid[data-shop-layout=compact] .shop-seller-text{
+ align-self:start;grid-template-rows:24px 24px
+}
+.site .shop-product-grid[data-shop-layout=compact] .shop-seller-text .shop-seller-name{
+ align-items:flex-start;line-height:16px
+}
+.site .shop-product-grid[data-shop-layout=compact] .shop-seller-text .shop-seller-store{
+ align-items:flex-start;line-height:14px
+}
+.site .shop-product-grid[data-shop-layout=compact] .shop-grid-copy{
+ align-self:start;grid-template-rows:auto auto auto auto;padding-top:0
+}
+.site .shop-product-grid[data-shop-layout=compact] .shop-social-actions{
+ grid-column:2;grid-row:3;align-self:start;display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(28px,1fr));
+ height:auto;min-height:36px;gap:0;border-top:0;margin:0 2px
+}
+.site .shop-product-grid[data-shop-layout=compact] .shop-social-actions > button,
+.site .shop-product-grid[data-shop-layout=compact] .shop-social-actions > .shop-card-menu,
+.site .shop-product-grid[data-shop-layout=compact] .shop-social-actions > .shop-card-menu summary{
+ width:100%;min-width:28px;min-height:36px;height:36px;padding:0
+}
+.site .shop-product-grid[data-shop-layout=compact] .shop-social-actions > button svg,
+.site .shop-product-grid[data-shop-layout=compact] .shop-social-actions > .shop-card-menu summary svg{
+ width:18px;height:18px
+}
+.site .shop-product-grid[data-shop-layout=compact] .shop-social-actions .shop-social-message{display:flex}
+
+/* Grid titles: lighter hierarchy; actual wrapped title height remains measured. */
+.site .shop-product-grid[data-shop-layout=grid] .shop-grid-copy .shop-card-title{
+ font-size:clamp(13px,3.2vw,15px);font-weight:500
+}
