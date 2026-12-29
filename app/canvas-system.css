@@ -338,3 +338,30 @@
  .site .shop-seller-follow .shop-follow-mark{width:28px;height:28px}
  .site .shop-social-actions > button svg,.site .shop-social-actions > .shop-card-menu summary svg{width:17px;height:17px}
 }
+
+/* Experimental overlay: identity occupies the same grid row as the product photo.
+   Compact comparison cards retain their independent header because their media is too small. */
+.site .shop-product-grid:is([data-shop-layout=grid],[data-shop-layout=gallery]) .shop-card{grid-template-rows:auto 44px 1fr}
+.site .shop-product-grid:is([data-shop-layout=grid],[data-shop-layout=gallery]) .shop-card-media{grid-row:1;grid-column:1}
+.site .shop-product-grid:is([data-shop-layout=grid],[data-shop-layout=gallery]) .shop-seller-header{
+ grid-row:1;grid-column:1;align-self:start;justify-self:stretch;
+ margin:6px;min-width:0;padding:0 5px;height:48px;
+ border:1px solid var(--line);border-radius:calc(var(--radius) * .8);
+ background:var(--panel);background:color-mix(in srgb,var(--panel) 94%,transparent);
+ box-shadow:0 2px 8px #00000014;z-index:3;pointer-events:none
+}
+.site .shop-product-grid:is([data-shop-layout=grid],[data-shop-layout=gallery]) .shop-seller-header button{pointer-events:auto}
+.site .shop-product-grid:is([data-shop-layout=grid],[data-shop-layout=gallery]) .shop-seller-header button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.site .shop-product-grid:is([data-shop-layout=grid],[data-shop-layout=gallery]) .shop-social-actions{grid-row:2;grid-column:1}
+.site .shop-product-grid:is([data-shop-layout=grid],[data-shop-layout=gallery]) .shop-card-copy{grid-row:3;grid-column:1}
+@container (max-width:180px){
+ .site .shop-product-grid:is([data-shop-layout=grid],[data-shop-layout=gallery]) .shop-seller-header{margin:4px;padding:0 3px;grid-template-columns:minmax(0,1fr) 32px;gap:2px}
+ .site .shop-product-grid:is([data-shop-layout=grid],[data-shop-layout=gallery]) .shop-seller-identity{grid-template-columns:28px minmax(0,1fr);gap:3px}
+ .site .shop-product-grid:is([data-shop-layout=grid],[data-shop-layout=gallery]) .shop-seller-avatar-button{width:28px}
+ .site .shop-product-grid:is([data-shop-layout=grid],[data-shop-layout=gallery]) .shop-seller-avatar{width:24px;height:24px;flex-basis:24px}
+ .site .shop-product-grid:is([data-shop-layout=grid],[data-shop-layout=gallery]) .shop-seller-follow{width:32px}
+ .site .shop-product-grid:is([data-shop-layout=grid],[data-shop-layout=gallery]) .shop-follow-mark{width:28px;height:28px}
+}
+@media(prefers-contrast:more){
+ .site .shop-product-grid:is([data-shop-layout=grid],[data-shop-layout=gallery]) .shop-seller-header{background:var(--panel)}
+}
