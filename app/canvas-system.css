@@ -174,3 +174,50 @@
 .site[data-effects=Clean] .shop-card{--shop-time:0ms}
 .site[data-effects=Clean] .shop-card,.site[data-effects=Clean] .shop-card *,.site[data-effects=Clean] .shop-card *::after,.site[data-effects=Clean] dialog[data-sheet=product] .gallery-stage img{animation:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){.site .shop-card,.site .shop-card *,.site .shop-card *::after,.site dialog[data-sheet=product] .gallery-stage img{animation:none!important;transition:none!important}}
+
+/* Consistent Shop rows: text slots align; disclosure never grows a grid card. */
+.site .shop-product-grid,.site .canvas-store-grid{align-items:stretch}
+.site .shop-product-grid .canvas-catalog-item{display:flex;min-width:0;align-items:stretch}
+.site .shop-product-grid .shop-card{width:100%;align-content:stretch;grid-template-rows:auto 1fr}
+.site .shop-product-grid[data-shop-layout=compact] .shop-card{grid-template-rows:auto}
+.site .shop-card-copy{grid-template-rows:44px 2.6em 1.4em 2.6em 1.6em 44px;gap:4px;align-content:start}
+.site .shop-card-store-row{height:44px;min-width:0}
+.site .shop-card-store{flex:1;min-width:0;justify-content:flex-start;text-align:left;min-height:44px}
+.site .shop-card-store span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.site .shop-card-menu summary{width:40px;height:44px}
+.site .shop-card-title{display:flex;justify-content:flex-start;align-items:flex-start;text-align:left;min-width:0;min-height:0;height:2.5em;line-height:1.25;gap:0}
+.site .shop-card-title span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;max-width:100%}
+.site .shop-card-meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.4;align-self:start}
+.site .shop-card-price{align-items:baseline;align-content:start;min-width:0;gap:2px 6px;line-height:1.15}
+.site .shop-card-price small{white-space:nowrap}
+.site .shop-card-description{display:flex;align-items:center;min-width:0;gap:3px;height:1.6em;line-height:1.4}
+.site .shop-card-description p{display:block;min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}
+.site .shop-card-description button{flex:none;white-space:nowrap;min-height:24px;padding:0 2px}
+.site .shop-card-action{width:100%;min-height:44px;align-self:end;text-align:left}
+.site .shop-product-grid[data-shop-layout=compact] .shop-card-copy{grid-template-rows:44px 2.6em 1.4em 2.6em 44px}
+.site .shop-product-grid[data-shop-layout=gallery] .shop-card-copy{grid-template-rows:44px 2.6em 1.4em 2.6em 1.6em 44px}
+.site .canvas-store-grid .canvas-store-card{grid-template-rows:auto 1fr;align-content:stretch;gap:7px}
+.site .canvas-store-grid .canvas-store-copy{grid-template-rows:14px 2.6em 2.8em 16px 44px;gap:4px;align-content:start}
+.site .canvas-store-grid .store-card-title{display:flex;align-items:flex-start;justify-content:flex-start;text-align:left;min-height:0;height:2.6em;line-height:1.3}
+.site .canvas-store-grid .store-card-title span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.site .canvas-store-grid .store-card-description{display:flex;align-items:flex-end;min-width:0;gap:3px;height:2.8em;font-size:12px;line-height:1.4}
+.site .canvas-store-grid .store-card-description p{flex:1;min-width:0;align-self:start;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.site .canvas-store-grid .store-card-description button{flex:none;white-space:nowrap;border:0;background:transparent;padding:0 1px;font-size:10px;font-weight:700;min-height:24px}
+.site .canvas-store-grid .canvas-store-actions{align-self:end}
+.site .shop-product-grid .catalog-campaign-slot,.site .shop-product-grid .catalog-campaign-slot[data-format=Compact]{grid-column:1/-1}
+.site .shop-product-grid .catalog-campaign-slot[data-format=Compact] .seller-campaign-card{max-width:100%;grid-template-columns:minmax(0,36%) minmax(0,1fr);align-items:start}
+.site .shop-product-grid .catalog-campaign-slot[data-format=Compact] .seller-campaign-label{grid-column:1/-1}
+.site .shop-hidden-notice{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:10px}
+.site .shop-hidden-notice button{background:transparent;border:0;min-height:40px;font-weight:700;font-size:12px}
+.site .shop-text-sheet,.site .shop-report-form{display:grid;gap:12px;line-height:1.6}
+.site .shop-text-sheet h3,.site .shop-report-form h3,.site .shop-text-sheet p,.site .shop-report-form p{margin:0}
+.site .shop-report-form label{display:grid;gap:6px}
+.site .shop-report-form textarea,.site .shop-report-form select{width:100%;min-width:0;padding:10px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
+/* Reserve height using explicit text sizes, not inherited em units. */
+.site .shop-card-copy{grid-template-rows:44px calc(clamp(14px,3.5vw,17px)*2.5) 16px 36px 20px 44px}
+.site .shop-product-grid[data-shop-layout=gallery] .shop-card-copy{grid-template-rows:44px calc(clamp(14px,3.5vw,17px)*2.5) 16px 36px 20px 44px}
+.site .shop-product-grid[data-shop-layout=compact] .shop-card-copy{grid-template-rows:44px 35px 16px 36px 44px}
+.site .canvas-store-grid .canvas-store-copy{grid-template-rows:14px 42px 34px 16px 44px}
+.site .shop-card-title{height:auto}
+.site .shop-card-price{height:36px}
+.site .shop-card-description{height:20px}
