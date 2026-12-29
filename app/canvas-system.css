@@ -515,3 +515,14 @@
 .site .shop-product-grid[data-shop-layout=grid] .shop-grid-copy .shop-card-title{
  font-size:clamp(13px,3.2vw,15px);font-weight:500
 }
+
+/* Mobile Compact: align the visible icon bottoms, not just the action row,
+   with the bottom edge of the media frame. Retain full hit areas. */
+@media(max-width:719px){
+ .site .shop-product-grid[data-shop-layout=compact] .shop-social-actions > button{
+  align-items:flex-end;justify-content:center;padding-block:0
+ }
+ .site .shop-product-grid[data-shop-layout=compact] .shop-social-actions > .shop-card-menu summary{
+  align-items:end;justify-items:center;padding-block:0
+ }
+}
