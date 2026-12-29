@@ -245,3 +245,6 @@ See [VISION.md](VISION.md) for agreed commerce-first principles, the complete li
 
 ## Compact right-column actions and lighter Grid titles
 - Compact: move the existing six social controls under the purchase action in the right column; photo spans the right-side content rows and remains top-aligned. Top-align avatar, seller text and Follow without removing their independent touch targets. Social controls use 28px minimum column widths and wrap on narrow cards rather than overflow. Grid titles use 13–15px, weight 500, retaining per-row measured alignment. Gallery, theme and navigation rules unchanged; on-device verification pending.
+
+## Compact bottom alignment
+- Keep the seller and product information at the top right. Allocate remaining height between the price/metadata and the CTA so the purchase button and social strip form a bottom-anchored group. The left media frame spans the same three rows, preserving its original minimum 4:5 footprint and stretching to match taller wrapped content without cropping the image. No changes to Grid, Gallery, navigation, themes or actions. Device verification pending.
