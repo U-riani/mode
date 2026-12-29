@@ -58,20 +58,13 @@ export function ShopProductCard({layout,piece,price,saved,liked,followed,own,ava
    <button type="button" className="shop-social-save" aria-label={(saved?'Unsave ':'Save ')+piece.name} aria-pressed={saved} onClick={()=>{if(!saved)setSavePulse(v=>v+1);onSave()}}><span key={savePulse} data-pop={saved&&savePulse>0}><Bookmark size={21} fill={saved?'currentColor':'none'}/></span></button>
    <details ref={menu} className="shop-card-menu" onToggle={e=>setMenuOpen(e.currentTarget.open)}><summary aria-label={'Listing options for '+piece.name}><Ellipsis size={20}/></summary><div className="shop-card-menu-panel"><button type="button" onClick={()=>action(onHide)}><EyeOff size={16}/> Hide listing</button><button type="button" onClick={()=>action(onReport)}><Flag size={16}/> Report listing</button></div></details>
   </div>;
- const copy=<div key="copy" className="shop-card-copy">
-   <button type="button" className="shop-card-title" onClick={()=>onOpen(active)} title={piece.name}><span>{piece.name}</span></button>
-   <div className="shop-card-meta" title={[size,condition].filter(Boolean).join(' · ')}>{[size,condition].filter(Boolean).join(' · ')}</div>
-   <div className="shop-card-price"><strong>₾{new Intl.NumberFormat('en-GE',{maximumFractionDigits:2}).format(price)}</strong><small>{auction?'Auction · demo':offer?'Negotiable':'Buy now'}</small></div>
-   <div className="shop-card-description">{description?<><p>{description}</p><button type="button" onClick={onDescription} aria-label={'Read full description of '+piece.name}>… more</button></>:<p>{piece.productType||piece.kind}</p>}</div>
-   <button type="button" className="shop-card-action" onClick={onAction}>{auction?'Place bid':offer?'Make an offer':'Add to bag'}<ArrowUpRight size={14}/></button>
-  </div>;
- const gridCopy=<div key="copy" className="shop-card-copy shop-grid-copy">
+ const copy=<div key="copy" className="shop-card-copy shop-grid-copy">
    <button type="button" className="shop-card-title" onClick={()=>onOpen(active)} title={piece.name}><span data-shop-natural="title">{piece.name}</span></button>
    <div className="shop-grid-price-slot"><div className="shop-grid-price-content" data-shop-natural="price"><strong>₾{new Intl.NumberFormat('en-GE',{maximumFractionDigits:2}).format(price)}</strong><div className="shop-grid-stickers" aria-label="Product attributes">{[size,condition].filter(Boolean).map((value,i)=><span key={i} className="shop-meta-sticker">{value}</span>)}</div></div></div>
-   <div className="shop-grid-description-slot">{description?.trim()&&<div className="shop-card-description" data-shop-natural="description"><p>{description}</p><button type="button" onClick={onDescription} aria-label={'Read full description of '+piece.name}>… more</button></div>}</div>
+   <div className="shop-grid-description-slot">{layout!=='compact'&&description?.trim()&&<div className="shop-card-description" data-shop-natural="description"><p>{description}</p><button type="button" onClick={onDescription} aria-label={'Read full description of '+piece.name}>… more</button></div>}</div>
    <button type="button" className="shop-card-action" onClick={onAction}>{auction?'Place demo bid':offer?'Make an offer':'Add to bag'}<ArrowUpRight size={14}/></button>
   </div>;
  // Keyed sections preserve media and menu instances when the reading order changes.
- const sections=layout==='grid'?[mediaSection,actions,seller,gridCopy]:layout==='compact'?[mediaSection,seller,copy,actions]:[seller,mediaSection,actions,copy];
+ const sections=layout==='grid'?[mediaSection,actions,seller,copy]:layout==='compact'?[mediaSection,seller,copy,actions]:[seller,mediaSection,actions,copy];
  return <div className="shop-card" data-method={piece.method} data-layout={layout}>{sections}</div>;
 }

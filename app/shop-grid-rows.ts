@@ -9,3 +9,9 @@ export function shopRowHeights(items:readonly ShopGridMetrics[]):Map<number,Shop
  }
  return rows;
 }
+
+/** Gallery keeps the image within the viewport budget, without making the card
+ * inaccessible on exceptionally short screens or at large text sizes. */
+export function galleryMediaBudget(viewport:number,top:number,bottom:number,chrome:number,clearance=16):number{
+ return Math.max(120,Math.floor(viewport-top-bottom-chrome-clearance));
+}

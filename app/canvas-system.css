@@ -399,3 +399,63 @@
  .site .shop-product-grid[data-shop-layout=grid] .shop-grid-copy{margin-inline:6px}
  .site .shop-meta-sticker{padding-inline:3px}
 }
+
+/* Mobile density pass — retain the three approved compositions. */
+.site .shop-product-grid[data-shop-layout=grid] .shop-card{
+ grid-template-rows:auto 36px 48px 1fr
+}
+.site .shop-product-grid[data-shop-layout=grid] .shop-social-actions,
+.site .shop-product-grid[data-shop-layout=grid] .shop-social-actions > .shop-card-menu,
+.site .shop-product-grid[data-shop-layout=grid] .shop-social-actions > .shop-card-menu summary{
+ height:36px
+}
+.site .shop-product-grid[data-shop-layout=grid] .shop-social-actions > button{min-height:36px;height:36px}
+.site .shop-product-grid[data-shop-layout=grid] .shop-grid-copy{padding-top:4px;padding-bottom:6px}
+.site .shop-product-grid[data-shop-layout=grid] .shop-grid-price-slot{margin-bottom:2px}
+.site .shop-product-grid[data-shop-layout=grid] .shop-grid-copy .shop-card-action{min-height:36px;height:auto;margin-top:3px;padding:3px 8px;line-height:1.2}
+
+/* Use the same compact commerce information for Gallery and Compact, without
+   carrying measured title/price/description heights over from Grid. */
+.site .shop-product-grid:is([data-shop-layout=gallery],[data-shop-layout=compact]) .shop-grid-copy{
+ grid-template-rows:auto auto auto auto;gap:0;align-content:start;padding:2px 2px 0;
+ --shop-row-title:0px;--shop-row-price:0px;--shop-row-description:0px
+}
+.site .shop-product-grid:is([data-shop-layout=gallery],[data-shop-layout=compact]) .shop-grid-copy .shop-card-title{
+ min-height:0;height:auto;padding:0;margin:0 0 3px;align-items:flex-start;line-height:1.25
+}
+.site .shop-product-grid:is([data-shop-layout=gallery],[data-shop-layout=compact]) .shop-grid-copy .shop-grid-price-slot{
+ margin-bottom:2px
+}
+.site .shop-product-grid:is([data-shop-layout=gallery],[data-shop-layout=compact]) .shop-grid-copy .shop-card-action{
+ min-height:36px;height:auto;margin-top:3px;padding:4px 8px;line-height:1.2
+}
+.site .shop-product-grid[data-shop-layout=gallery] .shop-grid-copy .shop-card-description{height:auto;min-height:24px}
+.site .shop-product-grid[data-shop-layout=gallery] .shop-card{
+ grid-template-rows:48px auto 40px auto;align-content:start;row-gap:2px
+}
+.site .shop-product-grid[data-shop-layout=gallery] .shop-grid-copy{
+ border-top:1px solid var(--line);padding:4px 2px 0
+}
+.site .shop-product-grid[data-shop-layout=gallery] .shop-media-rail{
+ width:100%;aspect-ratio:4/5;max-height:var(--shop-gallery-media-limit,max(120px,calc(100dvh - 310px)))
+}
+.site .shop-product-grid[data-shop-layout=gallery] .shop-social-actions,
+.site .shop-product-grid[data-shop-layout=gallery] .shop-social-actions > .shop-card-menu,
+.site .shop-product-grid[data-shop-layout=gallery] .shop-social-actions > .shop-card-menu summary{height:40px}
+.site .shop-product-grid[data-shop-layout=gallery] .shop-social-actions > button{min-height:40px;height:40px}
+
+/* Compact: align the image and right column as one block; no phantom title,
+   price or description rows. Full-width actions follow immediately below. */
+.site .shop-product-grid[data-shop-layout=compact] .shop-card{
+ grid-template-rows:48px auto 40px;row-gap:2px;align-content:start
+}
+.site .shop-product-grid[data-shop-layout=compact] .shop-grid-copy{
+ align-self:stretch;grid-template-rows:auto auto minmax(0,1fr) auto;padding-top:0
+}
+.site .shop-product-grid[data-shop-layout=compact] .shop-grid-description-slot{min-height:0}
+.site .shop-product-grid[data-shop-layout=compact] .shop-grid-copy .shop-card-action{align-self:end}
+.site .shop-product-grid[data-shop-layout=compact] .shop-social-actions,
+.site .shop-product-grid[data-shop-layout=compact] .shop-social-actions > .shop-card-menu,
+.site .shop-product-grid[data-shop-layout=compact] .shop-social-actions > .shop-card-menu summary{height:40px}
+.site .shop-product-grid[data-shop-layout=compact] .shop-social-actions > button{min-height:39px;height:39px}
+.site .shop-product-grid[data-shop-layout=compact]{row-gap:12px}

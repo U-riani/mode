@@ -51,3 +51,10 @@ test('Grid reserves only the heights needed by each rendered horizontal row',()=
  assert.deepEqual(result.get(900),{title:19,price:23,description:0});
  assert.equal(shopRowHeights([]).size,0);
 });
+
+import {galleryMediaBudget} from '../app/shop-grid-rows.ts';
+test('Gallery uses viewport minus navigation and information, with a safe short-screen fallback',()=>{
+ assert.equal(galleryMediaBudget(780,80,110,145),429);
+ assert.equal(galleryMediaBudget(780,120,110,165),369);
+ assert.equal(galleryMediaBudget(300,100,110,145),120);
+});

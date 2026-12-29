@@ -1,14 +1,39 @@
 'use client';
 import {useCallback,useRef} from 'react';
-import {shopRowHeights} from './shop-grid-rows';
+import {shopRowHeights,galleryMediaBudget} from './shop-grid-rows';
 
 const fields=['title','price','description'] as const;
 function connectGrid(grid:HTMLDivElement){
  let frame:number|null=null,disposed=false;
  const observed=new Set<Element>();
  const cards=()=>Array.from(grid.children).filter((el):el is HTMLElement=>el instanceof HTMLElement&&el.classList.contains('canvas-catalog-item'));
+ const site=grid.closest('.site');
+ const nav=()=>site?.querySelector<HTMLElement>('.canvas-navigation')||null;
+ const dock=()=>site?.querySelector<HTMLElement>('.bottom')||null;
+ const filter=()=>site?.querySelector<HTMLElement>('.floating-filters')||null;
+ const setVar=(el:HTMLElement,key:string,value:number)=>{
+  const next=value+'px';if(el.style.getPropertyValue(key)!==next)el.style.setProperty(key,next);
+ };
  const measure=()=>{
-  frame=null;if(disposed||grid.dataset.shopLayout!=='grid'||!grid.clientWidth)return;
+  frame=null;if(disposed||!grid.clientWidth)return;
+  if(grid.dataset.shopLayout==='gallery'){
+   const n=nav(),d=dock(),f=filter();
+   const sticky=n&&['sticky','fixed'].includes(getComputedStyle(n).position);
+   const branch=n?.querySelector<HTMLElement>('.wn-branch');
+   const top=sticky&&n?n.offsetHeight+Math.max(0,branch?.offsetHeight||0):0;
+   const fixedDock=d&&getComputedStyle(d).position==='fixed'&&site?.getAttribute('data-dock')==='bottom';
+   const bottom=(fixedDock&&d?d.offsetHeight:0)+(f&&getComputedStyle(f).position==='fixed'?f.offsetHeight+10:0);
+   const viewport=window.visualViewport?.height||window.innerHeight;
+   // Measure non-media content only; changing image height cannot change this budget.
+   for(const item of cards()){
+    const card=item.querySelector<HTMLElement>('.shop-card');if(!card)continue;
+    const chrome=['.shop-seller-header','.shop-social-actions','.shop-card-copy'].reduce((sum,selector)=>sum+(card.querySelector<HTMLElement>(selector)?.offsetHeight||0),0);
+    const gap=parseFloat(getComputedStyle(card).rowGap)||0;
+    setVar(card,'--shop-gallery-media-limit',galleryMediaBudget(viewport,top,bottom,chrome+gap*3));
+   }
+   return;
+  }
+  if(grid.dataset.shopLayout!=='grid')return;
   const entries=cards().map(item=>{
    const card=item.querySelector<HTMLElement>('.shop-card');if(!card)return null;
    const height=(field:typeof fields[number])=>card.querySelector<HTMLElement>('[data-shop-natural="'+field+'"]')?.getBoundingClientRect().height||0;
@@ -27,7 +52,8 @@ function connectGrid(grid:HTMLDivElement){
  const schedule=()=>{if(!disposed&&frame===null)frame=requestAnimationFrame(measure)};
  const resize=typeof ResizeObserver==='undefined'?null:new ResizeObserver(schedule);
  const sync=()=>{
-  const current=new Set<Element>([grid,...grid.querySelectorAll('[data-shop-natural]')]);
+  const current=new Set<Element>([grid,...grid.querySelectorAll('[data-shop-natural],.shop-card-copy,.shop-seller-header,.shop-social-actions')]);
+  for(const el of [nav(),dock(),filter()])if(el)current.add(el);
   for(const el of observed)if(!current.has(el)){resize?.unobserve(el);observed.delete(el)}
   for(const el of current)if(!observed.has(el)){resize?.observe(el);observed.add(el)}
   schedule();
@@ -35,9 +61,10 @@ function connectGrid(grid:HTMLDivElement){
  const mutation=new MutationObserver(sync);
  mutation.observe(grid,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['data-shop-layout']});
  window.addEventListener('resize',schedule);
+ window.visualViewport?.addEventListener('resize',schedule);
  sync();
  if(frame!==null)cancelAnimationFrame(frame);measure();
- return ()=>{disposed=true;mutation.disconnect();resize?.disconnect();window.removeEventListener('resize',schedule);if(frame!==null)cancelAnimationFrame(frame)};
+ return ()=>{disposed=true;mutation.disconnect();resize?.disconnect();window.removeEventListener('resize',schedule);window.visualViewport?.removeEventListener('resize',schedule);if(frame!==null)cancelAnimationFrame(frame)};
 }
 /** Callback ref also handles grids remounted by store/section navigation. */
 export function useShopGridAlignment(){
