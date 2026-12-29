@@ -221,3 +221,8 @@
 .site .shop-card-title{height:auto}
 .site .shop-card-price{height:36px}
 .site .shop-card-description{height:20px}
+
+.site .shop-card-description:has(button) p{ text-overflow:clip }
+.site .canvas-store-grid .store-card-description:has(button) p{-webkit-line-clamp:2}
+.site .shop-product-grid .catalog-campaign-slot[data-format=Compact] .seller-campaign-cta{grid-column:2}
+.site .shop-product-grid .catalog-campaign-slot[data-format=Compact] .seller-campaign-copy{min-width:0;overflow-wrap:anywhere}
