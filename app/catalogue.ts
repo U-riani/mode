@@ -35,3 +35,8 @@ export function catalogueCardAttribute(item:CatalogueItem):string|undefined{
 export function catalogueSearchText(item:SearchableItem,details:{brand:string;color:string;condition:string}):string{
  return [item.name,item.seller,item.store,item.kind,details.brand,details.color,details.condition,...catalogueSpecs(item).map(([,value])=>value)].join(' ').toLowerCase();
 }
+
+// Match all query words independently; ordering and repeated spaces do not matter.
+export function catalogueMatches(text:string,query:string):boolean{
+ return query.trim().toLowerCase().split(/\s+/).filter(Boolean).every(word=>text.toLowerCase().includes(word));
+}
