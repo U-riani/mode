@@ -293,3 +293,37 @@
 .site[data-effects=Minimal] .shop-social-actions button span[data-pop=true]{animation:none}
 .site[data-effects=Clean] .shop-social-actions button:active,.site[data-effects=Clean] .shop-seller-follow:active{transform:none}
 @media(prefers-reduced-motion:reduce){.site .shop-social-actions button:active,.site .shop-seller-follow:active{transform:none}}
+
+/* Compact seller header comparison: one aligned 44px row in every layout. */
+.site .shop-product-grid .shop-card{grid-template-rows:44px auto 44px 1fr}
+.site .shop-product-grid[data-shop-layout=compact] .shop-card{grid-template-rows:44px auto 44px}
+.site .shop-seller-header{height:44px;grid-template-columns:minmax(0,1fr) 32px 32px;grid-template-rows:44px;gap:0;align-items:center}
+.site .shop-seller-profile{height:44px;min-height:44px;gap:4px}
+.site .shop-seller-avatar{width:28px;height:28px;flex-basis:28px}
+.site .shop-seller-follow{width:32px;min-width:0;height:44px;min-height:44px;padding:0;grid-column:2;grid-row:1}
+.site .shop-seller-header .shop-card-menu{grid-column:3;grid-row:1}
+.site .shop-seller-header .shop-card-menu summary{width:32px;height:44px}
+.site .shop-seller-name{font-size:11px}
+@container (min-width:235px){
+ .site .shop-seller-header{grid-template-columns:minmax(0,1fr) 40px 40px}
+ .site .shop-seller-avatar{width:32px;height:32px;flex-basis:32px}
+ .site .shop-seller-name{font-size:12px}
+ .site .shop-seller-follow,.site .shop-seller-header .shop-card-menu summary{width:40px}
+}
+@container (min-width:290px){
+ .site .shop-seller-header{grid-template-columns:minmax(0,1fr) 44px 44px}
+ .site .shop-seller-follow,.site .shop-seller-header .shop-card-menu summary{width:44px}
+}
+@container (max-width:155px){
+ .site .shop-seller-header{grid-template-columns:minmax(0,1fr) 28px 28px}
+ .site .shop-seller-avatar{width:24px;height:24px;flex-basis:24px}
+ .site .shop-seller-follow,.site .shop-seller-header .shop-card-menu summary{width:28px}
+}
+
+/* Variant B: name and independently clickable store beside the same avatar. */
+.site .shop-seller-identity{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:4px;min-width:0;height:44px;grid-column:1;grid-row:1}
+.site .shop-seller-avatar-button{display:grid;place-items:center;padding:0;border:0;background:transparent;min-height:44px}
+.site .shop-seller-text{display:grid;grid-template-rows:22px 22px;min-width:0;height:44px;align-items:stretch}
+.site .shop-seller-text .shop-seller-name,.site .shop-seller-text .shop-seller-store{display:block;min-width:0;max-width:100%;padding:0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:transparent;border:0;line-height:22px;min-height:22px}
+.site .shop-seller-text .shop-seller-name{font-weight:750}
+.site .shop-seller-text .shop-seller-store{grid-row:2;grid-column:1;font-size:10px;color:var(--muted)}
