@@ -88,3 +88,7 @@
 .site .catalogue-detail-category{color:var(--muted);font-size:12px}
 .site .catalogue-seller-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .site .catalogue-seller-actions button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;font-size:12px;overflow-wrap:anywhere}
+
+.site .catalogue-filter-path{font-size:12px;color:var(--muted);margin:0;line-height:1.5}
+.site .facet-count{font-size:10px;opacity:.75;margin-left:3px}
+.site .filter-content button:disabled{opacity:.42;cursor:default}

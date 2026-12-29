@@ -342,11 +342,19 @@ export const demoProducts=[
     "art": "demo-piece-32"
   },
   {id:33,name:'Retro Nokia 3310',kind:'Style & technology',size:'',price:95,seller:'alexstudio',rating:4.9,method:'Fixed',store:'VOID Studio',art:'retro-phone',attributes:{Model:'3310','Release year':'2000','Working condition':'Tested / working'}},
-  {id:34,name:'Retro Nokia 8210',kind:'Style & technology',size:'',price:145,seller:'alexstudio',rating:4.9,method:'Offer',store:'VOID Studio',art:'retro-phone-compact',attributes:{Model:'8210','Release year':'1999','Working condition':'Tested / working'}}
+  {id:34,name:'Retro Nokia 8210',kind:'Style & technology',size:'',price:145,seller:'alexstudio',rating:4.9,method:'Offer',store:'VOID Studio',art:'retro-phone-compact',attributes:{Model:'8210','Release year':'1999','Working condition':'Tested / working'}},
+ {id:35,name:'Washed black oversized jeans',kind:'Clothing',size:'L',price:120,seller:'alexstudio',rating:4.9,method:'Offer',store:'VOID Studio',art:'denim-dark'},
+ {id:36,name:'Light wash straight jeans',kind:'Clothing',size:'M',price:95,seller:'atelier',rating:4.8,method:'Fixed',store:'Atelier Threads',art:'denim-light'},
+ {id:37,name:'Olive utility cargo trousers',kind:'Clothing',size:'L',price:135,seller:'undrgrnd',rating:4.9,method:'Fixed',store:'VOID Studio',art:'cargo-olive'},
+ {id:38,name:'Retro compact digital camera',kind:'Style & technology',size:'',price:180,seller:'alexstudio',rating:4.9,method:'Fixed',store:'VOID Studio',art:'retro-camera'}
 ];
 export const demoProductDetails:Record<number,{condition:string;color:string;brand:string;verified:boolean}>={
   33:{condition:'Good',color:'Blue',brand:'Nokia',verified:true},
   34:{condition:'Like new',color:'Silver',brand:'Nokia',verified:true},
+  35:{condition:'Good',color:'Black',brand:'VOID Studio',verified:true},
+  36:{condition:'Like new',color:'Blue',brand:'Atelier',verified:true},
+  37:{condition:'Brand new',color:'Olive',brand:'Independent',verified:false},
+  38:{condition:'Good',color:'Silver',brand:'Canon',verified:true},
   "5": {
     "condition": "Like new",
     "color": "Olive",
@@ -517,6 +525,7 @@ export const demoProductDetails:Record<number,{condition:string;color:string;bra
   }
 };
 export const demoProductTags:Record<number,string[]>={
+  33:['Vintage','Y2K'],34:['Vintage','Y2K'],35:['Vintage','Streetwear','Oversized'],36:['Vintage','Casual'],37:['Streetwear'],38:['Vintage','Y2K'],
   "5": [
     "Vintage",
     "Streetwear"
