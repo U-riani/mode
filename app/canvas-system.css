@@ -530,6 +530,7 @@
 /* Grid Option F — portrait-led, compact commerce cards. Scope every rule to
    Grid so the shared Gallery/Compact sections keep their existing geometry. */
 .site .shop-product-grid[data-shop-layout=grid] .shop-card{
+ --shop-image-inset:4px;
  grid-template-rows:auto 40px minmax(min-content,1fr);row-gap:2px;
  box-sizing:border-box;padding:4px;border:1px solid var(--line);
  background:var(--panel);box-shadow:0 2px 6px rgb(0 0 0 / .07)
@@ -543,7 +544,7 @@
 .site .shop-product-grid[data-shop-layout=grid] .shop-seller-header{
  grid-column:1;grid-row:1;align-self:start;z-index:3;
  grid-template-columns:minmax(0,1fr) auto;grid-template-rows:38px;
- height:38px;gap:3px;margin:3px;pointer-events:none
+ height:38px;gap:3px;margin:var(--shop-image-inset);align-items:start;pointer-events:none
 }
 .site .shop-product-grid[data-shop-layout=grid] .shop-seller-identity{
  height:32px;grid-template-columns:28px minmax(0,1fr);gap:2px;
@@ -566,7 +567,7 @@
 }
 .site .shop-product-grid[data-shop-layout=grid] .shop-seller-text .shop-seller-store{display:none}
 .site .shop-product-grid[data-shop-layout=grid] .shop-seller-follow{
- width:38px;height:38px;min-height:38px;pointer-events:auto
+ width:38px;height:38px;min-height:38px;place-items:start end;pointer-events:auto
 }
 .site .shop-product-grid[data-shop-layout=grid] .shop-seller-follow .shop-follow-mark{
  width:30px;height:30px;border-radius:50%
@@ -617,7 +618,7 @@
 }
 .site .shop-product-grid[data-shop-layout=grid] .shop-card-action svg{flex:none}
 @container(max-width:140px){
- .site .shop-product-grid[data-shop-layout=grid] .shop-seller-header{margin-inline:2px;gap:2px}
+ .site .shop-product-grid[data-shop-layout=grid] .shop-seller-header{gap:2px}
  .site .shop-product-grid[data-shop-layout=grid] .shop-seller-identity{grid-template-columns:24px minmax(0,1fr);padding-right:4px}
  .site .shop-product-grid[data-shop-layout=grid] .shop-seller-avatar-button{width:24px}
  .site .shop-product-grid[data-shop-layout=grid] .shop-seller-avatar{width:20px;height:20px;flex-basis:20px}
@@ -636,12 +637,9 @@
 .site .shop-product-grid[data-shop-layout=grid] .shop-grid-image-frame{
  position:relative;min-width:0;border-radius:inherit
 }
-.site .shop-product-grid[data-shop-layout=grid] .shop-card-media:has(.shop-grid-store[data-expanded=false]) .shop-image-dots{
- bottom:40px
-}
 .site .shop-product-grid[data-shop-layout=grid] .shop-grid-store{
- position:absolute;right:4px;bottom:4px;z-index:2;
- display:flex;align-items:center;gap:0;width:max-content;max-width:calc(100% - 8px);
+ position:absolute;right:var(--shop-image-inset);bottom:var(--shop-image-inset);z-index:2;
+ display:flex;align-items:center;gap:0;width:max-content;max-width:calc(100% - 2 * var(--shop-image-inset));
  box-sizing:border-box;padding:0 4px;border:1px solid var(--line);
  border-radius:calc(var(--radius) * .65 + 4px);background:var(--panel);color:var(--ink)
 }
@@ -659,9 +657,40 @@
  padding:0;border:0;background:transparent;color:inherit
 }
 .site .shop-product-grid[data-shop-layout=grid] .shop-grid-store[data-expanded=true]{
- position:relative;right:auto;bottom:auto;margin:4px 4px 0 auto;
+ position:relative;right:auto;bottom:auto;margin:var(--shop-image-inset) var(--shop-image-inset) 0 auto;
  padding:2px 4px;align-items:start
 }
 .site .shop-product-grid[data-shop-layout=grid] .shop-grid-store[data-expanded=true] .shop-grid-store-link span{
  display:block;-webkit-line-clamp:unset;max-height:none;overflow:visible
+}
+
+/* Grid carousel: reserve exactly the shared badge inset for a thin progress
+   indicator. It is display-only; swipe and full-size arrow buttons navigate. */
+.site .shop-product-grid[data-shop-layout=grid] .shop-image-bars{
+ position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+ height:var(--shop-image-inset);max-width:calc(100% - 2 * var(--shop-image-inset));
+ display:flex;align-items:center;justify-content:center;gap:3px;
+ width:max-content;pointer-events:none;z-index:2
+}
+.site .shop-product-grid[data-shop-layout=grid] .shop-image-bars i{
+ display:block;flex:0 1 14px;width:14px;min-width:3px;height:2px;
+ border-radius:2px;background:rgb(255 255 255 / .65);
+ box-shadow:0 0 1px 1px rgb(0 0 0 / .45)
+}
+.site .shop-product-grid[data-shop-layout=grid] .shop-image-bars i[data-current=true]{
+ flex-basis:22px;width:22px;background:#fff
+}
+/* Keep the full arrow hit areas, with slim contrast-outlined chevrons rather
+   than opaque circular buttons. */
+.site .shop-product-grid[data-shop-layout=grid] :is(.shop-image-prev,.shop-image-next){
+ background:transparent;box-shadow:none;color:#fff;opacity:.95
+}
+.site .shop-product-grid[data-shop-layout=grid] .shop-image-prev{left:0}
+.site .shop-product-grid[data-shop-layout=grid] .shop-image-next{right:0}
+.site .shop-product-grid[data-shop-layout=grid] :is(.shop-image-prev,.shop-image-next) svg{
+ width:22px;height:22px;stroke-width:1.4;
+ filter:drop-shadow(0 0 1px #000) drop-shadow(0 1px 1px #000)
+}
+.site .shop-product-grid[data-shop-layout=grid] :is(.shop-image-prev,.shop-image-next):focus-visible{
+ outline:2px solid var(--ink);outline-offset:-3px;background:rgb(0 0 0 / .22)
 }
