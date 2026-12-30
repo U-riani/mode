@@ -58,3 +58,17 @@ test('Gallery uses viewport minus navigation and information, with a safe short-
  assert.equal(galleryMediaBudget(780,120,110,165),369);
  assert.equal(galleryMediaBudget(300,100,110,145),120);
 });
+
+import {gridNavigationStep} from '../app/grid-navigation-scroll.ts';
+test('mobile Grid keeps the original collapse, hides after sustained forward travel and reveals on a short reverse scroll',()=>{
+ assert.equal(gridNavigationStep('expanded',99,100),'expanded');
+ assert.equal(gridNavigationStep('expanded',100,23),'expanded');
+ assert.equal(gridNavigationStep('expanded',100,24),'collapsed');
+ assert.equal(gridNavigationStep('collapsed',279,179),'collapsed');
+ assert.equal(gridNavigationStep('collapsed',280,180),'hidden');
+ assert.equal(gridNavigationStep('hidden',300,20),'hidden');
+ assert.equal(gridNavigationStep('hidden',269,-11),'hidden');
+ assert.equal(gridNavigationStep('hidden',268,-12),'collapsed');
+ assert.equal(gridNavigationStep('collapsed',150,-118),'collapsed');
+ for(const state of ['expanded','collapsed','hidden'])assert.equal(gridNavigationStep(state,0,-1),'expanded');
+});

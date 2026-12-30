@@ -33,7 +33,7 @@ export function FloatingFilters({count,side,onOpen}:{count:number;side:DockSide;
   // Leave the visible header and sticky navigation available for normal taps.
   // The branch is an absolute overlay, so include its touch bounds separately.
   for(const node of [header,topNav,branch]){
-   if(!node||!node.getClientRects().length)continue;
+   if(!node||!node.getClientRects().length||node.closest('.canvas-navigation[data-scroll-hidden="true"]'))continue;
    const r=node.getBoundingClientRect();
    if(r.bottom>top&&r.top<Math.min(area.bottom,bottom+rect.height))top=Math.max(top,r.bottom+8);
   }
@@ -91,6 +91,9 @@ export function FloatingFilters({count,side,onOpen}:{count:number;side:DockSide;
   if(safeArea.current)observer?.observe(safeArea.current);
   const canvas=site?.querySelector<HTMLElement>('.marketplace-content .canvas-navigation');
   if(canvas)observer?.observe(canvas);
+  const navState=canvas?new MutationObserver(schedule):null;
+  if(canvas)navState?.observe(canvas,{attributes:true,attributeFilter:['data-scroll-hidden']});
+  canvas?.addEventListener('transitionend',schedule);
   // A side dock can move without changing size; recheck its position after a drag or transition.
   nav.addEventListener('pointermove',schedule,{passive:true});
   nav.addEventListener('transitionend',schedule);
@@ -98,7 +101,7 @@ export function FloatingFilters({count,side,onOpen}:{count:number;side:DockSide;
   window.addEventListener('scroll',schedule,{passive:true});
   window.visualViewport?.addEventListener('resize',schedule);
   return ()=>{
-   observer?.disconnect();cancelAnimationFrame(frame);
+   observer?.disconnect();navState?.disconnect();canvas?.removeEventListener('transitionend',schedule);cancelAnimationFrame(frame);
    nav.removeEventListener('pointermove',schedule);nav.removeEventListener('transitionend',schedule);
    window.removeEventListener('resize',schedule);window.removeEventListener('scroll',schedule);
    window.visualViewport?.removeEventListener('resize',schedule);
