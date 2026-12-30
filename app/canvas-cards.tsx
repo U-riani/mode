@@ -16,7 +16,7 @@ export function CanvasStoreCard({name,description,pieces,followed,onOpen,onFollo
  return <article className="canvas-store-card" data-store-card="discovery">
   <div className="store-discovery-media">
    <button type="button" className="store-discovery-cover" data-count={preview.length} onClick={onOpen} aria-label={'Visit '+name}>
-    {preview.length?preview.map(p=><span className="store-discovery-tile" key={p.id}><Image src={'/art/'+p.art+'.svg'} alt="" fill sizes="(max-width:719px) 45vw, 300px"/></span>):<Store size={32} aria-hidden="true"/>}
+    <span className="store-discovery-mosaic" aria-hidden="true">{preview.length?preview.map(p=><span className="store-discovery-tile" key={p.id}><Image src={'/art/'+p.art+'.svg'} alt="" fill sizes="(max-width:719px) 45vw, 300px"/></span>):<Store size={32} aria-hidden="true"/>}</span>
    </button>
    <button type="button" className="store-discovery-mark" onClick={onOpen} aria-label={'Visit '+name}>{initials}</button>
    <button type="button" className="store-discovery-follow" onClick={onFollow} aria-pressed={followed} aria-label={(followed?'Unfollow ':'Follow ')+name} title={followed?'Following':'Follow store'}>{followed?<UserCheck size={17}/>:<UserPlus size={17}/>}</button>
