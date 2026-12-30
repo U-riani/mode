@@ -571,7 +571,7 @@
 .site .shop-product-grid[data-shop-layout=grid] .shop-seller-follow .shop-follow-mark{
  width:30px;height:30px;border-radius:50%
 }
-/* Five actions at all Grid widths; messaging moves into the overflow menu. */
+/* Six direct actions where messaging is available; retain the 40px row. */
 .site .shop-product-grid[data-shop-layout=grid] .shop-social-actions{
  grid-column:1;grid-row:2;height:40px;margin:0;gap:0
 }
@@ -579,7 +579,7 @@
 .site .shop-product-grid[data-shop-layout=grid] .shop-social-actions > .shop-card-menu{
  flex:1 1 0;min-width:0;min-height:40px;height:40px;padding:0
 }
-.site .shop-product-grid[data-shop-layout=grid] .shop-social-actions .shop-social-message{display:none}
+.site .shop-product-grid[data-shop-layout=grid] .shop-social-actions .shop-social-message{display:flex}
 .site .shop-product-grid[data-shop-layout=grid] .shop-social-actions > .shop-card-menu{position:static}
 .site .shop-product-grid[data-shop-layout=grid] .shop-social-actions > .shop-card-menu summary{
  width:100%;min-width:0;height:40px
@@ -629,4 +629,39 @@
    Reduce only the gap between product rows; never resize cards on scroll. */
 @media(max-width:719px){
  .site .shop-product-grid[data-shop-layout=grid]{row-gap:8px}
+}
+
+/* Grid store identity: a compact two-line link on the photo, with independent
+   disclosure for long names. Expansion adds space below the unchanged photo. */
+.site .shop-product-grid[data-shop-layout=grid] .shop-grid-image-frame{
+ position:relative;min-width:0;border-radius:inherit
+}
+.site .shop-product-grid[data-shop-layout=grid] .shop-card-media:has(.shop-grid-store[data-expanded=false]) .shop-image-dots{
+ bottom:44px
+}
+.site .shop-product-grid[data-shop-layout=grid] .shop-grid-store{
+ position:absolute;right:4px;bottom:4px;z-index:2;
+ display:flex;align-items:center;gap:0;width:max-content;max-width:calc(100% - 8px);
+ box-sizing:border-box;padding:2px 4px;border:1px solid var(--line);
+ border-radius:calc(var(--radius) * .65 + 4px);background:var(--panel);color:var(--ink)
+}
+.site .shop-product-grid[data-shop-layout=grid] .shop-grid-store-link{
+ display:block;min-width:0;min-height:28px;padding:0 2px;
+ border:0;background:transparent;color:inherit;text-align:right;
+ font-size:11px;line-height:14px;font-weight:500
+}
+.site .shop-product-grid[data-shop-layout=grid] .shop-grid-store-link span{
+ display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+ max-height:28px;overflow:hidden;overflow-wrap:anywhere
+}
+.site .shop-product-grid[data-shop-layout=grid] .shop-grid-store-toggle{
+ display:grid;place-items:center;flex:0 0 24px;width:24px;min-height:28px;
+ padding:0;border:0;background:transparent;color:inherit
+}
+.site .shop-product-grid[data-shop-layout=grid] .shop-grid-store[data-expanded=true]{
+ position:relative;right:auto;bottom:auto;margin:4px 4px 0 auto;
+ align-items:start
+}
+.site .shop-product-grid[data-shop-layout=grid] .shop-grid-store[data-expanded=true] .shop-grid-store-link span{
+ display:block;-webkit-line-clamp:unset;max-height:none;overflow:visible
 }

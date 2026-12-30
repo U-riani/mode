@@ -1,7 +1,7 @@
 'use client';
-import {useState,useRef,useEffect,type PointerEvent} from 'react';
+import {useState,useRef,useEffect,useLayoutEffect,type PointerEvent} from 'react';
 import Image from 'next/image';
-import {Heart,ChevronLeft,ChevronRight,Ellipsis,LayoutGrid,PanelsTopLeft,List,Flag,EyeOff,ArrowUpRight,Bookmark,MessageCircle,Send,Share2,UserPlus,UserCheck,UserRound} from 'lucide-react';
+import {Heart,ChevronLeft,ChevronRight,ChevronUp,Ellipsis,LayoutGrid,PanelsTopLeft,List,Flag,EyeOff,ArrowUpRight,Bookmark,MessageCircle,Send,Share2,UserPlus,UserCheck,UserRound} from 'lucide-react';
 import type {DiscoveryPiece} from './discovery-engine';
 import type {CatalogueItem} from './catalogue';
 import {CroppedPhoto,type AvatarCrop} from './profile-photo';
@@ -14,6 +14,26 @@ type Props={layout:ShopLayout;piece:DiscoveryPiece&CatalogueItem;price:number;sa
 function ShopImage({art,label,name,first}:{art:string;label:string;name:string;first:boolean}){
  const [status,setStatus]=useState<'loading'|'loaded'|'error'>('loading');
  return <span className="shop-image" data-image-status={status}><span className="shop-image-placeholder" aria-hidden="true">mode.</span><Image src={'/art/'+art+'.svg'} alt={name+' — '+label} fill sizes="(max-width:720px) 96vw, (max-width:1200px) 46vw, 360px" loading={first?'lazy':'lazy'} onLoad={()=>setStatus('loaded')} onError={()=>setStatus('error')}/>{status==='error'&&<span className="shop-image-error">Image unavailable</span>}</span>;
+}
+/** A store link and an independent disclosure control. The full name stays
+ * available to assistive technology even while the visual label is clamped. */
+function GridStoreName({name,onStore}:{name:string;onStore:()=>void}){
+ const [expanded,setExpanded]=useState(false),[overflow,setOverflow]=useState(false);
+ const text=useRef<HTMLSpanElement>(null);
+ useLayoutEffect(()=>{
+  if(expanded)return;
+  const el=text.current;if(!el)return;
+  let disposed=false;
+  const measure=()=>{if(!disposed)setOverflow(el.scrollHeight>el.clientHeight+1)};
+  measure();
+  const observer=new ResizeObserver(measure);observer.observe(el);
+  document.fonts?.ready.then(measure);
+  return ()=>{disposed=true;observer.disconnect()};
+ },[name,expanded]);
+ return <div className="shop-grid-store" data-expanded={expanded}>
+  <button type="button" className="shop-grid-store-link" onClick={onStore} title={name} aria-label={'View store: '+name}><span ref={text}>{name}</span></button>
+  {(overflow||expanded)&&<button type="button" className="shop-grid-store-toggle" aria-expanded={expanded} aria-label={(expanded?'Collapse':'Show full')+' store name: '+name} onClick={()=>setExpanded(v=>!v)}>{expanded?<ChevronUp size={16} aria-hidden="true"/>:<Ellipsis size={17} aria-hidden="true"/>}</button>}
+ </div>;
 }
 export function ShopProductCard({layout,piece,price,saved,liked,followed,own,avatar,avatarCrop,commentCount,condition,size,onLike,onFollow,onProfile,onComments,onMessage,onShare,onSave,onOpen,onStore,onDescription,onReport,onHide,onAction}:Props){
  const media=piece.media?.length?piece.media:[{art:piece.art,label:'Product illustration'}];
@@ -41,14 +61,17 @@ export function ShopProductCard({layout,piece,price,saved,liked,followed,own,ava
   return ()=>{document.removeEventListener('pointerdown',outside);document.removeEventListener('keydown',escape)};
  },[menuOpen]);
  const seller=<div key="seller" className="shop-seller-header">
-   <div className="shop-seller-identity"><button type="button" className="shop-seller-avatar-button" onClick={onProfile} aria-label={'View profile of @'+piece.seller} title={'@'+piece.seller}><span className="shop-seller-avatar">{avatar&&!avatarFailed?(avatarCrop?<CroppedPhoto photo={avatar} crop={avatarCrop}/>:<img src={avatar} alt="" onError={()=>setAvatarFailed(true)}/>):<UserRound size={17} aria-hidden="true"/>}</span></button><div className="shop-seller-text"><button type="button" className="shop-seller-name" onClick={onProfile} title={'@'+piece.seller}><span>@{piece.seller}</span></button><button type="button" className="shop-seller-store" onClick={onStore} title={piece.store}><span>{piece.store}</span></button></div></div>
+   <div className="shop-seller-identity"><button type="button" className="shop-seller-avatar-button" onClick={onProfile} aria-label={'View profile of @'+piece.seller} title={'@'+piece.seller}><span className="shop-seller-avatar">{avatar&&!avatarFailed?(avatarCrop?<CroppedPhoto photo={avatar} crop={avatarCrop}/>:<img src={avatar} alt="" onError={()=>setAvatarFailed(true)}/>):<UserRound size={17} aria-hidden="true"/>}</span></button><div className="shop-seller-text"><button type="button" className="shop-seller-name" onClick={onProfile} title={'@'+piece.seller}><span>@{piece.seller}</span></button>{layout!=='grid'&&<button type="button" className="shop-seller-store" onClick={onStore} title={piece.store}><span>{piece.store}</span></button>}</div></div>
    {!own&&<button type="button" className="shop-seller-follow" aria-label={(followed?'Unfollow ':'Follow ')+'@'+piece.seller} aria-pressed={followed} title={followed?'Following':'Follow'} onClick={onFollow}><span className="shop-follow-mark">{followed?<UserCheck size={17}/>:<UserPlus size={17}/>}</span></button>}
   </div>;
- const mediaSection=<div key="media" className="shop-card-media">
+ const imageContent=<>
    <div ref={rail} className="shop-media-rail" aria-label={piece.name+' images'} onScroll={e=>{const el=e.currentTarget;if(el.clientWidth)setIndex(Math.round(el.scrollLeft/el.clientWidth))}} onPointerDown={begin} onPointerMove={track} onPointerUp={finish} onPointerCancel={()=>{swiped.current=true;finish()}}>
     {media.map((item,i)=><button type="button" className="shop-media-slide" key={item.art} aria-label={'Open '+piece.name+', '+item.label} onClick={e=>{if(!swiped.current||e.detail===0)onOpen(i);swiped.current=false}}><ShopImage {...item} name={piece.name} first={i===0}/></button>)}
    </div>
    {media.length>1&&<><button type="button" className="shop-image-prev" disabled={active===0} aria-label="Previous product image" onClick={()=>move(active-1)}><ChevronLeft size={17}/></button><button type="button" className="shop-image-next" disabled={active===media.length-1} aria-label="Next product image" onClick={()=>move(active+1)}><ChevronRight size={17}/></button><div className="shop-image-dots" role="group" aria-label="Select product image">{media.map((item,i)=><button type="button" key={item.art} aria-label={item.label+' '+(i+1)+' of '+media.length} aria-current={active===i} onClick={()=>move(i)}><i/></button>)}</div></>}
+  </>;
+ const mediaSection=<div key="media" className="shop-card-media">
+   {layout==='grid'?<><div className="shop-grid-image-frame">{imageContent}</div>{piece.store?.trim()&&<GridStoreName key={piece.store} name={piece.store} onStore={onStore}/>}</>:imageContent}
   </div>;
  const actions=<div key="actions" className="shop-social-actions" role="group" aria-label={'Interactions for '+piece.name}>
    <button type="button" className="shop-social-like" aria-label={(liked?'Unlike ':'Like ')+piece.name} aria-pressed={liked} onClick={()=>{if(!liked)setLikePulse(v=>v+1);onLike()}}><span key={likePulse} data-pop={liked&&likePulse>0}><Heart size={21} fill={liked?'currentColor':'none'}/></span><small>{liked?'1':'0'}</small></button>
@@ -56,7 +79,7 @@ export function ShopProductCard({layout,piece,price,saved,liked,followed,own,ava
    {!own&&<button type="button" className="shop-social-message" aria-label={'Message @'+piece.seller+' about '+piece.name} onClick={onMessage}><Send size={20}/></button>}
    <button type="button" className="shop-social-share" aria-label={'Share '+piece.name} onClick={onShare}><Share2 size={20}/></button>
    <button type="button" className="shop-social-save" aria-label={(saved?'Unsave ':'Save ')+piece.name} aria-pressed={saved} onClick={()=>{if(!saved)setSavePulse(v=>v+1);onSave()}}><span key={savePulse} data-pop={saved&&savePulse>0}><Bookmark size={21} fill={saved?'currentColor':'none'}/></span></button>
-   <details ref={menu} className="shop-card-menu" onToggle={e=>setMenuOpen(e.currentTarget.open)}><summary aria-label={'Listing options for '+piece.name}><Ellipsis size={20}/></summary><div className="shop-card-menu-panel">{layout==='grid'&&<><button type="button" onClick={()=>action(onStore)}>View store</button>{!own&&<button type="button" onClick={()=>action(onMessage)}><Send size={16}/> Message seller</button>}{description?.trim()&&<button type="button" onClick={()=>action(onDescription)}>Read description</button>}</>}<button type="button" onClick={()=>action(onHide)}><EyeOff size={16}/> Hide listing</button><button type="button" onClick={()=>action(onReport)}><Flag size={16}/> Report listing</button></div></details>
+   <details ref={menu} className="shop-card-menu" onToggle={e=>setMenuOpen(e.currentTarget.open)}><summary aria-label={'Listing options for '+piece.name}><Ellipsis size={20}/></summary><div className="shop-card-menu-panel">{layout==='grid'&&description?.trim()&&<button type="button" onClick={()=>action(onDescription)}>Read description</button>}<button type="button" onClick={()=>action(onHide)}><EyeOff size={16}/> Hide listing</button><button type="button" onClick={()=>action(onReport)}><Flag size={16}/> Report listing</button></div></details>
   </div>;
  const copy=<div key="copy" className="shop-card-copy shop-grid-copy">
    <button type="button" className="shop-card-title" onClick={()=>onOpen(active)} title={piece.name}><span data-shop-natural="title">{piece.name}</span></button>
