@@ -288,22 +288,22 @@
 /* More shortcuts should scroll within their own panel, not chain into the page. */
 .site .canvas-navigation :is(.wn-extras,.canvas-more){overscroll-behavior-y:contain;scrollbar-width:thin;}
 
-/* Grid mobile browsing: keep the original themed accordion and branch.
+/* Shared mobile browsing: keep the original themed accordion and branch.
    Move the sticky menu offscreen without changing its in-flow size, so
    products do not jump when the menu hides or returns. */
 @media(max-width:719px) and (min-height:421px){
- .site .canvas-navigation[data-grid-browsing=true]{
+ .site .canvas-navigation{
   transition:transform 300ms cubic-bezier(.2,.75,.2,1);
  }
- .site .canvas-navigation[data-grid-browsing=true][data-scroll-hidden=true]{
+ .site .canvas-navigation[data-scroll-hidden=true]{
   transform:translateY(calc(-100% - 48px));pointer-events:none
  }
- .site .canvas-navigation[data-grid-browsing=true][data-scroll-hidden=true] .wn-branch{
+ .site .canvas-navigation[data-scroll-hidden=true] .wn-branch{
   pointer-events:none
  }
- .site[data-effects=Clean] .canvas-navigation[data-grid-browsing=true],
- .site[data-effects=Minimal] .canvas-navigation[data-grid-browsing=true]{transition:none}
+ .site[data-effects=Clean] .canvas-navigation,
+ .site[data-effects=Minimal] .canvas-navigation{transition:none}
  @media(prefers-reduced-motion:reduce){
-  .site .canvas-navigation[data-grid-browsing=true]{transition:none}
+  .site .canvas-navigation{transition:none}
  }
 }

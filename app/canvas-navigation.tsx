@@ -8,7 +8,7 @@ import {NavigationBranch} from './navigation-branch';
 import {gridNavigationStep} from './grid-navigation-scroll';
 
 export type NavigationWorld='Hybrid'|'Editorial'|'Urban'|'Social'|'Japan'|'Cyber';
-type Props={mode:HomeMode;active:string;onMode:(mode:HomeMode)=>void;onAction:(action:HomeShortcut)=>void;theme:NavigationWorld;effects:string;visible:boolean;gridBrowsing:boolean};
+type Props={mode:HomeMode;active:string;onMode:(mode:HomeMode)=>void;onAction:(action:HomeShortcut)=>void;theme:NavigationWorld;effects:string;visible:boolean};
 type WorldProps=Props&{collapsed:boolean};
 const modes:HomeMode[]=['Shop','For you','Social'];
 const patches=['#e6d5b0','#d5dfcc','#e7ceca','#dfd3be','#d8cfc1'];
@@ -108,7 +108,7 @@ export function CanvasNavigation(props:Props){
  };
  useEffect(()=>{
   lastY.current=Math.max(0,window.scrollY);travel.current=0;
-  if(!props.visible||!props.gridBrowsing)changeHidden(false);
+  if(!props.visible)changeHidden(false);
   if(!props.visible)return;
   let frame=0;
   const short=window.matchMedia('(max-height:420px)');
@@ -130,8 +130,8 @@ export function CanvasNavigation(props:Props){
     if(!delta)return;
     // Keep a focused shortcut accessible, including keyboard-driven scrolling.
     const focus=document.activeElement;
-    if(focus?.matches(':focus-visible')&&root.current?.contains(focus)&&(props.gridBrowsing&&mobile.matches||focus.closest('.wn-fold,.wn-components,.wn-branch'))){travel.current=0;return}
-    if(props.gridBrowsing&&mobile.matches){
+    if(focus?.matches(':focus-visible')&&root.current?.contains(focus)&&(mobile.matches||focus.closest('.wn-fold,.wn-components,.wn-branch'))){travel.current=0;return}
+    if(mobile.matches){
      travel.current=delta>0?Math.max(0,travel.current)+delta:Math.min(0,travel.current)+delta;
      const state=hiddenNow.current?'hidden':current.current?'collapsed':'expanded';
      const next=gridNavigationStep(state,y,travel.current);
@@ -171,7 +171,7 @@ export function CanvasNavigation(props:Props){
   const onWheel=(e:WheelEvent)=>{
    if(!e.ctrlKey&&e.deltaY>0&&Math.abs(e.deltaY)>Math.abs(e.deltaX)&&!inMore(e.target))resumeScroll();
   };
-  const onResize=()=>{lastY.current=Math.max(0,window.scrollY);setAtPageTop(lastY.current<=1);if(!mobile.matches||short.matches||atTop(lastY.current))changeHidden(false);if(short.matches||atTop(lastY.current))change(false);if(!props.gridBrowsing||!mobile.matches||short.matches)travel.current=0};
+  const onResize=()=>{lastY.current=Math.max(0,window.scrollY);setAtPageTop(lastY.current<=1);if(!mobile.matches||short.matches||atTop(lastY.current))changeHidden(false);if(short.matches||atTop(lastY.current))change(false);if(!mobile.matches||short.matches)travel.current=0};
   window.addEventListener('touchstart',onTouchStart,{passive:true});
   window.addEventListener('touchmove',onTouchMove,{passive:true});
   window.addEventListener('touchend',onTouchEnd,{passive:true});
@@ -185,7 +185,7 @@ export function CanvasNavigation(props:Props){
    window.removeEventListener('wheel',onWheel);
    window.removeEventListener('scroll',onScroll);window.removeEventListener('resize',onResize);cancelAnimationFrame(frame);
   };
- },[props.visible,props.gridBrowsing]);
+ },[props.visible]);
  const settleNavigation=()=>{
   lastY.current=Math.max(0,window.scrollY);
   travel.current=0;
@@ -196,8 +196,8 @@ export function CanvasNavigation(props:Props){
   settleUntil.current=performance.now()+450;travel.current=0;
   props.onMode(mode);
  };
- return <div ref={root} className="canvas-navigation" onClickCapture={settleNavigation} data-collapsed={collapsed} data-grid-browsing={props.gridBrowsing} data-scroll-hidden={props.gridBrowsing&&hidden} data-branch-theme={props.effects==='Clean'?'Clean':props.theme}>
- <div className="wn-branch-anchor" id={contentId} inert={props.gridBrowsing&&hidden}>
+ return <div ref={root} className="canvas-navigation" onClickCapture={settleNavigation} data-collapsed={collapsed} data-scroll-hidden={hidden} data-branch-theme={props.effects==='Clean'?'Clean':props.theme}>
+ <div className="wn-branch-anchor" id={contentId} inert={hidden}>
  {props.effects==='Clean'?<><HomeModes mode={props.mode} onMode={onMode}/><Fold collapsed={collapsed}><HomeShortcuts key={props.mode+':'+collapsed} mode={props.mode} active={props.active} onAction={props.onAction}/></Fold></>:<WorldNavigation key={props.theme} {...props} onMode={onMode} collapsed={collapsed}/>}
  {!atPageTop&&<NavigationBranch theme={props.theme} clean={props.effects==='Clean'} collapsed={collapsed} controls={contentId} onToggle={()=>{lastY.current=Math.max(0,window.scrollY);if(lastY.current<=1){setAtPageTop(true);change(false);return}change(!current.current)}}/>}
  </div>
