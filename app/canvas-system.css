@@ -812,68 +812,85 @@
  .site .seller-campaign-card[data-shop-campaign=true] .campaign-shop-products[data-all=true]{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 
-/* Independent store discovery: compact mosaic, consistent image-edge badges,
-   and one clear destination action. Product cards are not affected. */
-.site .canvas-store-grid{gap:8px}
-.site .canvas-store-grid .canvas-store-card[data-store-card=discovery]{
- display:grid;grid-template-rows:auto 1fr;gap:4px;min-width:0;padding:4px;
- border:1px solid var(--line);border-radius:var(--radius);
+/* Expressive store showcase — one store per mobile row, a wide editorial
+   banner, and a manually scrollable rail of real catalogue products. */
+.site .canvas-store-grid[data-store-layout=showcase]{
+ grid-template-columns:minmax(0,1fr);gap:12px;align-items:stretch
+}
+.site .canvas-store-grid[data-store-layout=showcase] .canvas-store-card[data-store-card=showcase]{
+ display:grid;grid-template-rows:auto auto 1fr auto;gap:8px;
+ min-width:0;padding:8px;border:1px solid var(--line);border-radius:var(--radius);
  background:var(--panel);box-shadow:0 2px 6px rgb(0 0 0 / .07)
 }
-.site .store-discovery-media{
- position:relative;min-width:0;--store-inset:4px;
- aspect-ratio:4/3;border-radius:calc(var(--radius) * .75);isolation:isolate
+.site .store-showcase-banner{
+ position:relative;min-width:0;aspect-ratio:16/9;--store-inset:4px;
+ border-radius:calc(var(--radius) * .75);isolation:isolate
 }
-/* The ratio belongs to the outer frame. A button's intrinsic layout and
-   absolutely positioned Next Image children must not size the mosaic rows. */
-.site .store-discovery-cover{
- display:block;position:absolute;inset:0;width:100%;height:100%;
+.site .store-showcase-cover{
+ position:absolute;inset:0;display:grid;place-items:center;width:100%;height:100%;
  min-height:0;padding:0;border:0;border-radius:inherit;overflow:hidden;
  background:var(--bg);color:var(--ink)
 }
-.site .store-discovery-mosaic{
- position:absolute;inset:0;display:grid;
- grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);
- grid-template-rows:repeat(2,minmax(0,1fr));gap:2px
+.site .store-showcase-cover img{object-fit:contain}
+.site .store-showcase-cover[data-editorial=true] img{object-fit:cover}
+.site .store-showcase-identity{
+ position:absolute;top:var(--store-inset);left:var(--store-inset);z-index:1;
+ display:flex;align-items:center;gap:4px;min-width:0;min-height:30px;height:30px;
+ padding:2px 8px 2px 3px;border:1px solid var(--line);border-radius:999px;
+ background:var(--panel);color:var(--ink);font-size:11px;line-height:1.2
 }
-.site .store-discovery-cover[data-count="0"] .store-discovery-mosaic,
-.site .store-discovery-cover[data-count="1"] .store-discovery-mosaic{grid-template-columns:1fr;grid-template-rows:1fr;place-items:stretch}
-.site .store-discovery-cover[data-count="0"] .store-discovery-mosaic{place-items:center}
-.site .store-discovery-cover[data-count="2"] .store-discovery-mosaic{grid-template-rows:1fr;grid-template-columns:repeat(2,minmax(0,1fr))}
-.site .store-discovery-tile{display:block;position:relative;min-width:0;min-height:0;overflow:hidden;background:var(--bg)}
-.site .store-discovery-cover[data-count="3"] .store-discovery-tile:first-child{grid-row:1/3}
-.site .store-discovery-tile img{object-fit:contain}
-.site .store-discovery-media :is(.store-discovery-mark,.store-discovery-follow){
- position:absolute;top:var(--store-inset);z-index:1;display:grid;place-items:center;
- box-sizing:border-box;width:32px;height:32px;min-width:32px;min-height:32px;
- max-width:32px;max-height:32px;aspect-ratio:1;
+.site .store-showcase-avatar{
+ display:grid;place-items:center;flex:0 0 22px;width:22px;height:22px;
+ box-sizing:border-box;border:1px solid var(--line);border-radius:50%;
+ background:var(--bg);font-size:9px;font-weight:700
+}
+.site .store-showcase-banner .store-discovery-follow{
+ position:absolute;top:var(--store-inset);right:var(--store-inset);z-index:1;
+ display:grid;place-items:center;box-sizing:border-box;width:32px;height:32px;
+ min-width:32px;min-height:32px;max-width:32px;max-height:32px;aspect-ratio:1;
  padding:0;border:1px solid var(--line);border-radius:50%;
- background:var(--panel);color:var(--ink);font-size:11px;font-weight:700
+ background:var(--panel);color:var(--ink)
 }
-.site .store-discovery-mark{left:var(--store-inset)}
-.site .store-discovery-follow{right:var(--store-inset)}
-.site .store-discovery-follow[aria-pressed=true]{background:var(--accent);color:var(--on);border-color:var(--accent)}
-.site .store-discovery-count{
- position:absolute;bottom:var(--store-inset);left:var(--store-inset);pointer-events:none;
- padding:4px 6px;border:1px solid var(--line);border-radius:999px;
- background:var(--panel);color:var(--ink);font-size:10px;line-height:1.2;font-weight:500
+.site .store-showcase-banner .store-discovery-follow[aria-pressed=true]{
+ background:var(--accent);color:var(--on);border-color:var(--accent)
 }
-.site .canvas-store-grid .canvas-store-card[data-store-card=discovery] .canvas-store-copy{
- grid-template-rows:auto 1fr auto;gap:4px;align-content:stretch;padding:2px;min-width:0
+.site .store-showcase-copy{display:grid;gap:2px;min-width:0}
+.site .store-showcase-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-width:0}
+.site .store-showcase-heading button{
+ min-width:0;min-height:0;padding:0;border:0;background:transparent;color:var(--ink);
+ font-size:15px;font-weight:650;line-height:1.3;text-align:left;overflow-wrap:anywhere
 }
-.site .canvas-store-grid .canvas-store-card[data-store-card=discovery] .store-card-title{
- font-size:14px;font-weight:650;height:auto;min-height:0;line-height:1.25;
- padding:0;border:0;background:transparent;color:var(--ink)
+.site .store-showcase-heading>span{flex:none;font-size:11px;color:var(--muted)}
+.site .store-showcase-copy p{
+ margin:0;font-size:12px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere
 }
-.site .canvas-store-grid .canvas-store-card[data-store-card=discovery] .store-card-description{
- height:auto;min-height:2.8em;align-items:start
+.site .store-showcase-rail{
+ display:grid;grid-auto-flow:column;grid-auto-columns:96px;gap:8px;
+ min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;
+ scrollbar-width:none;align-content:start;align-self:start;padding:1px 0 2px
 }
-.site .canvas-store-grid .canvas-store-card[data-store-card=discovery] .store-card-description button{align-self:end}
-.site .store-discovery-visit{
+.site .store-showcase-rail::-webkit-scrollbar{display:none}
+.site .store-showcase-piece{
+ display:grid;grid-template-rows:auto auto auto;gap:3px;min-width:0;min-height:0;
+ padding:0;border:0;background:transparent;color:var(--ink);text-align:left;
+ scroll-snap-align:start;font-size:11px;line-height:1.25
+}
+.site .store-showcase-thumb{
+ display:block;position:relative;width:100%;aspect-ratio:3/4;
+ overflow:hidden;border-radius:calc(var(--radius) * .6);background:var(--bg)
+}
+.site .store-showcase-thumb img{object-fit:contain}
+.site .store-showcase-piece-name{display:block;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.site .store-showcase-piece strong{font-size:12px;font-weight:650;font-variant-numeric:tabular-nums}
+.site .store-showcase-piece:focus-visible{outline-offset:-2px}
+.site .canvas-store-card[data-store-card=showcase]>.store-discovery-visit{
  display:flex;align-items:center;justify-content:space-between;gap:4px;
- width:100%;min-height:40px;padding:4px 7px;
- border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);
- color:var(--ink);font-size:12px;font-weight:600;text-align:left
+ width:100%;min-height:40px;padding:4px 8px;border:1px solid var(--line);
+ border-radius:var(--radius);background:var(--bg);color:var(--ink);
+ font-size:12px;font-weight:600;text-align:left;align-self:end
 }
 .site .store-discovery-visit svg{flex:none}
-@media(min-width:720px){.site .canvas-store-grid{gap:12px}}
+@media(min-width:720px){
+ .site .canvas-store-grid[data-store-layout=showcase]{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .site .store-showcase-rail{grid-auto-columns:112px}
+}
