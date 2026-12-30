@@ -664,21 +664,30 @@
  display:block;-webkit-line-clamp:unset;max-height:none;overflow:visible
 }
 
-/* Grid carousel: reserve exactly the shared badge inset for a thin progress
-   indicator. It is display-only; swipe and full-size arrow buttons navigate. */
+/* Grid carousel: equal-length segments stay in the 4px edge gutter,
+   so neither the store badge nor a future discount badge can overlap them. */
 .site .shop-product-grid[data-shop-layout=grid] .shop-image-bars{
  position:absolute;bottom:0;left:50%;transform:translateX(-50%);
- height:var(--shop-image-inset);max-width:calc(100% - 2 * var(--shop-image-inset));
+ height:var(--shop-image-inset);width:min(58%,108px);
  display:flex;align-items:center;justify-content:center;gap:3px;
- width:max-content;pointer-events:none;z-index:2
+ pointer-events:none;z-index:2
 }
 .site .shop-product-grid[data-shop-layout=grid] .shop-image-bars i{
- display:block;flex:0 1 14px;width:14px;min-width:3px;height:2px;
- border-radius:2px;background:rgb(255 255 255 / .65);
- box-shadow:0 0 1px 1px rgb(0 0 0 / .45)
+ display:block;flex:1 1 0;min-width:0;height:3px;
+ border-radius:999px;background:rgb(20 20 20 / .45);
+ box-shadow:inset 0 0 0 1px rgb(255 255 255 / .45)
 }
 .site .shop-product-grid[data-shop-layout=grid] .shop-image-bars i[data-current=true]{
- flex-basis:22px;width:22px;background:#fff
+ background:#fff;box-shadow:inset 0 0 0 .5px rgb(0 0 0 / .45)
+}
+/* A compact, noninteractive count sits directly below the follow control,
+   keeping the bottom-left corner available for future discount badges. */
+.site .shop-product-grid[data-shop-layout=grid] .shop-image-count{
+ position:absolute;top:calc(var(--shop-image-inset) + 40px);right:var(--shop-image-inset);
+ display:grid;place-items:center;min-height:16px;padding:0 5px;
+ border-radius:999px;background:rgb(20 20 20 / .72);color:#fff;
+ font-size:10px;font-weight:500;line-height:1.4;font-variant-numeric:tabular-nums;
+ white-space:nowrap;pointer-events:none;z-index:2
 }
 /* Keep the full arrow hit areas, with slim contrast-outlined chevrons rather
    than opaque circular buttons. */
@@ -693,4 +702,10 @@
 }
 .site .shop-product-grid[data-shop-layout=grid] :is(.shop-image-prev,.shop-image-next):focus-visible{
  outline:2px solid var(--ink);outline-offset:-3px;background:rgb(0 0 0 / .22)
+}
+
+/* Touch-first Grid: swipe rather than overlaying arrows on product photos.
+   Keep desktop mouse controls and the rail's keyboard navigation available. */
+@media(max-width:719px) and (hover:none) and (pointer:coarse){
+ .site .shop-product-grid[data-shop-layout=grid] :is(.shop-image-prev,.shop-image-next){display:none}
 }
