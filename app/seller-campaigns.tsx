@@ -1,7 +1,7 @@
 'use client';
 import {useState,type Ref,type CSSProperties} from 'react';
 import Image from 'next/image';
-import {ArrowUpRight,Plus,Zap,SlidersHorizontal,LayoutGrid,Store,Users,Image as ImageIcon} from 'lucide-react';
+import {ArrowUpRight,Plus,Zap,SlidersHorizontal,LayoutGrid,Store,Users,Image as ImageIcon,Bookmark,ShoppingBag,UserPlus,UserCheck} from 'lucide-react';
 import {useProfileEditorClose,type ProfileEditorHandle} from './profile-editor-close';
 import type {DiscoveryPiece} from './discovery-engine';
 import type {HomeMode} from './mixed-home';
@@ -30,13 +30,28 @@ export function campaignSlots<T>(items:T[],campaigns:SellerCampaign[],first=4,in
  for(let i=first-1;i<items.length-1&&next<campaigns.length;i+=interval)slots.set(i,campaigns[next++]);
  return slots;
 }
-export function CampaignCard({campaign:c,products,onProduct,onStore,onCollection,format,preview=false,showAll=false}:{campaign:SellerCampaign;products:DiscoveryPiece[];onProduct?:(id:number)=>void;onStore?:(name:string)=>void;onCollection?:(campaign:SellerCampaign)=>void;format?:CampaignFormat;preview?:boolean;showAll?:boolean}){
+type ShopCampaignActions={prices:Record<number,number>;saved:number[];cart:number[];following:string[];onSave:(id:number)=>void;onQuickAction:(id:number)=>void;onFollowStore:(name:string)=>void};
+export function CampaignCard({campaign:c,products,onProduct,onStore,onCollection,format,preview=false,showAll=false,shopActions}:{campaign:SellerCampaign;products:DiscoveryPiece[];onProduct?:(id:number)=>void;onStore?:(name:string)=>void;onCollection?:(campaign:SellerCampaign)=>void;format?:CampaignFormat;preview?:boolean;showAll?:boolean;shopActions?:ShopCampaignActions}){
  const f=format||c.format,items=c.items.map(id=>products.find(p=>p.id===id)).filter((p):p is DiscoveryPiece=>!!p),cover=items[0]||products.find(p=>p.store===c.store);
- return <article className="seller-campaign-card" data-format={f} data-style={c.style} style={{'--campaign-align':c.align} as CSSProperties}>
- <div className="seller-campaign-label"><small>{f==='Collaboration'&&c.creator?'@'+c.creator+' × ':''}{c.store||'Independent seller'}</small><small>{preview?'Preview':c.promotion==='Promoted demo'?'Sponsored · Demo':f==='Collaboration'?'Demo collaboration':'Organic · Demo'}</small></div>
+ const shopping=!!shopActions&&!preview,collection=f==='Collection'||f==='Collaboration';
+ const storeFollowed=shopActions?.following.includes('store:'+c.store)??false;
+ const label=preview?'Preview':c.promotion==='Promoted demo'?'Sponsored · Demo':f==='Collaboration'?'Demo collaboration':'Organic · Demo';
+ const priceLabel=(p:DiscoveryPiece)=>'₾'+new Intl.NumberFormat('en-GE',{maximumFractionDigits:2}).format(shopActions?.prices[p.id]??p.price);
+ return <article className="seller-campaign-card" data-format={f} data-style={c.style} data-shop-campaign={shopping||undefined} style={{'--campaign-align':c.align} as CSSProperties}>
+ {shopping?<div className="seller-campaign-label campaign-shop-header">
+  <button type="button" className="campaign-store-identity" onClick={()=>onStore?.(c.store)} aria-label={'Visit '+c.store}><span className="campaign-store-mark" aria-hidden="true">{c.store.trim().split(/\s+/).slice(0,2).map(s=>s[0]).join('').toUpperCase()||'M'}</span><span><strong>{c.store||'Independent seller'}</strong><small>{label}</small></span></button>
+  {!collection&&<button type="button" className="campaign-follow" aria-label={(storeFollowed?'Unfollow ':'Follow ')+c.store} aria-pressed={storeFollowed} onClick={()=>shopActions?.onFollowStore(c.store)}>{storeFollowed?<UserCheck size={18}/>:<UserPlus size={18}/>}</button>}
+ </div>:<div className="seller-campaign-label"><small>{f==='Collaboration'&&c.creator?'@'+c.creator+' × ':''}{c.store||'Independent seller'}</small><small>{label}</small></div>}
  {f!=='Collection'&&(c.media||cover)&&<div className="seller-campaign-cover">{c.media?<img src={c.media} alt="Campaign artwork"/>:cover&&<Image src={'/art/'+cover.art+'.svg'} alt={cover.name+' illustration'} fill sizes="(max-width:720px) 90vw, 500px"/>}</div>}
  <div className="seller-campaign-copy"><small>{f==='Collaboration'?'CREATOR COLLABORATION':c.objective.toUpperCase()+' / THE EDIT'}</small><h3>{c.headline||'Your campaign headline'}</h3><p>{c.message}</p></div>
- {(f==='Collection'||f==='Collaboration')&&items.length>0&&<div className="seller-campaign-items">{(showAll?items:items.slice(0,3)).map(p=><button key={p.id} disabled={preview} onClick={()=>onProduct?.(p.id)}><span><Image src={'/art/'+p.art+'.svg'} alt={p.name+' illustration'} fill sizes="160px"/></span><strong>{p.name}</strong><small>₾{p.price} · Listed price</small></button>)}</div>}
+ {collection&&items.length>0&&(shopping&&shopActions?<div className="campaign-shop-products" data-all={showAll} role="region" aria-label={c.headline+' products'}>{items.map(p=>{
+  const saved=shopActions.saved.includes(p.id),fixed=p.method==='Fixed',inBag=fixed&&shopActions.cart.includes(p.id);
+  return <article className="campaign-shop-product" key={p.id}>
+   <div className="campaign-product-picture"><button type="button" className="campaign-product-image" onClick={()=>onProduct?.(p.id)} aria-label={'View '+p.name}><Image src={'/art/'+p.art+'.svg'} alt={p.name+' illustration'} fill sizes="(max-width:719px) 43vw, 180px"/></button><button type="button" className="campaign-product-save" aria-label={(saved?'Unsave ':'Save ')+p.name} aria-pressed={saved} onClick={()=>shopActions.onSave(p.id)}><Bookmark size={16} fill={saved?'currentColor':'none'}/></button></div>
+   <button type="button" className="campaign-product-name" onClick={()=>onProduct?.(p.id)} title={p.name}>{p.name}</button>
+   <strong className="campaign-product-price">{priceLabel(p)}</strong>
+   <button type="button" className="campaign-product-action" data-fixed={fixed} disabled={inBag} onClick={()=>shopActions.onQuickAction(p.id)}>{fixed&&<ShoppingBag size={14}/>}<span>{inBag?'In bag':p.method==='Auction'?'Place demo bid':p.method==='Offer'?'Make an offer':'Add to bag'}</span></button>
+  </article>})}</div>:<div className="seller-campaign-items">{(showAll?items:items.slice(0,3)).map(p=><button key={p.id} disabled={preview} onClick={()=>onProduct?.(p.id)}><span><Image src={'/art/'+p.art+'.svg'} alt={p.name+' illustration'} fill sizes="160px"/></span><strong>{p.name}</strong><small>₾{p.price} · Listed price</small></button>)}</div>)}
  <button className="seller-campaign-cta" disabled={preview} onClick={()=>f==='Compact'&&items.length===1?onProduct?.(items[0].id):(f==='Collection'||f==='Collaboration')&&onCollection?onCollection(c):onStore?.(c.store)}>{showAll?'Visit store':f==='Collaboration'?'Explore the pieces':f==='Collection'?'Explore collection':f==='Compact'&&items.length===1?'View piece':'Visit store'} <ArrowUpRight size={16}/></button>
  </article>
 }

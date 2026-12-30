@@ -709,3 +709,103 @@
 @media(max-width:719px) and (hover:none) and (pointer:coarse){
  .site .shop-product-grid[data-shop-layout=grid] :is(.shop-image-prev,.shop-image-next){display:none}
 }
+
+/* Shopping campaign cards: shared theme tokens, separate image/link/action
+   controls, no extra seller rows inside each curated product. */
+.site .seller-campaign-card[data-shop-campaign=true]{
+ gap:8px;padding:10px;min-width:0
+}
+.site .seller-campaign-card[data-shop-campaign=true] .campaign-shop-header{
+ align-items:center;min-width:0
+}
+.site .seller-campaign-card[data-shop-campaign=true] .campaign-store-identity{
+ display:flex;align-items:center;gap:7px;min-width:0;min-height:36px;
+ padding:0;border:0;background:transparent;color:inherit;text-align:left
+}
+.site .seller-campaign-card[data-shop-campaign=true] .campaign-store-mark{
+ display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;
+ border:1px solid var(--line);border-radius:50%;
+ background:var(--panel);color:var(--ink);font-size:11px;font-weight:700
+}
+.site .seller-campaign-card[data-shop-campaign=true] .campaign-store-identity>span:last-child{
+ display:grid;gap:2px;min-width:0;line-height:1.2;overflow-wrap:anywhere
+}
+.site .seller-campaign-card[data-shop-campaign=true] .campaign-store-identity strong{font-size:12px}
+.site .seller-campaign-card[data-shop-campaign=true] .campaign-store-identity small{font-size:10px;font-weight:500}
+.site .seller-campaign-card[data-shop-campaign=true] .campaign-follow{
+ display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;
+ padding:0;border:1px solid var(--line);border-radius:50%;background:var(--panel);color:var(--ink)
+}
+.site .seller-campaign-card[data-shop-campaign=true] .campaign-follow[aria-pressed=true]{
+ background:var(--accent);color:var(--on)
+}
+.site .seller-campaign-card[data-shop-campaign=true] .seller-campaign-copy{gap:3px}
+.site .seller-campaign-card[data-shop-campaign=true] .seller-campaign-copy h3{
+ font-size:clamp(19px,5vw,28px);line-height:1.15;letter-spacing:-.025em
+}
+.site .seller-campaign-card[data-shop-campaign=true] .seller-campaign-copy p{
+ font-size:12px;line-height:1.35
+}
+.site .seller-campaign-card[data-shop-campaign=true] .seller-campaign-cta{
+ min-height:36px;padding:6px 8px;border:1px solid var(--line);border-radius:var(--radius);
+ font-size:12px;font-weight:600;gap:6px
+}
+.site .seller-campaign-card[data-shop-campaign=true] .seller-campaign-cta svg{flex:none}
+.site .seller-campaign-card[data-shop-campaign=true] .campaign-shop-products{
+ display:grid;grid-auto-flow:column;grid-auto-columns:43%;gap:8px;min-width:0;
+ overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;
+ scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding-bottom:3px
+}
+.site .seller-campaign-card[data-shop-campaign=true] .campaign-shop-products[data-all=true]{
+ grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible
+}
+.site .seller-campaign-card[data-shop-campaign=true] .campaign-shop-product{
+ display:grid;grid-template-rows:auto minmax(2.5em,auto) auto auto;gap:4px;
+ min-width:0;scroll-snap-align:start;font-size:11px
+}
+.site .seller-campaign-card[data-shop-campaign=true] .campaign-product-picture{
+ position:relative;min-width:0;aspect-ratio:3/4;border-radius:calc(var(--radius) * .75);overflow:hidden
+}
+.site .seller-campaign-card[data-shop-campaign=true] .campaign-product-image{
+ position:relative;width:100%;height:100%;display:block;border:0;padding:0;background:var(--panel)
+}
+.site .seller-campaign-card[data-shop-campaign=true] .campaign-product-image img{object-fit:contain}
+.site .seller-campaign-card[data-shop-campaign=true] .campaign-product-save{
+ position:absolute;right:4px;top:4px;width:32px;height:32px;display:grid;place-items:center;
+ border:1px solid var(--line);padding:0;border-radius:50%;background:var(--panel);color:var(--ink)
+}
+.site .seller-campaign-card[data-shop-campaign=true] .campaign-product-name{
+ min-width:0;padding:0;border:0;background:transparent;color:inherit;text-align:left;
+ font-size:12px;font-weight:500;line-height:1.25;display:-webkit-box;-webkit-box-orient:vertical;
+ -webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;align-self:start
+}
+.site .seller-campaign-card[data-shop-campaign=true] .campaign-product-price{font-size:15px;line-height:1.2}
+.site .seller-campaign-card[data-shop-campaign=true] .campaign-product-action{
+ display:flex;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:36px;
+ padding:3px 4px;border:1px solid var(--line);border-radius:var(--radius);
+ background:var(--panel);color:var(--ink);font-size:11px;font-weight:600;line-height:1.2
+}
+.site .seller-campaign-card[data-shop-campaign=true] .campaign-product-action svg{flex:none}
+.site .seller-campaign-card[data-shop-campaign=true] .campaign-product-action[data-fixed=true]:not(:disabled){
+ background:var(--accent);color:var(--on);border-color:var(--accent)
+}
+.site .seller-campaign-card[data-shop-campaign=true] .campaign-product-action:disabled{opacity:.65}
+.site .shop-product-grid .catalog-campaign-slot[data-format=Compact] .seller-campaign-card[data-shop-campaign=true]{
+ grid-template-columns:minmax(0,36%) minmax(0,1fr);
+ grid-template-rows:auto 1fr auto;align-items:start
+}
+.site .shop-product-grid .catalog-campaign-slot[data-format=Compact] .seller-campaign-card[data-shop-campaign=true] .seller-campaign-cover{
+ grid-column:1;grid-row:2/4;aspect-ratio:3/4
+}
+.site .shop-product-grid .catalog-campaign-slot[data-format=Compact] .seller-campaign-card[data-shop-campaign=true] .seller-campaign-copy{grid-column:2;grid-row:2}
+.site .shop-product-grid .catalog-campaign-slot[data-format=Compact] .seller-campaign-card[data-shop-campaign=true] .seller-campaign-cta{
+ grid-column:2;grid-row:3;align-self:end
+}
+.site .shop-product-grid .catalog-campaign-slot[data-format=Compact] .seller-campaign-card[data-shop-campaign=true]:not(:has(.seller-campaign-cover)){
+ grid-template-columns:1fr
+}
+.site .shop-product-grid .catalog-campaign-slot[data-format=Compact] .seller-campaign-card[data-shop-campaign=true]:not(:has(.seller-campaign-cover)) :is(.seller-campaign-copy,.seller-campaign-cta){grid-column:1}
+@media(min-width:720px){
+ .site .seller-campaign-card[data-shop-campaign=true] .campaign-shop-products{grid-auto-columns:27%}
+ .site .seller-campaign-card[data-shop-campaign=true] .campaign-shop-products[data-all=true]{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
