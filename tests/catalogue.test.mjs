@@ -72,3 +72,14 @@ test('mobile Grid keeps the original collapse, hides after sustained forward tra
  assert.equal(gridNavigationStep('collapsed',150,-118),'collapsed');
  for(const state of ['expanded','collapsed','hidden'])assert.equal(gridNavigationStep(state,0,-1),'expanded');
 });
+
+import {shopDiscoverySlots} from '../app/shop-discovery-slots.ts';
+test('catalogue discovery interleaves Spotlight without duplicating campaigns or splitting rows',()=>{
+ const campaigns=['editorial','collection','store'];
+ const slots=shopDiscoverySlots(40,campaigns,true);
+ assert.deepEqual([...slots],[[3,{kind:'campaign',campaign:'editorial'}],[11,{kind:'campaign',campaign:'collection'}],[19,{kind:'spotlight'}],[27,{kind:'campaign',campaign:'store'}]]);
+ assert.deepEqual([...shopDiscoverySlots(4,campaigns,true)],[]);
+ assert.deepEqual([...shopDiscoverySlots(10,[],true)],[[3,{kind:'spotlight'}]]);
+ assert.deepEqual([...shopDiscoverySlots(40,campaigns,false).keys()],[3,11,19]);
+ assert.equal([...shopDiscoverySlots(40,campaigns,true).values()].filter(x=>x.kind==='spotlight').length,1);
+});

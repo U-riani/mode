@@ -29,3 +29,25 @@ return <>
 {toast&&!blocked&&<aside className="spot-float" aria-label="Spotlight sample notification"><button className="spot-open" onClick={()=>choose(notices[0])}><IdentityMark signature={sampleIdentities.rising.signature}/><span className="spot-copy"><small>SPOTLIGHT · DEMO</small><strong>{notices[0].title}</strong><span className="spot-phrase">{sampleIdentities.rising.signature.phrase}</span></span><ArrowUpRight size={16}/></button><button className="spot-dismiss" aria-label="Dismiss announcement" onClick={()=>setToast(false)}><X size={18}/></button></aside>}
 </>
 }
+
+/** Manual, inline discovery; reuse the existing identities and intro actions.
+ * Unlike the announcement ribbon, this never rotates or opens a toast. */
+export function SpotlightModule({theme,following,onFollow,onIntro}:{theme:keyof typeof emblems;following:string[];onFollow:(key:string)=>void;onIntro:(id:string)=>void}){
+ const Emblem=emblems[theme];
+ return <section className="shop-spotlight-module" aria-label="Community Spotlight">
+  <header className="shop-spotlight-header"><Emblem size={20} aria-hidden="true"/><div><h3>Community Spotlight</h3><small>Discover independent voices · Demo</small></div></header>
+  <div className="shop-spotlight-rail" role="region" aria-label="Featured creators, stores and lookbooks">
+   {notices.map(n=>{
+    const followKey=n.kind==='profile'?'seller:'+n.target:n.kind==='store'?'store:'+n.target:null;
+    const followed=followKey!==null&&following.includes(followKey);
+    return <article className="shop-spotlight-item" key={n.id}>
+     <IdentityMark signature={sampleIdentities[n.id].signature}/>
+     <small>{n.kind==='profile'?'Rising creator':n.kind==='store'?'Independent store':'Community lookbook'}</small>
+     <strong>{n.title}</strong><p>{n.detail}</p>
+     <button type="button" className="shop-spotlight-discover" onClick={()=>onIntro(n.id)}>Discover <ArrowUpRight size={15}/></button>
+     {followKey&&<button type="button" className="shop-spotlight-follow" aria-pressed={followed} onClick={()=>onFollow(followKey)}>{followed?'Following':'+ Follow'}</button>}
+    </article>
+   })}
+  </div>
+ </section>
+}
