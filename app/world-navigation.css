@@ -287,3 +287,46 @@
 
 /* More shortcuts should scroll within their own panel, not chain into the page. */
 .site .canvas-navigation :is(.wn-extras,.canvas-more){overscroll-behavior-y:contain;scrollbar-width:thin;}
+
+/* Grid browsing: a single compact sticky row replaces decorative navigation
+   only on mobile, only while the product Grid's accordion is collapsed. */
+.site .grid-browse-nav{display:none}
+@media(max-width:719px) and (min-height:421px){
+ .site .canvas-navigation[data-grid-browsing=true][data-collapsed=true]{
+  padding:0;min-height:48px;background:var(--bg);
+ }
+ .site .canvas-navigation[data-grid-browsing=true][data-collapsed=true] > .wn-branch-anchor{display:none}
+ .site .canvas-navigation[data-grid-browsing=true][data-collapsed=true] > .grid-browse-nav{
+  display:flex;align-items:center;gap:2px;width:100%;height:48px;
+  padding:0 8px;border-bottom:1px solid var(--line);
+  background:var(--bg);color:var(--ink);box-sizing:border-box
+ }
+ .site .grid-browse-nav nav{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:1;min-width:0;
+  gap:2px;align-items:center
+ }
+ .site .grid-browse-nav button{
+  display:flex;align-items:center;justify-content:center;
+  height:44px;min-height:44px;min-width:0;padding:0 2px;
+  border:0;border-radius:var(--radius);background:transparent;color:var(--ink);
+  font-size:13px;font-weight:600;white-space:nowrap
+ }
+ .site .grid-browse-nav nav button[aria-pressed=true]{
+  background:var(--accent);color:var(--on)
+ }
+ .site .grid-browse-nav :is(.grid-browse-filter,.grid-browse-expand){
+  flex:0 0 44px;width:44px;position:relative
+ }
+ .site .grid-browse-filter span{
+  position:absolute;top:3px;right:3px;min-width:15px;height:15px;
+  display:grid;place-items:center;padding:0 2px;border-radius:999px;
+  background:var(--accent);color:var(--on);font-size:9px;line-height:1
+ }
+ .site .marketplace-content:has(.canvas-navigation[data-grid-browsing=true][data-collapsed=true]) #catalog,
+ .site[data-effects=Clean] .marketplace-content:has(.canvas-navigation[data-grid-browsing=true][data-collapsed=true]) #catalog{scroll-margin-top:56px}
+ /* The same filter action lives in the strip, so don't obscure product cards
+    with a duplicate floating button. Keep its saved position intact. */
+ .site:has(.marketplace-content:not([hidden]) .canvas-navigation[data-grid-browsing=true][data-collapsed=true]) button.floating-filters{
+  visibility:hidden;pointer-events:none
+ }
+}

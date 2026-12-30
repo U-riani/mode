@@ -624,3 +624,9 @@
  .site .shop-product-grid[data-shop-layout=grid] .shop-seller-follow{width:34px}
  .site .shop-product-grid[data-shop-layout=grid] .shop-meta-sticker{padding-inline:3px}
 }
+
+/* Mobile Grid density: retain the 3:4 image frame and control hit areas.
+   Reduce only the gap between product rows; never resize cards on scroll. */
+@media(max-width:719px){
+ .site .shop-product-grid[data-shop-layout=grid]{row-gap:8px}
+}

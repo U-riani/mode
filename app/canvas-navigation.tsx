@@ -5,9 +5,10 @@ import {HomeShortcuts,primary,extra,type HomeShortcut} from './home-shortcuts';
 import {navigationArt,navigationPaths,editorialIcons} from './world-navigation-art';
 import {createWorldMotion} from './world-navigation-motion';
 import {NavigationBranch} from './navigation-branch';
+import {ChevronDown,SlidersHorizontal} from 'lucide-react';
 
 export type NavigationWorld='Hybrid'|'Editorial'|'Urban'|'Social'|'Japan'|'Cyber';
-type Props={mode:HomeMode;active:string;onMode:(mode:HomeMode)=>void;onAction:(action:HomeShortcut)=>void;theme:NavigationWorld;effects:string;visible:boolean};
+type Props={mode:HomeMode;active:string;onMode:(mode:HomeMode)=>void;onAction:(action:HomeShortcut)=>void;theme:NavigationWorld;effects:string;visible:boolean;gridBrowsing:boolean;filterCount:number;onFilters:()=>void};
 type WorldProps=Props&{collapsed:boolean};
 const modes:HomeMode[]=['Shop','For you','Social'];
 const patches=['#e6d5b0','#d5dfcc','#e7ceca','#dfd3be','#d8cfc1'];
@@ -125,13 +126,13 @@ export function CanvasNavigation(props:Props){
     if(!delta)return;
     // Keep a focused shortcut accessible, including keyboard-driven scrolling.
     const focus=document.activeElement;
-    if(focus?.matches(':focus-visible')&&root.current?.contains(focus)&&focus.closest('.wn-fold,.wn-components,.wn-branch')){travel.current=0;return}
+    if(focus?.matches(':focus-visible')&&root.current?.contains(focus)&&(props.gridBrowsing||focus.closest('.wn-fold,.wn-components,.wn-branch'))){travel.current=0;return}
     if(delta>0){
      travel.current=Math.max(0,travel.current)+delta;
-     if(!current.current&&travel.current>=24&&y>=100)change(true);
+     if(!current.current&&travel.current>=24&&y>=(props.gridBrowsing&&mobile.matches?80:100))change(true);
     }else{
      travel.current=Math.min(0,travel.current)+delta;
-     if(!mobile.matches&&current.current&&travel.current<=-16)change(false);
+     if(current.current&&(!mobile.matches?travel.current<=-16:props.gridBrowsing&&travel.current<=-24))change(false);
     }
    });
   };
@@ -173,7 +174,7 @@ export function CanvasNavigation(props:Props){
    window.removeEventListener('wheel',onWheel);
    window.removeEventListener('scroll',onScroll);window.removeEventListener('resize',onResize);cancelAnimationFrame(frame);
   };
- },[props.visible]);
+ },[props.visible,props.gridBrowsing]);
  const settleNavigation=()=>{
   lastY.current=Math.max(0,window.scrollY);
   travel.current=0;
@@ -184,10 +185,15 @@ export function CanvasNavigation(props:Props){
   settleUntil.current=performance.now()+450;travel.current=0;
   props.onMode(mode);
  };
- return <div ref={root} className="canvas-navigation" onClickCapture={settleNavigation} data-collapsed={collapsed} data-branch-theme={props.effects==='Clean'?'Clean':props.theme}>
+ return <div ref={root} className="canvas-navigation" onClickCapture={settleNavigation} data-collapsed={collapsed} data-grid-browsing={props.gridBrowsing} data-branch-theme={props.effects==='Clean'?'Clean':props.theme}>
  <div className="wn-branch-anchor" id={contentId}>
  {props.effects==='Clean'?<><HomeModes mode={props.mode} onMode={onMode}/><Fold collapsed={collapsed}><HomeShortcuts key={props.mode+':'+collapsed} mode={props.mode} active={props.active} onAction={props.onAction}/></Fold></>:<WorldNavigation key={props.theme} {...props} onMode={onMode} collapsed={collapsed}/>}
  {!atPageTop&&<NavigationBranch theme={props.theme} clean={props.effects==='Clean'} collapsed={collapsed} controls={contentId} onToggle={()=>{lastY.current=Math.max(0,window.scrollY);if(lastY.current<=1){setAtPageTop(true);change(false);return}change(!current.current)}}/>}
  </div>
+ {props.gridBrowsing&&collapsed&&<div className="grid-browse-nav">
+  <nav aria-label="Homepage mode">{modes.map(mode=><button type="button" key={mode} aria-pressed={props.mode===mode} onClick={()=>onMode(mode)}>{mode}</button>)}</nav>
+  <button type="button" className="grid-browse-filter" aria-label={'Filters, '+props.filterCount+' active'} onClick={props.onFilters}><SlidersHorizontal size={19} aria-hidden="true"/>{props.filterCount>0&&<span aria-hidden="true">{props.filterCount}</span>}</button>
+  <button type="button" className="grid-browse-expand" aria-label="Expand navigation" aria-expanded={false} aria-controls={contentId} onClick={()=>{lastY.current=Math.max(0,window.scrollY);change(false)}}><ChevronDown size={20} aria-hidden="true"/></button>
+ </div>}
  </div>;
 }
