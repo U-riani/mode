@@ -1154,3 +1154,10 @@
  .site .shop-product-grid[data-shop-layout=grid] .shop-card-action .auction-action-label{font-size:10px}
  .site .campaign-product-action.auction-card-action .auction-action-time svg{display:none}
 }
+
+/* Keep labels on one line even on narrow catalogue cards. */
+.site .shop-method-action-label>span{overflow:hidden;text-overflow:ellipsis}
+.site .shop-card-action>.shop-method-action-label+svg{flex:none}
+.site .auction-card-action .auction-action-label>span{overflow:hidden;text-overflow:ellipsis}
+.site .campaign-product-action.auction-card-action .auction-action-time{font-size:9px;padding:3px}
+.site .campaign-product-action.auction-card-action .auction-action-time svg{display:none}
