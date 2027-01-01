@@ -461,7 +461,7 @@
 
 /* Compact right-column refinement; keep Gallery and Grid composition unchanged. */
 .site .shop-product-grid[data-shop-layout=compact] .shop-card{
- grid-template-rows:48px minmax(min-content,1fr) auto;row-gap:2px;align-content:stretch;
+ grid-template-rows:48px minmax(min-content,1fr) auto;row-gap:0;align-content:stretch;
  /* Match Grid's theme-aware card shell without rearranging its content. */
  box-sizing:border-box;padding:4px;border:1px solid var(--line);
  border-radius:var(--radius);background:var(--panel);box-shadow:0 2px 6px rgb(0 0 0 / .07)
@@ -480,6 +480,11 @@
 .site .shop-product-grid[data-shop-layout=compact] .shop-seller-header,
 .site .shop-product-grid[data-shop-layout=compact] .shop-seller-identity{
  align-items:start;align-self:start
+}
+/* Separate seller identity from product information within the right column.
+   Draw inside the existing header so the border adds no height. */
+.site .shop-product-grid[data-shop-layout=compact] .shop-seller-header{
+ box-shadow:inset 0 -1px 0 var(--line)
 }
 .site .shop-product-grid[data-shop-layout=compact] .shop-seller-avatar-button,
 .site .shop-product-grid[data-shop-layout=compact] .shop-seller-follow{
@@ -522,8 +527,15 @@
  }
 }
 .site .shop-product-grid[data-shop-layout=compact] .shop-grid-copy{
- align-self:stretch;grid-template-rows:auto auto minmax(0,1fr) auto;align-content:stretch;padding-top:0
+ align-self:stretch;grid-template-rows:auto minmax(0,1fr) auto auto;
+ align-content:stretch;padding-top:3px
 }
+/* Put the existing empty spacer above price, not between price and CTA.
+   Keep the price, badges and CTA together against the social-action row. */
+.site .shop-product-grid[data-shop-layout=compact] .shop-grid-copy .shop-card-title{grid-row:1}
+.site .shop-product-grid[data-shop-layout=compact] .shop-grid-description-slot{grid-row:2}
+.site .shop-product-grid[data-shop-layout=compact] .shop-grid-price-slot{grid-row:3;margin-bottom:0}
+.site .shop-product-grid[data-shop-layout=compact] .shop-grid-copy .shop-card-action{grid-row:4;align-self:end}
 .site .shop-product-grid[data-shop-layout=compact] .shop-social-actions{
  grid-column:2;grid-row:3;align-self:end;display:grid;
  grid-template-columns:repeat(auto-fit,minmax(28px,1fr));
