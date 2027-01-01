@@ -1,9 +1,9 @@
 name: Frontend checks
 on:
   pull_request:
-    branches: [main]
+    branches: [main, dev]
   push:
-    branches: [dev, feature/marketplace-v01, feature/living-canvas-home, feature/progressive-experience, feature/shop-header-option-b]
+    branches: [dev, feature/marketplace-v01, feature/living-canvas-home, feature/progressive-experience, feature/shop-header-option-b, feature/shareable-product-navigation]
 permissions:
   contents: read
 jobs:
