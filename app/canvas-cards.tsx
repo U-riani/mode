@@ -18,9 +18,8 @@ export function CanvasStoreCard({name,description,pieces,followed,onOpen,onFollo
  const categories=data.categories??[],count=pieces.length+' '+(pieces.length===1?'piece':'pieces');
  const locationLabel=location&&<span className="store-info-location"><MapPin size={13} aria-hidden="true"/><span>{location}</span></span>;
  const pieceCount=<span className="store-info-count"><Package size={12} aria-hidden="true"/><strong>{pieces.length}</strong> {pieces.length===1?'piece':'pieces'}</span>;
- const categoryBadges=categories.length>0&&<div className="store-info-categories" aria-label="Store categories">{categories.slice(0,gallery?3:2).map(category=><span key={category}>{category}</span>)}</div>;
- const compactRating=<span className="store-compact-rating" data-rated={data.rating!==undefined} aria-label={data.rating!==undefined?(data.ratingIsDemo?'Demo rating ':'Rating ')+data.rating.toFixed(1)+' out of 5'+(data.reviewCount!==undefined?', '+data.reviewCount+' reviews':''):'Rating not available'} title={data.rating!==undefined?(data.ratingIsDemo?'Demo rating ':'Rating ')+data.rating.toFixed(1)+(data.reviewCount!==undefined?' · '+data.reviewCount+' reviews':''):'Rating not available'}><Star size={11} aria-hidden="true"/><strong>{data.rating!==undefined?data.rating.toFixed(1):'—'}</strong>{data.rating!==undefined&&data.ratingIsDemo&&<small className="store-demo-rating-label">demo</small>}</span>;
- const compactBadges=<div className="store-info-categories store-compact-badges" aria-label="Store rating and categories">{compactRating}{categories.slice(0,2).map(category=><span key={category}>{category}</span>)}</div>;
+ const ratingBadge=<span className="store-rating-badge" data-rated={data.rating!==undefined} aria-label={data.rating!==undefined?(data.ratingIsDemo?'Demo rating ':'Rating ')+data.rating.toFixed(1)+' out of 5'+(data.reviewCount!==undefined?', '+data.reviewCount+' reviews':''):'Rating not available'} title={data.rating!==undefined?(data.ratingIsDemo?'Demo rating ':'Rating ')+data.rating.toFixed(1)+(data.reviewCount!==undefined?' · '+data.reviewCount+' reviews':''):'Rating not available'}><Star size={11} aria-hidden="true"/><strong>{data.rating!==undefined?data.rating.toFixed(1):'—'}</strong>{data.rating!==undefined&&data.ratingIsDemo&&<small className="store-demo-rating-label">demo</small>}</span>;
+ const storeBadges=<div className={'store-info-categories store-rating-badges'+(compact?' store-compact-badges':'')} aria-label="Store rating and categories">{ratingBadge}{categories.slice(0,gallery?3:2).map(category=><span key={category}>{category}</span>)}</div>;
  const crop=cover?.crop,position=crop?Math.max(0,Math.min(100,crop.x))+'% '+Math.max(0,Math.min(100,crop.y))+'%':undefined;
  const zoom=crop?.zoom?Math.max(1,Math.min(4,crop.zoom)):1;
  const followButton=<button type="button" className="store-discovery-follow" onClick={onFollow} aria-pressed={followed} aria-label={(followed?'Unfollow ':'Follow ')+name} title={followed?'Following':'Follow store'}>{followed?<UserCheck size={17}/>:<UserPlus size={17}/>}</button>;
@@ -41,13 +40,12 @@ export function CanvasStoreCard({name,description,pieces,followed,onOpen,onFollo
   <div className="store-showcase-copy">
    <div className="store-showcase-heading"><button type="button" onClick={onOpen} title={name}><span className="store-info-name">{name}</span>{data.verified&&<ShieldCheck className="store-info-verified" size={14} aria-label="Verified store"/>}</button>{gallery&&locationLabel}{compact&&moreControl}</div>
    {!gallery&&location&&<div className="store-info-facts">{locationLabel}</div>}
-   {!compact&&categoryBadges}
+   {!compact&&storeBadges}
    <p className="store-showcase-bio">{bio}</p>
-   {!compact&&(data.rating!==undefined||data.followers!==undefined)&&<div className="store-showcase-trust">
-    {data.rating!==undefined&&<span className="store-info-rating"><Star size={13} aria-hidden="true"/><strong>{data.rating.toFixed(1)}</strong>{data.ratingIsDemo&&<small className="store-demo-rating-label">demo</small>}{data.reviewCount!==undefined&&<span className="store-info-reviews">({data.reviewCount} reviews)</span>}</span>}
-    {!compact&&data.followers!==undefined&&<span className="store-info-followers"><Users size={13} aria-hidden="true"/><strong>{data.followers.toLocaleString()}</strong> followers</span>}
+   {!compact&&data.followers!==undefined&&<div className="store-showcase-trust">
+    <span className="store-info-followers"><Users size={13} aria-hidden="true"/><strong>{data.followers.toLocaleString()}</strong> followers</span>
    </div>}
-   {compact&&<div className="store-compact-footer">{compactBadges}<div className="store-showcase-actions">{visitButton}</div></div>}
+   {compact&&<div className="store-compact-footer">{storeBadges}<div className="store-showcase-actions">{visitButton}</div></div>}
   </div>
   {gallery&&pieces.length>0&&<div className="store-showcase-rail" role="region" aria-label={name+' featured pieces'}>
    {pieces.map(p=><button type="button" className="store-showcase-piece" key={p.id} onClick={()=>onProduct(p.id)} title={p.name} aria-label={'View '+p.name}>

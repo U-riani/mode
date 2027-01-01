@@ -1006,12 +1006,6 @@
 .site .store-showcase-copy .store-showcase-bio{font-size:12px;line-height:1.4;font-weight:400;color:var(--muted,var(--ink))}
 .site .store-showcase-trust{color:var(--muted,var(--ink));align-items:center}
 .site .store-showcase-trust strong{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
-.site .store-showcase-trust .store-info-rating{
- padding:2px 5px;border:1px solid var(--line);border-radius:5px;
- background:var(--bg);color:var(--ink)
-}
-.site .store-info-rating svg{fill:currentColor;stroke-width:1.4;flex:none}
-.site .store-showcase-trust .store-info-reviews{font-size:10px;font-weight:400;color:var(--muted,var(--ink))}
 .site .store-info-followers svg{flex:none}
 .site .canvas-store-card[data-store-card=showcase] .store-discovery-visit{font-weight:650}
 .site .canvas-store-grid[data-store-layout=grid] .store-showcase-copy{gap:4px}
@@ -1079,15 +1073,17 @@
  flex:0 1 auto;max-width:100%;white-space:normal;overflow-wrap:anywhere;
  box-sizing:border-box;line-height:12px;padding:1px 5px
 }
-.site .canvas-store-grid[data-store-layout=compact] .store-compact-badges>.store-compact-rating{
+/* Shared rating-first badge treatment for all store views. */
+.site .store-rating-badges>.store-rating-badge{
+ display:inline-flex;align-items:center;gap:3px;flex:none;white-space:nowrap;
+ font-weight:700;font-variant-numeric:tabular-nums
+}
+.site .store-rating-badge svg{flex:none;stroke-width:1.4}
+.site .store-rating-badge[data-rated=true] svg{fill:currentColor}
+.site .store-rating-badge[data-rated=false]{color:var(--muted,var(--ink))}
+.site .canvas-store-grid[data-store-layout=compact] .store-compact-badges>.store-rating-badge{
  flex:none;white-space:nowrap
 }
-.site .canvas-store-grid[data-store-layout=compact] .store-compact-badges .store-compact-rating{
- display:inline-flex;align-items:center;gap:3px;font-weight:700;
- font-variant-numeric:tabular-nums
-}
-.site .store-compact-rating[data-rated=true] svg{fill:currentColor}
-.site .store-compact-rating[data-rated=false]{color:var(--muted,var(--ink))}
 .site .canvas-store-grid[data-store-layout=compact] .store-compact-footer{
  display:flex;flex-direction:column;gap:3px;min-width:0;margin-top:auto;flex:none
 }
