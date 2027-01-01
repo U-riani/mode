@@ -1,0 +1,10 @@
+/* Dedicated product destination only; existing sheet and card geometry is unchanged. */
+.site .product-destination{max-width:980px;margin:0 auto;padding:18px clamp(12px,4vw,32px) 32px}
+.site .product-destination[hidden]{display:none}
+.site .product-destination-heading{display:grid;gap:12px;margin-bottom:18px}
+.site .product-destination-heading button{justify-self:start;display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.site .product-destination-heading h1{font-size:clamp(22px,4vw,34px);line-height:1.2;overflow-wrap:anywhere;margin:0}
+.site .product-destination .detail-actions{position:static;background:transparent}
+.site .product-unavailable{min-height:45vh;display:grid;align-content:center;justify-items:start;gap:14px}
+.site .product-unavailable h1,.site .product-unavailable p{margin:0}
+.site[data-effects=Clean] .product-destination .gallery-stage img{transition:none!important}

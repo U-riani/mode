@@ -33,11 +33,11 @@ test('category path and contextual multi-select facets',()=>{
  assert.deepEqual(pruneSelections(pool,{category:'Style & technology',group:'All',productType:'All'},{Fit:['Oversized'],Model:['3310']}),{Model:['3310']});
 });
 
-import {productIdFromUrl,productShareUrl} from '../app/product-link.ts';
+import {parseProductId,productPath,productIdFromUrl,productShareUrl} from '../app/product-link.ts';
 test('product links identify stable IDs and exclude browsing state',()=>{
  const current=new URL('https://mode.example/?search=denim&product=4#catalog');
  const link=productShareUrl(current,35);
- assert.equal(link,'https://mode.example/?product=35');
+ assert.equal(link,'https://mode.example/products/35');
  assert.equal(productIdFromUrl(new URL(link)),35);
  for(const invalid of ['', '0','-2','3.5','abc','9007199254740992'])assert.equal(productIdFromUrl(new URL('https://mode.example/?product='+invalid)),null);
  assert.equal(productIdFromUrl(new URL('https://mode.example/')),null);
@@ -141,4 +141,17 @@ test('demo auctions receive independent stable schedules with all lifecycle stat
  assert.equal(schedules[8],undefined);
  assert.equal(new Set(Object.values(schedules).map(s=>s.endsAt)).size,8);
  assert.deepEqual(new Set(Object.values(schedules).map(s=>auctionState(s,now).phase)),new Set(['live','upcoming','ending','ended']));
+});
+
+test('canonical product routes and legacy links resolve without leaking context',()=>{
+ assert.equal(productPath(35),'/products/35');
+ assert.equal(productIdFromUrl(new URL('https://mode.example/products/35?product=42#detail')),35);
+ assert.equal(productIdFromUrl(new URL('https://mode.example/?product=35')),35);
+ assert.equal(productShareUrl(new URL('https://mode.example/products/42?private=1#details'),35),'https://mode.example/products/35');
+ assert.equal(productIdFromUrl(new URL('https://mode.example/stores?product=35')),null);
+ for(const raw of ['0','-2','3.5','abc','9007199254740992','35/42']){
+  assert.equal(parseProductId(raw),null);
+  assert.equal(productIdFromUrl(new URL('https://mode.example/products/'+raw)),null);
+ }
+ for(const id of [0,-1,1.5,NaN,Infinity,Number.MAX_SAFE_INTEGER+1])assert.throws(()=>productPath(id),RangeError);
 });

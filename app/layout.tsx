@@ -26,6 +26,7 @@ import './seller-campaigns.css';
 import './canvas-system.css';
 import './world-navigation.css';
 import './style-boot.css';
+import './product-destination.css';
 import {styleBootScript} from './style-preferences';
 import '@fontsource-variable/manrope';
 import '@fontsource-variable/playfair-display';
