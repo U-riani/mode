@@ -24,11 +24,17 @@ function connectGrid(grid:HTMLDivElement){
    // navigation or the browser toolbar. Scrolling cannot resize the photo.
    for(const item of cards()){
     const card=item.querySelector<HTMLElement>('.shop-card');if(!card)continue;
-    // Seller identity now overlays the photo and consumes no separate row.
-    const chrome=['.shop-social-actions','.shop-card-copy'].reduce((sum,selector)=>sum+(card.querySelector<HTMLElement>(selector)?.offsetHeight||0),0);
+    // The seller header is back in normal flow. Always budget for the
+    // collapsed description, even when a user expands it in place.
+    const body=card.querySelector<HTMLElement>('.shop-gallery-description-body');
+    const preview=card.querySelector<HTMLElement>('.shop-gallery-description-preview');
+    const description=card.querySelector<HTMLElement>('.shop-gallery-description');
+    const toggle=card.querySelector<HTMLElement>('.shop-gallery-description-toggle');
+    const expansion=body&&preview&&description?Math.max(0,description.offsetHeight-Math.max(preview.offsetHeight,toggle?.offsetHeight||0)):0;
+    const chrome=['.shop-seller-header','.shop-social-actions','.shop-card-copy'].reduce((sum,selector)=>sum+(card.querySelector<HTMLElement>(selector)?.offsetHeight||0),0)-expansion;
     const style=getComputedStyle(card),px=(value:string)=>parseFloat(value)||0;
     const frame=px(style.paddingTop)+px(style.paddingBottom)+px(style.borderTopWidth)+px(style.borderBottomWidth);
-    setVar(card,'--shop-gallery-chrome',bottom+chrome+frame+px(style.rowGap)*2+16);
+    setVar(card,'--shop-gallery-chrome',bottom+chrome+frame+px(style.rowGap)*3+16);
    }
    return;
   }
@@ -51,7 +57,7 @@ function connectGrid(grid:HTMLDivElement){
  const schedule=()=>{if(!disposed&&frame===null)frame=requestAnimationFrame(measure)};
  const resize=typeof ResizeObserver==='undefined'?null:new ResizeObserver(schedule);
  const sync=()=>{
-  const current=new Set<Element>([grid,...grid.querySelectorAll('[data-shop-natural],.shop-card-copy,.shop-seller-header,.shop-social-actions')]);
+  const current=new Set<Element>([grid,...grid.querySelectorAll('[data-shop-natural],.shop-card-copy,.shop-seller-header,.shop-social-actions,.shop-gallery-description-preview')]);
   for(const el of [dock(),filter()])if(el)current.add(el);
   for(const el of observed)if(!current.has(el)){resize?.unobserve(el);observed.delete(el)}
   for(const el of current)if(!observed.has(el)){resize?.observe(el);observed.add(el)}
