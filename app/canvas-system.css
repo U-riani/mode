@@ -486,14 +486,41 @@
 .site .shop-product-grid[data-shop-layout=compact] .shop-seller-follow{
  align-self:start;place-items:start center;margin:0
 }
+/* Match the seller text block to the avatar, not the 48px header.
+   Keep the existing header, follow control and commerce alignment intact. */
+.site .shop-product-grid[data-shop-layout=compact] .shop-seller-identity{
+ --compact-avatar-size:28px
+}
+.site .shop-product-grid[data-shop-layout=compact] .shop-seller-avatar{
+ box-sizing:border-box;width:var(--compact-avatar-size);height:var(--compact-avatar-size);
+ flex-basis:var(--compact-avatar-size)
+}
 .site .shop-product-grid[data-shop-layout=compact] .shop-seller-text{
- align-self:start;grid-template-rows:24px 24px
+ align-self:start;height:var(--compact-avatar-size);min-height:0;
+ grid-template-rows:auto auto;align-content:space-between;gap:0
+}
+.site .shop-product-grid[data-shop-layout=compact] .shop-seller-text .shop-seller-name,
+.site .shop-product-grid[data-shop-layout=compact] .shop-seller-text .shop-seller-store{
+ height:auto;min-height:0;padding:0;align-items:center
 }
 .site .shop-product-grid[data-shop-layout=compact] .shop-seller-text .shop-seller-name{
- align-items:flex-start;line-height:16px
+ line-height:14px
 }
 .site .shop-product-grid[data-shop-layout=compact] .shop-seller-text .shop-seller-store{
- align-items:flex-start;line-height:14px
+ font-size:10px;line-height:12px
+}
+@container(min-width:200px){
+ .site .shop-product-grid[data-shop-layout=compact] .shop-seller-identity{
+  --compact-avatar-size:32px
+ }
+}
+@container(max-width:155px){
+ .site .shop-product-grid[data-shop-layout=compact] .shop-seller-identity{
+  --compact-avatar-size:24px
+ }
+ .site .shop-product-grid[data-shop-layout=compact] .shop-seller-text .shop-seller-name{
+  line-height:12px
+ }
 }
 .site .shop-product-grid[data-shop-layout=compact] .shop-grid-copy{
  align-self:stretch;grid-template-rows:auto auto minmax(0,1fr) auto;align-content:stretch;padding-top:0
