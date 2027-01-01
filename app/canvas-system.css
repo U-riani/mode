@@ -1044,10 +1044,10 @@
 }
 .site .canvas-store-grid[data-store-layout=compact] .store-showcase-heading>button{
  flex:1;min-width:0;max-width:100%;font-size:14px;line-height:1.2;
- align-items:center;height:20px;min-height:20px;padding:0
+ align-items:center;justify-content:flex-start;text-align:left;height:20px;min-height:20px;padding:0
 }
 .site .canvas-store-grid[data-store-layout=compact] .store-info-name{
- display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+ display:block;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis
 }
 .site .canvas-store-grid[data-store-layout=compact] .store-showcase-heading .store-showcase-more{flex:0 0 24px}
 .site .canvas-store-grid[data-store-layout=compact] .store-showcase-heading .store-showcase-more summary{
@@ -1082,8 +1082,14 @@
 }
 .site .store-compact-rating[data-rated=true] svg{fill:currentColor}
 .site .store-compact-rating[data-rated=false]{color:var(--muted,var(--ink))}
+.site .canvas-store-grid[data-store-layout=compact] .store-compact-footer{
+ display:flex;flex-direction:column;gap:3px;min-width:0;margin-top:auto;flex:none
+}
 .site .canvas-store-grid[data-store-layout=compact] .store-showcase-actions{
- align-self:stretch;min-width:0;margin-top:auto;padding-top:2px
+ align-self:stretch;min-width:0;margin-top:0;padding-top:0
+}
+.site .store-demo-rating-label{
+ font-size:9px;line-height:1;font-weight:400;color:var(--muted,var(--ink))
 }
 .site .canvas-store-grid[data-store-layout=compact] .store-showcase-actions .store-discovery-visit{
  height:30px;min-height:30px;padding:3px 7px;white-space:nowrap

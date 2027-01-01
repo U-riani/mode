@@ -84,7 +84,7 @@ test('catalogue discovery interleaves Spotlight without duplicating campaigns or
  assert.equal([...shopDiscoverySlots(40,campaigns,true).values()].filter(x=>x.kind==='spotlight').length,1);
 });
 
-import {defaultStoreLayout,isStoreLayout,resolveStoreCover,storeDescription,storeCategories,storeCoverRatios} from '../app/store-discovery.ts';
+import {defaultStoreLayout,isStoreLayout,resolveStoreCover,storeDescription,storeCategories,storeCoverRatios,demoStoreRatings,demoStoreAppearances} from '../app/store-discovery.ts';
 test('store layouts have an independent Gallery default and accept only known views',()=>{
  assert.equal(defaultStoreLayout,'gallery');
  assert.deepEqual(storeCoverRatios,{gallery:'16:9',grid:'4:3',compact:'4:3'});
@@ -104,4 +104,12 @@ test('store discovery uses existing location and category data without fabricate
  assert.deepEqual(storeDescription('A small studio'),{bio:'A small studio',location:undefined});
  assert.deepEqual(storeCategories([{kind:'Shoes'},{kind:'Clothing'},{kind:'Shoes'}]),['Shoes','Clothing']);
  assert.deepEqual(storeCategories([]),[]);
+});
+
+test('fictional store ratings are stable, varied, and restricted to known demo stores',()=>{
+ assert.deepEqual(Object.keys(demoStoreRatings).sort(),Object.keys(demoStoreAppearances).sort());
+ assert.ok(Object.values(demoStoreRatings).every(value=>value>=1&&value<=5));
+ assert.ok(new Set(Object.values(demoStoreRatings)).size>1);
+ assert.equal(demoStoreRatings['VOID Studio'],4.9);
+ assert.equal(demoStoreRatings['Unknown store'],undefined);
 });

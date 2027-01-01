@@ -6,7 +6,7 @@ export const storeCoverRatios={gallery:'16:9',grid:'4:3',compact:'4:3'} as const
 export type StoreCrop={x:number;y:number;zoom?:number};
 export type StoreCover={src:string;crop?:StoreCrop};
 export type StoreAppearance={logo?:string;cover?:StoreCover;views?:Partial<Record<StoreLayout,{cover?:StoreCover;crop?:StoreCrop}>>};
-export type StoreCardData={location?:string;categories?:string[];verified?:boolean;rating?:number;reviewCount?:number;followers?:number};
+export type StoreCardData={location?:string;categories?:string[];verified?:boolean;rating?:number;ratingIsDemo?:boolean;reviewCount?:number;followers?:number};
 export function isStoreLayout(value:unknown):value is StoreLayout{return value==='grid'||value==='gallery'||value==='compact'}
 export function resolveStoreCover(appearance:StoreAppearance,layout:StoreLayout):StoreCover|undefined{
  const view=appearance.views?.[layout],cover=view?.cover??appearance.cover;
@@ -29,3 +29,9 @@ export const demoStoreAppearances:Record<string,StoreAppearance>=Object.fromEntr
  'Nocturne Lab':'demo-moment-night','Tiny Archive':'demo-moment-window',
  'Your Style Edit':'demo-moment-details'
 }).map(([name,art])=>[name,{cover:{src:'/art/'+art+'.svg'}}]));
+
+/** Stable, fictional QA ratings for the known demo stores only. Not review-derived. */
+export const demoStoreRatings:Readonly<Partial<Record<string,number>>>=Object.freeze({
+ 'VOID Studio':4.9,'SOLE Archive':4.7,'Atelier Threads':4.8,
+ 'Linen Room':4.6,'Nocturne Lab':4.5,'Tiny Archive':4.3,'Your Style Edit':4.4
+});
