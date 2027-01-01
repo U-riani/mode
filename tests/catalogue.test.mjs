@@ -87,7 +87,7 @@ test('catalogue discovery interleaves Spotlight without duplicating campaigns or
 import {defaultStoreLayout,isStoreLayout,resolveStoreCover,storeDescription,storeCategories,storeCoverRatios} from '../app/store-discovery.ts';
 test('store layouts have an independent Gallery default and accept only known views',()=>{
  assert.equal(defaultStoreLayout,'gallery');
- assert.deepEqual(storeCoverRatios,{gallery:'16:9',grid:'4:3',compact:'1:1'});
+ assert.deepEqual(storeCoverRatios,{gallery:'16:9',grid:'4:3',compact:'4:3'});
  for(const value of ['grid','gallery','compact'])assert.equal(isStoreLayout(value),true);
  for(const value of ['showcase','',null,undefined])assert.equal(isStoreLayout(value),false);
 });

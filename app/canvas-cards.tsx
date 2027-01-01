@@ -19,26 +19,31 @@ export function CanvasStoreCard({name,description,pieces,followed,onOpen,onFollo
  const locationLabel=location&&<span className="store-info-location"><MapPin size={13} aria-hidden="true"/><span>{location}</span></span>;
  const pieceCount=<span className="store-info-count"><Package size={12} aria-hidden="true"/><strong>{pieces.length}</strong> {pieces.length===1?'piece':'pieces'}</span>;
  const categoryBadges=categories.length>0&&<div className="store-info-categories" aria-label="Store categories">{categories.slice(0,gallery?3:2).map(category=><span key={category}>{category}</span>)}</div>;
+ const compactRating=<span className="store-compact-rating" data-rated={data.rating!==undefined} aria-label={data.rating!==undefined?'Rating '+data.rating.toFixed(1)+' out of 5'+(data.reviewCount!==undefined?', '+data.reviewCount+' reviews':''):'Rating not available'} title={data.rating!==undefined?'Rating '+data.rating.toFixed(1)+(data.reviewCount!==undefined?' · '+data.reviewCount+' reviews':''):'Rating not available'}><Star size={11} aria-hidden="true"/><strong>{data.rating!==undefined?data.rating.toFixed(1):'—'}</strong></span>;
+ const compactBadges=<div className="store-info-categories store-compact-badges" aria-label="Store rating and categories">{compactRating}{categories.slice(0,2).map(category=><span key={category}>{category}</span>)}</div>;
  const crop=cover?.crop,position=crop?Math.max(0,Math.min(100,crop.x))+'% '+Math.max(0,Math.min(100,crop.y))+'%':undefined;
  const zoom=crop?.zoom?Math.max(1,Math.min(4,crop.zoom)):1;
  const followButton=<button type="button" className="store-discovery-follow" onClick={onFollow} aria-pressed={followed} aria-label={(followed?'Unfollow ':'Follow ')+name} title={followed?'Following':'Follow store'}>{followed?<UserCheck size={17}/>:<UserPlus size={17}/>}</button>;
+ const moreControl=<details className="store-showcase-more"><summary aria-label={'More information about '+name} title="More store information"><Ellipsis size={17}/></summary><div className="store-showcase-more-panel"><strong>{name}</strong><div className="store-info-facts">{locationLabel}{pieceCount}</div>{categories.length>0&&<div className="store-info-categories" aria-label="All store categories">{categories.map(category=><span key={category}>{category}</span>)}</div>}<p>{bio}</p><button type="button" onClick={onOpen}>Visit store <ArrowUpRight size={14}/></button></div></details>;
  return <article className="canvas-store-card" data-store-card="showcase" data-store-view={layout}>
   <div className="store-showcase-banner">
    <button type="button" className="store-showcase-cover" data-editorial={!!cover} onClick={onOpen} aria-label={'Visit '+name}>
-    {cover||pieces[0]?<Image src={cover?.src??('/art/'+pieces[0].art+'.svg')} alt="" fill sizes={compact?'96px':gallery?'(max-width:719px) 95vw, 520px':'(max-width:719px) 46vw, 350px'} style={{objectPosition:position,transform:zoom>1?'scale('+zoom+')':undefined,transformOrigin:position}}/>:<Store size={32} aria-hidden="true"/>}
+    {cover||pieces[0]?<Image src={cover?.src??('/art/'+pieces[0].art+'.svg')} alt="" fill sizes={compact?'(max-width:719px) 45vw, 250px':gallery?'(max-width:719px) 95vw, 520px':'(max-width:719px) 46vw, 350px'} style={{objectPosition:position,transform:zoom>1?'scale('+zoom+')':undefined,transformOrigin:position}}/>:<Store size={32} aria-hidden="true"/>}
    </button>
    <button type="button" className="store-showcase-identity" onClick={onOpen} aria-label={'Visit '+name+', '+count}>
     <span className="store-showcase-avatar" aria-hidden="true">{appearance.logo?<Image src={appearance.logo} alt="" fill sizes="22px"/>:initials}</span>
     {!compact&&<span className="store-banner-count"><strong>{pieces.length}</strong> {pieces.length===1?'piece':'pieces'}</span>}
    </button>
-   {!compact&&followButton}
+   {followButton}
+   {compact&&<span className="store-compact-count store-banner-count"><strong>{pieces.length}</strong> {pieces.length===1?'piece':'pieces'}</span>}
   </div>
   <div className="store-showcase-copy">
-   <div className="store-showcase-heading"><button type="button" onClick={onOpen} title={name}><span className="store-info-name">{name}</span>{data.verified&&<ShieldCheck className="store-info-verified" size={14} aria-label="Verified store"/>}</button>{gallery&&locationLabel}</div>
-   {(!gallery&&location||compact)&&<div className="store-info-facts">{!gallery&&locationLabel}{compact&&pieceCount}</div>}
-   {categoryBadges}
+   <div className="store-showcase-heading"><button type="button" onClick={onOpen} title={name}><span className="store-info-name">{name}</span>{data.verified&&<ShieldCheck className="store-info-verified" size={14} aria-label="Verified store"/>}</button>{gallery&&locationLabel}{compact&&moreControl}</div>
+   {!gallery&&location&&<div className="store-info-facts">{locationLabel}</div>}
+   {!compact&&categoryBadges}
    <p className="store-showcase-bio">{bio}</p>
-   {(data.rating!==undefined||!compact&&data.followers!==undefined)&&<div className="store-showcase-trust">
+   {compact&&compactBadges}
+   {!compact&&(data.rating!==undefined||data.followers!==undefined)&&<div className="store-showcase-trust">
     {data.rating!==undefined&&<span className="store-info-rating"><Star size={13} aria-hidden="true"/><strong>{data.rating.toFixed(1)}</strong>{data.reviewCount!==undefined&&<span className="store-info-reviews">({data.reviewCount} reviews)</span>}</span>}
     {!compact&&data.followers!==undefined&&<span className="store-info-followers"><Users size={13} aria-hidden="true"/><strong>{data.followers.toLocaleString()}</strong> followers</span>}
    </div>}
@@ -51,9 +56,8 @@ export function CanvasStoreCard({name,description,pieces,followed,onOpen,onFollo
    </button>)}
   </div>}
   <div className="store-showcase-actions">
-   {compact&&followButton}
    <button type="button" className="store-discovery-visit" onClick={onOpen}>Visit store <ArrowUpRight size={15}/></button>
-   <details className="store-showcase-more"><summary aria-label={'More information about '+name} title="More store information"><Ellipsis size={17}/></summary><div className="store-showcase-more-panel"><strong>{name}</strong><div className="store-info-facts">{locationLabel}{pieceCount}</div>{categories.length>0&&<div className="store-info-categories" aria-label="All store categories">{categories.map(category=><span key={category}>{category}</span>)}</div>}<p>{bio}</p><button type="button" onClick={onOpen}>Visit store <ArrowUpRight size={14}/></button></div></details>
+   {!compact&&moreControl}
   </div>
  </article>
 }

@@ -942,10 +942,10 @@
 .site .canvas-store-grid[data-store-layout=grid] .store-showcase-more-panel{width:min(170px,calc(100vw - 40px))}
 .site .canvas-store-grid[data-store-layout=compact]{grid-template-columns:minmax(0,1fr);gap:8px}
 .site .canvas-store-grid[data-store-layout=compact] .canvas-store-card[data-store-card=showcase]{
- grid-template-columns:minmax(0,88px) minmax(0,1fr);grid-template-rows:auto auto;
- align-items:start;gap:4px 8px;padding:6px
+ grid-template-columns:minmax(0,min(52%,max(44%,144px))) minmax(0,1fr);grid-template-rows:minmax(min-content,1fr) auto;
+ align-items:start;gap:3px 8px;padding:6px
 }
-.site .canvas-store-grid[data-store-layout=compact] .store-showcase-banner{grid-column:1;grid-row:1/3;aspect-ratio:1}
+.site .canvas-store-grid[data-store-layout=compact] .store-showcase-banner{grid-column:1;grid-row:1/3;aspect-ratio:4/3;align-self:start;width:100%}
 .site .canvas-store-grid[data-store-layout=compact] .store-showcase-identity{
  width:26px;height:26px;min-height:26px;justify-content:center;padding:0
 }
@@ -954,10 +954,14 @@
 .site .canvas-store-grid[data-store-layout=compact] .store-showcase-heading button{font-size:14px}
 .site .canvas-store-grid[data-store-layout=compact] .store-showcase-bio{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .site .canvas-store-grid[data-store-layout=compact] .store-showcase-actions{grid-column:2;grid-row:2}
-.site .canvas-store-grid[data-store-layout=compact] .store-discovery-follow{
- display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;min-width:36px;min-height:36px;
- max-width:36px;max-height:36px;padding:0;border:1px solid var(--line);border-radius:50%;
- background:var(--panel);color:var(--ink)
+.site .canvas-store-grid[data-store-layout=compact] .store-showcase-banner .store-discovery-follow{
+ width:28px;height:28px;min-width:28px;min-height:28px;
+ max-width:28px;max-height:28px;aspect-ratio:1
+}
+.site .canvas-store-grid[data-store-layout=compact] .store-compact-count{
+ position:absolute;bottom:var(--store-inset);left:var(--store-inset);z-index:1;
+ padding:3px 6px;border:1px solid var(--line);border-radius:999px;
+ background:var(--panel);color:var(--ink);font-size:10px;line-height:1.2;pointer-events:none
 }
 .site .canvas-store-grid[data-store-layout=compact] .store-discovery-follow[aria-pressed=true]{background:var(--accent);color:var(--on);border-color:var(--accent)}
 .site .canvas-store-grid[data-store-layout=compact] .store-discovery-visit,
@@ -969,7 +973,7 @@
 @media(max-width:360px){
  .site .canvas-store-grid[data-store-layout=grid] .store-showcase-identity{font-size:10px;padding-right:4px;gap:2px}
  .site .canvas-store-grid[data-store-layout=grid] .store-showcase-banner .store-discovery-follow{width:28px;height:28px;min-width:28px;min-height:28px;max-width:28px;max-height:28px}
- .site .canvas-store-grid[data-store-layout=compact] .canvas-store-card[data-store-card=showcase]{grid-template-columns:minmax(0,76px) minmax(0,1fr)}
+ .site .canvas-store-grid[data-store-layout=compact] .canvas-store-card[data-store-card=showcase]{column-gap:6px}
 }
 
 /* Store information hierarchy: identity first, factual metadata with icons,
@@ -1026,4 +1030,50 @@
 .site .canvas-store-grid[data-store-layout=compact] .store-showcase-copy .store-showcase-bio{font-size:11px}
 @media(max-width:360px){
  .site .canvas-store-grid[data-store-layout=grid] .store-banner-count{font-size:10px}
+}
+
+/* Compact B: a wide cover with identity, follow and count overlays. Keep the
+   right-hand information at the top and the visit action at the bottom.
+   On very narrow cards the text may grow rather than overlap controls. */
+.site .canvas-store-grid[data-store-layout=compact] .store-showcase-copy{
+ gap:2px;align-content:start;min-width:0
+}
+.site .canvas-store-grid[data-store-layout=compact] .store-showcase-heading{
+ flex-wrap:nowrap;gap:4px;align-items:center;min-height:24px
+}
+.site .canvas-store-grid[data-store-layout=compact] .store-showcase-heading>button{
+ flex:1;min-width:0;max-width:100%;font-size:14px;line-height:1.2;
+ align-items:center;min-height:24px
+}
+.site .canvas-store-grid[data-store-layout=compact] .store-info-name{
+ display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+}
+.site .canvas-store-grid[data-store-layout=compact] .store-showcase-heading .store-showcase-more{flex:0 0 26px}
+.site .canvas-store-grid[data-store-layout=compact] .store-showcase-heading .store-showcase-more summary{
+ width:26px;height:24px;min-height:24px;border:0;background:transparent
+}
+.site .canvas-store-grid[data-store-layout=compact] .store-showcase-more-panel{
+ top:calc(100% + 4px);bottom:auto
+}
+.site .canvas-store-grid[data-store-layout=compact] .store-info-location{line-height:1.2}
+.site .canvas-store-grid[data-store-layout=compact] .store-showcase-copy .store-showcase-bio{
+ font-size:11px;line-height:1.25
+}
+.site .canvas-store-grid[data-store-layout=compact] .store-compact-badges{
+ flex-wrap:nowrap;gap:3px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;
+ align-items:center;min-height:17px
+}
+.site .canvas-store-grid[data-store-layout=compact] .store-compact-badges::-webkit-scrollbar{display:none}
+.site .canvas-store-grid[data-store-layout=compact] .store-compact-badges>span{
+ flex:none;white-space:nowrap;line-height:1.2;padding:1px 5px
+}
+.site .canvas-store-grid[data-store-layout=compact] .store-compact-badges .store-compact-rating{
+ display:inline-flex;align-items:center;gap:3px;font-weight:700;
+ font-variant-numeric:tabular-nums
+}
+.site .store-compact-rating[data-rated=true] svg{fill:currentColor}
+.site .store-compact-rating[data-rated=false]{color:var(--muted,var(--ink))}
+.site .canvas-store-grid[data-store-layout=compact] .store-showcase-actions{align-self:end;min-width:0}
+.site .canvas-store-grid[data-store-layout=compact] .store-showcase-actions .store-discovery-visit{
+ height:32px;min-height:32px;padding:3px 7px
 }

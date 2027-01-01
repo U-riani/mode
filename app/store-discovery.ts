@@ -2,7 +2,7 @@
  * are optional; a seller can start with one image and customize each crop later. */
 export type StoreLayout='grid'|'gallery'|'compact';
 export const defaultStoreLayout:StoreLayout='gallery';
-export const storeCoverRatios={gallery:'16:9',grid:'4:3',compact:'1:1'} as const;
+export const storeCoverRatios={gallery:'16:9',grid:'4:3',compact:'4:3'} as const;
 export type StoreCrop={x:number;y:number;zoom?:number};
 export type StoreCover={src:string;crop?:StoreCrop};
 export type StoreAppearance={logo?:string;cover?:StoreCover;views?:Partial<Record<StoreLayout,{cover?:StoreCover;crop?:StoreCrop}>>};
