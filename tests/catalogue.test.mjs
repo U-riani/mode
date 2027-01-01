@@ -149,6 +149,7 @@ test('canonical product routes and legacy links resolve without leaking context'
  assert.equal(productIdFromUrl(new URL('https://mode.example/?product=35')),35);
  assert.equal(productShareUrl(new URL('https://mode.example/products/42?private=1#details'),35),'https://mode.example/products/35');
  assert.equal(productIdFromUrl(new URL('https://mode.example/stores?product=35')),null);
+ assert.equal(productIdFromUrl(new URL('https://mode.example/?product=35&product=42')),null);
  for(const raw of ['0','-2','3.5','abc','9007199254740992','35/42']){
   assert.equal(parseProductId(raw),null);
   assert.equal(productIdFromUrl(new URL('https://mode.example/products/'+raw)),null);

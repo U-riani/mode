@@ -66,7 +66,7 @@ useEffect(()=>{try{const raw=localStorage.getItem('mode-seller-campaigns-v1');if
 useEffect(()=>{if(campaignReady)try{localStorage.setItem('mode-seller-campaigns-v1',JSON.stringify(sellerCampaigns))}catch{N('Campaigns could not be saved to local storage. They remain available this session.')}},[campaignReady,sellerCampaigns]);
 const [homeMode,setHomeMode]=useState<HomeMode>(entryProduct||unavailableProduct?'Shop':'For you'),[contentMix,setContentMix]=useState<number[]>(defaultMix),[personalPosts,setPersonalPosts]=useState<PersonalPost[]>(initialPersonal),[homeReady,setHomeReady]=useState(false);
 useEffect(()=>{try{const x=JSON.parse(localStorage.getItem('mode-home')||'{}');if(!entryProduct&&!unavailableProduct&&['For you','Shop','Social'].includes(x.mode))setHomeMode(x.mode);if(Array.isArray(x.mix)&&x.mix.length===6&&x.mix.every((n:unknown)=>typeof n==='number'&&Number.isInteger(n)&&n>=0&&n<=100)&&x.mix.reduce((a:number,b:number)=>a+b,0)===100)setContentMix(x.mix)}catch{}setHomeReady(true)},[]);
-useEffect(()=>{if(homeReady)try{localStorage.setItem('mode-home',JSON.stringify({mode:homeMode,mix:contentMix}))}catch{}},[homeReady,homeMode,contentMix]);
+useEffect(()=>{if(homeReady&&catalogueMounted)try{localStorage.setItem('mode-home',JSON.stringify({mode:homeMode,mix:contentMix}))}catch{}},[homeReady,homeMode,contentMix,catalogueMounted]);
 const [following,setFollowing]=useState<string[]>(demoFollowing),[messages,setMessages]=useState<Record<string,string[]>>(demoMessages),[contact,setContact]=useState('');
 const follow=(key:string)=>setFollowing(v=>v.includes(key)?v.filter(x=>x!==key):[...v,key]);
 const [posts,setPosts]=useState<FashionPost[]>(initialPosts),[likedPosts,setLikedPosts]=useState<string[]>(demoLikedPosts),[savedPosts,setSavedPosts]=useState<string[]>(demoSavedPosts),[postComments,setPostComments]=useState<Record<string,string[]>>(demoComments);
@@ -132,16 +132,18 @@ const startDrag=(e:PointerEvent<HTMLDivElement>)=>{
 };
 const moveDrag=(e:PointerEvent<HTMLDivElement>)=>{if(gesture.current?.id===e.pointerId)setDrag(Math.max(0,e.clientY-gesture.current.y))};
 
-const closeAll=useCallback(()=>{
+const leaveDestinationRef=useRef(false);
+ const closeAll=useCallback((leaveDestination=false)=>{
+ if(leaveDestination)leaveDestinationRef.current=true;
  if(closeTimer.current!==null){clearTimeout(closeTimer.current);closeTimer.current=null}
  const el=sheetRef.current;
- const finish=()=>{const url=new URL(window.location.href);if(url.pathname.startsWith('/products/')||url.searchParams.has('product')){window.history.replaceState(null,'','/')}setShowUnavailable(false);setCatalogueMounted(true);el?.close();setFrames([]);setDialog('');setClosing(false);setDrag(0);setDragging(false);closeTimer.current=null};
+ const finish=()=>{if(leaveDestinationRef.current){const url=new URL(window.location.href);if(url.pathname.startsWith('/products/')||url.searchParams.has('product'))window.history.replaceState(null,'','/');setShowUnavailable(false);setCatalogueMounted(true);leaveDestinationRef.current=false}el?.close();setFrames([]);setDialog('');setClosing(false);setDrag(0);setDragging(false);closeTimer.current=null};
  if(!el?.open||effects==='Clean'||window.matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return}
  setClosing(true);closeTimer.current=setTimeout(finish,effects==='Minimal'?120:240);
 },[effects]);
 const popFrame=()=>{
  if(closing)return;
- if(frames.length<=1){closeAll();return}
+ if(frames.length<=1){closeAll(activeFrame?.kind==='product-page');return}
  const previous=frames[frames.length-2];restoreScroll.current=previous.scroll;
  setFrames(v=>v.slice(0,-1));P(previous.product);setView(previous.view);setZoom(previous.zoom);setDialog(previous.kind);setDrag(0);setDragging(false);
 };
@@ -218,7 +220,7 @@ const filterCount=[category!=='All',group!=='All',productType!=='All',max!==500|
 const reset=()=>{C('All');setGroup('All');setProductType('All');setFacetSelections({});M(500);MI(0);O('Recommended');SM('All');SV(false);Q('')};
 const go=(s:Section)=>{
  if(visiblePageFrame){baseScroll.current=0;scrollToCatalogOnExit.current=false}
- if(frames.length||showUnavailable)closeAll();
+ if(frames.length||showUnavailable)closeAll(true);
  setCatalogueMounted(true);setShowUnavailable(false);setHomeFocus('');S(s);U('');
  if(!visiblePageFrame)window.scrollTo(0,0);
 };
@@ -226,7 +228,7 @@ const switchMode=(next:HomeMode)=>{
  if(next===homeMode){go('Home');return}
  modeHistory.current[homeMode]={section,focus:homeFocus,store,view:discoverView,entry:discoveryEntry,query,category,group,productType,facetSelections,max,min,sort,method,verified,scroll:visiblePageFrame?baseScroll.current:window.scrollY};
  const previous=modeHistory.current[next];
- if(frames.length)closeAll();
+ if(frames.length)closeAll(true);
  if(visiblePageFrame){baseScroll.current=previous?.scroll||0;scrollToCatalogOnExit.current=false}
  else pendingModeScroll.current=previous?.scroll||0;
  setHomeMode(next);S(previous?.section||'Home');setHomeFocus(previous?.focus||'');U(previous?.store||'');setDiscoverView(previous?.view||'hub');setDiscoveryEntry(previous?.entry||'Match');
@@ -339,9 +341,9 @@ return <div className="site" data-style-ready={ready} data-theme={theme} data-ef
 {(section!=='Stores'||store)&&activeFilters.length>0&&<div className="catalogue-active-filters" aria-label="Active filters">{activeFilters.map(f=><button type="button" key={f.key} aria-label={'Remove filter '+f.label} onClick={f.clear}>{f.label}<X size={13}/></button>)}<button type="button" onClick={()=>{const term=query;reset();Q(term)}}>Clear filters</button></div>}
 {section==='Stores'&&!store?<><div className="shop-results-bar"><p className="muted" role="status">{visibleStores.length} {visibleStores.length===1?'store':'stores'}</p><ShopLayoutControls label="Store layout" value={storeLayout} onChange={setStoreLayout}/></div><div className="canvas-store-grid" data-store-layout={storeLayout} key="stores">{visibleStores.map(s=>{const pieces=products.filter(p=>p.store===s&&!hiddenShopIds.includes(p.id));return <CanvasStoreCard key={s+':'+storeLayout} layout={storeLayout} appearance={demoStoreAppearances[s]} data={{categories:storeCategories(pieces),rating:demoStoreRatings[s],ratingIsDemo:demoStoreRatings[s]!==undefined}} name={s} description={storeDescriptions[s]} pieces={pieces} prices={bids} onProduct={campaignProduct} followed={following.includes('store:'+s)} onFollow={()=>follow('store:'+s)} onOpen={()=>{reset();U(s);window.scrollTo(0,0)}}/>})}{!visibleStores.length&&<div className="empty-state catalogue-store-empty"><Search size={32}/><h3>No matching stores</h3><p>Try a store name, product, brand or style.</p><button onClick={()=>Q('')}>Clear search</button></div>}</div></>:<>{store&&<StoreFront name={store} rating={demoStoreRatings[store]} description={storeDescriptions[store]} items={products.filter(p=>p.store===store)} following={following.includes('store:'+store)} onFollow={()=>follow('store:'+store)} onBack={()=>{reset();U('');window.scrollTo(0,0)}} onMessage={()=>{setContact(products.find(p=>p.store===store)!.seller);D('inbox')}} category={category} onCategory={chooseCategory}/>}<div className="shop-results-bar"><p className="muted" role="status">{list.length} {list.length===1?'product':'products'}</p><ShopLayoutControls value={shopLayout} onChange={setShopLayout}/></div>{hiddenShopIds.length>0&&<div className="shop-hidden-notice"><span>{hiddenShopIds.length} hidden {hiddenShopIds.length===1?'listing':'listings'} · this session</span><button type="button" onClick={()=>{setHiddenShopIds([]);N('Hidden listings restored')}}>Restore all</button></div>}<div ref={shopGridRef} className="canvas-product-grid shop-product-grid" data-shop-layout={shopLayout} key={section+store+(section==="Random"?shuffleVersion:0)}>{list.map((p,i)=>{const discovery=catalogDiscoverySlots.get(i);const promotion=discovery?.kind==='campaign'?discovery.campaign:undefined;return <Fragment key={p.id}><article className="canvas-catalog-item"><ShopProductCard auctionSchedule={auctionSchedules[p.id]} now={showcaseNow} layout={shopLayout} piece={p} price={price(p)} saved={saved.includes(p.id)} liked={likedProducts.includes(p.id)} followed={following.includes('seller:'+p.seller)} own={p.seller==='your-style'} avatar={p.seller==='your-style'?avatarPhoto:demoProfiles[p.seller]?.avatarPhoto} avatarCrop={p.seller==='your-style'?avatarCrop:undefined} commentCount={(productComments[p.id]||[]).length} onLike={()=>toggleProductLike(p.id)} onFollow={()=>follow('seller:'+p.seller)} onProfile={()=>open(p,'full-profile')} onComments={()=>D('product-comments',p)} onMessage={()=>openProductMessage(p)} onShare={()=>D('product-share',p)} onSave={()=>F(v=>v.includes(p.id)?v.filter(x=>x!==p.id):[...v,p.id])} onOpen={index=>open(p,'product',index)} onStore={()=>campaignStore(p.store)} onDescription={()=>D('product-description',p)} onReport={()=>D('product-report',p)} onHide={()=>{setHiddenShopIds(v=>v.includes(p.id)?v:[...v,p.id]);N('Listing hidden for this session. Restore hidden listings above the results.')}} condition={details[p.id].condition} size={catalogueCardAttribute(p)} onAction={()=>p.method==='Fixed'?add(p):open(p,p.method==='Auction'?'bid':'offer')}/></article>{promotion&&<div className="catalog-campaign-slot" data-format={promotion.format}><CampaignCard campaign={promotion} products={products} onProduct={campaignProduct} onStore={campaignStore} onCollection={openCampaignCollection} shopActions={shopLayout==='grid'?campaignShopActions:undefined}/></div>}{discovery?.kind==='spotlight'&&<div className="catalog-campaign-slot" data-format="Spotlight"><SpotlightModule theme={theme} following={following} onFollow={follow} onIntro={id=>{setSpotIntro(id);D('spot-intro')}}/></div>}</Fragment>})}</div>{!list.length&&<div className="empty-state"><Search size={32}/><h3>{section==="Saved"?"Nothing saved yet":"No matching pieces"}</h3><p>{section==="Saved"?"Tap the heart on something you love.":"Try another search or change your filters."}</p><button onClick={section==="Saved"?()=>go("Trade"):reset}>{section==="Saved"?"Explore Trade":"Clear filters"}</button></div>}</>}
 </>}</section></div>}
-{showUnavailable&&<section className="product-destination product-unavailable" aria-labelledby="unavailable-title"><h1 id="unavailable-title">Product unavailable</h1><p>This product does not exist or is no longer available in the MODE demo catalogue.</p><button className="accent" onClick={()=>go('Trade')}>Browse Shop</button></section>}
+{showUnavailable&&!visiblePageFrame&&<section className="product-destination product-unavailable" aria-labelledby="unavailable-title"><h1 id="unavailable-title">Product unavailable</h1><p>This product does not exist or is no longer available in the MODE demo catalogue.</p><button className="accent" onClick={()=>go('Trade')}>Browse Shop</button></section>}
  {frames.filter(f=>isPageKind(f.kind)).map(frame=><section key={frame.id} className={frame.kind==='product-page'?'product-destination':'profile-page'} hidden={visiblePageFrame?.id!==frame.id} aria-label={frame.kind==='product-page'?frame.product.name:frame.kind==='me'?'Your profile':'Community profile'}>
- {frame.kind==='product-page'&&<div className="product-destination-heading"><button onClick={()=>go('Trade')}><ArrowLeft size={18}/> Browse Shop</button><h1>{frame.product.name}</h1></div>}
+ {frame.kind==='product-page'&&<div className="product-destination-heading"><button onClick={()=>go('Trade')}><ArrowLeft size={18}/> Browse Shop</button><h1 ref={profileHeading} tabIndex={-1}>{frame.product.name}</h1></div>}
  {renderFrame(frame)}
 </section>)}
 <footer>mode. / Fashion community · Visual prototype</footer></main>

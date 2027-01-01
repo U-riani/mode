@@ -10,7 +10,8 @@ export function productPath(id:number):string{
 export function productIdFromUrl(url:URL):number|null{
  const match=/^\/products\/([^/]+)\/?$/.exec(url.pathname);
  if(match)return parseProductId(match[1]);
- return url.pathname==='/'?parseProductId(url.searchParams.get('product')):null;
+ const legacy=url.searchParams.getAll('product');
+ return url.pathname==='/'&&legacy.length===1?parseProductId(legacy[0]):null;
 }
 export function productShareUrl(current:URL,id:number):string{
  return new URL(productPath(id),current.origin).toString();
