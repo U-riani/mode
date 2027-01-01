@@ -307,3 +307,22 @@
   .site .canvas-navigation{transition:none}
  }
 }
+
+/* The bottom dock follows the same mobile scroll state as the top menu.
+   Transform only: retain its layout reservation and Gallery media budget.
+   Side docks, profiles, open dialogs and dock controls stay available. */
+@media(max-width:719px) and (min-height:421px){
+ .site[data-dock=bottom] .bottom{
+  transition:transform 300ms cubic-bezier(.2,.75,.2,1),visibility 0s
+ }
+ .site[data-dock=bottom]:has(.marketplace-content:not([hidden]) .canvas-navigation[data-scroll-hidden=true]):not(:has(dialog[open])) .bottom:not(:has(:focus-visible,.dock-utilities[data-open=true],.dock-quick-controls)){
+  transform:translateY(calc(100% + 16px));
+  visibility:hidden;pointer-events:none;
+  transition:transform 300ms cubic-bezier(.2,.75,.2,1),visibility 0s 300ms
+ }
+ .site[data-effects=Clean][data-dock=bottom] .bottom,
+ .site[data-effects=Minimal][data-dock=bottom] .bottom{transition:none!important}
+ @media(prefers-reduced-motion:reduce){
+  .site[data-dock=bottom] .bottom{transition:none!important}
+ }
+}
