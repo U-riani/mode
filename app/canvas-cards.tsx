@@ -24,6 +24,7 @@ export function CanvasStoreCard({name,description,pieces,followed,onOpen,onFollo
  const crop=cover?.crop,position=crop?Math.max(0,Math.min(100,crop.x))+'% '+Math.max(0,Math.min(100,crop.y))+'%':undefined;
  const zoom=crop?.zoom?Math.max(1,Math.min(4,crop.zoom)):1;
  const followButton=<button type="button" className="store-discovery-follow" onClick={onFollow} aria-pressed={followed} aria-label={(followed?'Unfollow ':'Follow ')+name} title={followed?'Following':'Follow store'}>{followed?<UserCheck size={17}/>:<UserPlus size={17}/>}</button>;
+ const visitButton=<button type="button" className="store-discovery-visit" onClick={onOpen}>Visit store <ArrowUpRight size={15}/></button>;
  const moreControl=<details className="store-showcase-more"><summary aria-label={'More information about '+name} title="More store information"><Ellipsis size={17}/></summary><div className="store-showcase-more-panel"><strong>{name}</strong><div className="store-info-facts">{locationLabel}{pieceCount}</div>{categories.length>0&&<div className="store-info-categories" aria-label="All store categories">{categories.map(category=><span key={category}>{category}</span>)}</div>}<p>{bio}</p><button type="button" onClick={onOpen}>Visit store <ArrowUpRight size={14}/></button></div></details>;
  return <article className="canvas-store-card" data-store-card="showcase" data-store-view={layout}>
   <div className="store-showcase-banner">
@@ -47,6 +48,7 @@ export function CanvasStoreCard({name,description,pieces,followed,onOpen,onFollo
     {data.rating!==undefined&&<span className="store-info-rating"><Star size={13} aria-hidden="true"/><strong>{data.rating.toFixed(1)}</strong>{data.reviewCount!==undefined&&<span className="store-info-reviews">({data.reviewCount} reviews)</span>}</span>}
     {!compact&&data.followers!==undefined&&<span className="store-info-followers"><Users size={13} aria-hidden="true"/><strong>{data.followers.toLocaleString()}</strong> followers</span>}
    </div>}
+   {compact&&<div className="store-showcase-actions">{visitButton}</div>}
   </div>
   {gallery&&pieces.length>0&&<div className="store-showcase-rail" role="region" aria-label={name+' featured pieces'}>
    {pieces.map(p=><button type="button" className="store-showcase-piece" key={p.id} onClick={()=>onProduct(p.id)} title={p.name} aria-label={'View '+p.name}>
@@ -55,9 +57,6 @@ export function CanvasStoreCard({name,description,pieces,followed,onOpen,onFollo
     <strong>₾{new Intl.NumberFormat('en-GE',{maximumFractionDigits:2}).format(prices[p.id]??p.price)}</strong>
    </button>)}
   </div>}
-  <div className="store-showcase-actions">
-   <button type="button" className="store-discovery-visit" onClick={onOpen}>Visit store <ArrowUpRight size={15}/></button>
-   {!compact&&moreControl}
-  </div>
+  {!compact&&<div className="store-showcase-actions">{visitButton}{moreControl}</div>}
  </article>
 }
