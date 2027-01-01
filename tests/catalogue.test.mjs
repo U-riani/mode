@@ -83,3 +83,25 @@ test('catalogue discovery interleaves Spotlight without duplicating campaigns or
  assert.deepEqual([...shopDiscoverySlots(40,campaigns,false).keys()],[3,11,19]);
  assert.equal([...shopDiscoverySlots(40,campaigns,true).values()].filter(x=>x.kind==='spotlight').length,1);
 });
+
+import {defaultStoreLayout,isStoreLayout,resolveStoreCover,storeDescription,storeCategories,storeCoverRatios} from '../app/store-discovery.ts';
+test('store layouts have an independent Gallery default and accept only known views',()=>{
+ assert.equal(defaultStoreLayout,'gallery');
+ assert.deepEqual(storeCoverRatios,{gallery:'16:9',grid:'4:3',compact:'1:1'});
+ for(const value of ['grid','gallery','compact'])assert.equal(isStoreLayout(value),true);
+ for(const value of ['showcase','',null,undefined])assert.equal(isStoreLayout(value),false);
+});
+test('store covers fall back to the main asset and allow per-view crops and replacements',()=>{
+ const main={src:'/main.svg',crop:{x:50,y:50}};
+ const appearance={cover:main,views:{grid:{crop:{x:30,y:70}},compact:{cover:{src:'/square.svg'}}}};
+ assert.deepEqual(resolveStoreCover(appearance,'gallery'),main);
+ assert.deepEqual(resolveStoreCover(appearance,'grid'),{src:'/main.svg',crop:{x:30,y:70}});
+ assert.deepEqual(resolveStoreCover(appearance,'compact'),{src:'/square.svg',crop:undefined});
+ assert.equal(resolveStoreCover({},'grid'),undefined);
+});
+test('store discovery uses existing location and category data without fabricated metrics',()=>{
+ assert.deepEqual(storeDescription('Independent footwear / Tbilisi'),{bio:'Independent footwear',location:'Tbilisi'});
+ assert.deepEqual(storeDescription('A small studio'),{bio:'A small studio',location:undefined});
+ assert.deepEqual(storeCategories([{kind:'Shoes'},{kind:'Clothing'},{kind:'Shoes'}]),['Shoes','Clothing']);
+ assert.deepEqual(storeCategories([]),[]);
+});

@@ -6,9 +6,9 @@ import type {DiscoveryPiece} from './discovery-engine';
 import type {CatalogueItem} from './catalogue';
 import {CroppedPhoto,type AvatarCrop} from './profile-photo';
 export type ShopLayout='grid'|'gallery'|'compact';
-export function ShopLayoutControls({value,onChange}:{value:ShopLayout;onChange:(v:ShopLayout)=>void}){
+export function ShopLayoutControls({value,onChange,label='Product layout'}:{value:ShopLayout;onChange:(v:ShopLayout)=>void;label?:string}){
  const choices=[['grid','Grid',LayoutGrid],['gallery','Gallery',PanelsTopLeft],['compact','Compact',List]] as const;
- return <div className="shop-layout-controls" role="group" aria-label="Product layout">{choices.map(([id,label,Icon])=><button type="button" key={id} title={label} aria-label={label+' layout'} aria-pressed={value===id} onClick={()=>onChange(id)}><Icon size={17}/></button>)}</div>;
+ return <div className="shop-layout-controls" role="group" aria-label={label}>{choices.map(([id,label,Icon])=><button type="button" key={id} title={label} aria-label={label+' layout'} aria-pressed={value===id} onClick={()=>onChange(id)}><Icon size={17}/></button>)}</div>;
 }
 type Props={layout:ShopLayout;piece:DiscoveryPiece&CatalogueItem;price:number;saved:boolean;liked:boolean;followed:boolean;own:boolean;avatar?:string;avatarCrop?:AvatarCrop;commentCount:number;onLike:()=>void;onFollow:()=>void;onProfile:()=>void;onComments:()=>void;onMessage:()=>void;onShare:()=>void;condition:string;size?:string;onSave:()=>void;onOpen:(index:number)=>void;onStore:()=>void;onDescription:()=>void;onReport:()=>void;onHide:()=>void;onAction:()=>void};
 function ShopImage({art,label,name,first}:{art:string;label:string;name:string;first:boolean}){
