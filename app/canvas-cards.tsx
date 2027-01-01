@@ -1,7 +1,7 @@
 'use client';
 import type {ReactNode} from 'react';
 import Image from 'next/image';
-import {Heart,Store,ArrowUpRight,UserPlus,UserCheck,Ellipsis,ShieldCheck,Star} from 'lucide-react';
+import {Heart,Store,ArrowUpRight,UserPlus,UserCheck,Ellipsis,ShieldCheck,Star,MapPin,Package,Users} from 'lucide-react';
 import type {DiscoveryPiece} from './discovery-engine';
 import {resolveStoreCover,storeDescription,type StoreAppearance,type StoreCardData,type StoreLayout} from './store-discovery';
 export function CanvasHeading({eyebrow,title,children}:{eyebrow:string;title:string;children?:ReactNode}){
@@ -16,6 +16,9 @@ export function CanvasStoreCard({name,description,pieces,followed,onOpen,onFollo
  const cover=resolveStoreCover(appearance,layout),compact=layout==='compact',gallery=layout==='gallery';
  const {bio,location:descriptionLocation}=storeDescription(description),location=data.location??descriptionLocation;
  const categories=data.categories??[],count=pieces.length+' '+(pieces.length===1?'piece':'pieces');
+ const locationLabel=location&&<span className="store-info-location"><MapPin size={13} aria-hidden="true"/><span>{location}</span></span>;
+ const pieceCount=<span className="store-info-count"><Package size={12} aria-hidden="true"/><strong>{pieces.length}</strong> {pieces.length===1?'piece':'pieces'}</span>;
+ const categoryBadges=categories.length>0&&<div className="store-info-categories" aria-label="Store categories">{categories.slice(0,gallery?3:2).map(category=><span key={category}>{category}</span>)}</div>;
  const crop=cover?.crop,position=crop?Math.max(0,Math.min(100,crop.x))+'% '+Math.max(0,Math.min(100,crop.y))+'%':undefined;
  const zoom=crop?.zoom?Math.max(1,Math.min(4,crop.zoom)):1;
  const followButton=<button type="button" className="store-discovery-follow" onClick={onFollow} aria-pressed={followed} aria-label={(followed?'Unfollow ':'Follow ')+name} title={followed?'Following':'Follow store'}>{followed?<UserCheck size={17}/>:<UserPlus size={17}/>}</button>;
@@ -26,17 +29,18 @@ export function CanvasStoreCard({name,description,pieces,followed,onOpen,onFollo
    </button>
    <button type="button" className="store-showcase-identity" onClick={onOpen} aria-label={'Visit '+name+', '+count}>
     <span className="store-showcase-avatar" aria-hidden="true">{appearance.logo?<Image src={appearance.logo} alt="" fill sizes="22px"/>:initials}</span>
-    {!compact&&<span>{count}</span>}
+    {!compact&&<span className="store-banner-count"><strong>{pieces.length}</strong> {pieces.length===1?'piece':'pieces'}</span>}
    </button>
    {!compact&&followButton}
   </div>
   <div className="store-showcase-copy">
-   <div className="store-showcase-heading"><button type="button" onClick={onOpen} title={name}>{name}{data.verified&&<ShieldCheck size={14} aria-label="Verified store"/>}</button>{gallery&&location&&<span>{location}</span>}</div>
-   {(!gallery&&location||categories.length>0||compact)&&<div className="store-showcase-meta">{[...(!gallery&&location?[location]:[]),...categories.slice(0,gallery?3:2),...(compact?[count]:[])].join(' · ')}</div>}
+   <div className="store-showcase-heading"><button type="button" onClick={onOpen} title={name}><span className="store-info-name">{name}</span>{data.verified&&<ShieldCheck className="store-info-verified" size={14} aria-label="Verified store"/>}</button>{gallery&&locationLabel}</div>
+   {(!gallery&&location||compact)&&<div className="store-info-facts">{!gallery&&locationLabel}{compact&&pieceCount}</div>}
+   {categoryBadges}
    <p className="store-showcase-bio">{bio}</p>
    {(data.rating!==undefined||!compact&&data.followers!==undefined)&&<div className="store-showcase-trust">
-    {data.rating!==undefined&&<span><Star size={12} aria-hidden="true"/> {data.rating.toFixed(1)}{data.reviewCount!==undefined?' ('+data.reviewCount+')':''}</span>}
-    {!compact&&data.followers!==undefined&&<span>{data.followers.toLocaleString()} followers</span>}
+    {data.rating!==undefined&&<span className="store-info-rating"><Star size={13} aria-hidden="true"/><strong>{data.rating.toFixed(1)}</strong>{data.reviewCount!==undefined&&<span className="store-info-reviews">({data.reviewCount} reviews)</span>}</span>}
+    {!compact&&data.followers!==undefined&&<span className="store-info-followers"><Users size={13} aria-hidden="true"/><strong>{data.followers.toLocaleString()}</strong> followers</span>}
    </div>}
   </div>
   {gallery&&pieces.length>0&&<div className="store-showcase-rail" role="region" aria-label={name+' featured pieces'}>
@@ -49,7 +53,7 @@ export function CanvasStoreCard({name,description,pieces,followed,onOpen,onFollo
   <div className="store-showcase-actions">
    {compact&&followButton}
    <button type="button" className="store-discovery-visit" onClick={onOpen}>Visit store <ArrowUpRight size={15}/></button>
-   <details className="store-showcase-more"><summary aria-label={'More information about '+name} title="More store information"><Ellipsis size={17}/></summary><div className="store-showcase-more-panel"><strong>{name}</strong><p>{bio}</p><small>{[location,...categories,count].filter(Boolean).join(' · ')}</small><button type="button" onClick={onOpen}>Visit store <ArrowUpRight size={14}/></button></div></details>
+   <details className="store-showcase-more"><summary aria-label={'More information about '+name} title="More store information"><Ellipsis size={17}/></summary><div className="store-showcase-more-panel"><strong>{name}</strong><div className="store-info-facts">{locationLabel}{pieceCount}</div>{categories.length>0&&<div className="store-info-categories" aria-label="All store categories">{categories.map(category=><span key={category}>{category}</span>)}</div>}<p>{bio}</p><button type="button" onClick={onOpen}>Visit store <ArrowUpRight size={14}/></button></div></details>
   </div>
  </article>
 }
