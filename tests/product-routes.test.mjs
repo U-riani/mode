@@ -37,7 +37,7 @@ test('legacy and zero-padded product URLs redirect to a single stable path',asyn
  }
 });
 test('unknown and malformed IDs render an unavailable product destination',async()=>{
- for(const path of ['/products/999999999','/products/abc','/products/0']){
+ for(const path of ['/products/999999999','/products/abc','/products/0','/products/unavailable','/?product=abc']){
   const res=await fetch(origin+path);
   assert.equal(res.status,404,path);
   const html=await res.text();
