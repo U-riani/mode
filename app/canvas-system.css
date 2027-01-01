@@ -1068,13 +1068,19 @@
 .site .canvas-store-grid[data-store-layout=compact] .store-showcase-copy .store-showcase-bio{
  font-size:11px;line-height:14px;height:14px;min-height:14px;margin:0
 }
+/* Use the available vertical space above the CTA instead of scrolling
+   category badges horizontally. Keep rating first in the natural flow. */
 .site .canvas-store-grid[data-store-layout=compact] .store-compact-badges{
- flex-wrap:nowrap;gap:3px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;
- align-items:center;height:17px;min-height:17px;max-width:100%
+ flex-wrap:wrap;gap:3px 4px;overflow:visible;
+ align-items:center;align-content:flex-end;justify-content:flex-start;
+ height:auto;min-height:17px;max-width:100%
 }
-.site .canvas-store-grid[data-store-layout=compact] .store-compact-badges::-webkit-scrollbar{display:none}
 .site .canvas-store-grid[data-store-layout=compact] .store-compact-badges>span{
- flex:none;white-space:nowrap;line-height:12px;padding:1px 5px
+ flex:0 1 auto;max-width:100%;white-space:normal;overflow-wrap:anywhere;
+ box-sizing:border-box;line-height:12px;padding:1px 5px
+}
+.site .canvas-store-grid[data-store-layout=compact] .store-compact-badges>.store-compact-rating{
+ flex:none;white-space:nowrap
 }
 .site .canvas-store-grid[data-store-layout=compact] .store-compact-badges .store-compact-rating{
  display:inline-flex;align-items:center;gap:3px;font-weight:700;
