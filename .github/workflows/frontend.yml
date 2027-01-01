@@ -19,3 +19,4 @@ jobs:
       - run: npm run build
       - run: npm run typecheck
       - run: node --experimental-strip-types --test tests/catalogue.test.mjs
+      - run: node --test tests/product-routes.test.mjs
