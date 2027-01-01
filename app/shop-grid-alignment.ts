@@ -30,7 +30,7 @@ function connectGrid(grid:HTMLDivElement){
     const preview=card.querySelector<HTMLElement>('.shop-gallery-description-preview');
     const description=card.querySelector<HTMLElement>('.shop-gallery-description');
     const toggle=card.querySelector<HTMLElement>('.shop-gallery-description-toggle');
-    const expansion=body&&preview&&description?Math.max(0,description.offsetHeight-Math.max(preview.offsetHeight,toggle?.offsetHeight||0)):0;
+    const expansion=body&&preview&&description?.dataset.expanded==='true'?Math.max(0,description.offsetHeight-Math.max(preview.offsetHeight,toggle?.offsetHeight||0)):0;
     const chrome=['.shop-seller-header','.shop-social-actions','.shop-card-copy'].reduce((sum,selector)=>sum+(card.querySelector<HTMLElement>(selector)?.offsetHeight||0),0)-expansion;
     const style=getComputedStyle(card),px=(value:string)=>parseFloat(value)||0;
     const frame=px(style.paddingTop)+px(style.paddingBottom)+px(style.borderTopWidth)+px(style.borderBottomWidth);

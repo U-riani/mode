@@ -1164,8 +1164,17 @@
 
 /* Gallery B — seller above the image, store on the image, and a compact
    price + purchase footer. Scoped to Gallery product cards only. */
+.site .shop-product-grid[data-shop-layout=gallery]{
+ align-items:start;grid-auto-rows:auto;row-gap:12px
+}
+.site .shop-product-grid[data-shop-layout=gallery] .canvas-catalog-item{
+ align-self:start;align-items:flex-start
+}
 .site .shop-product-grid[data-shop-layout=gallery] .shop-card{
  --shop-gallery-inset:6px;
+ /* Reserve the stable browsing header rather than the expanded shortcuts.
+    This keeps the image generous even when the menu is hidden. */
+ --shop-gallery-nav-reserve:112px;
  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto;
  align-content:start;gap:3px;padding:5px;box-sizing:border-box;
  border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)
@@ -1270,8 +1279,8 @@
  width:20px;height:20px;flex:none
 }
 .site .shop-product-grid[data-shop-layout=gallery] .shop-gallery-copy{
- grid-column:1;grid-row:4;display:grid;grid-auto-rows:auto;
- align-content:start;gap:4px;min-width:0;padding:5px 3px 2px;
+ grid-column:1;grid-row:4;display:grid;grid-template-rows:none;grid-auto-rows:auto;
+ align-content:start;gap:4px;min-width:0;min-height:0;padding:5px 3px 2px;
  border-top:1px solid var(--line)
 }
 .site .shop-product-grid[data-shop-layout=gallery] .shop-gallery-commerce{
@@ -1279,7 +1288,7 @@
  align-items:center;gap:8px;min-width:0;border-top:1px solid var(--line);padding-top:5px
 }
 .site .shop-product-grid[data-shop-layout=gallery] .shop-gallery-copy .shop-card-title{
- font-size:clamp(15px,4.2vw,18px);font-weight:650;line-height:1.25;
+ font-size:clamp(15px,4vw,17px);font-weight:650;line-height:1.25;
  height:auto;min-height:0;padding:0;margin:0;text-align:left;justify-content:flex-start
 }
 .site .shop-product-grid[data-shop-layout=gallery] .shop-gallery-copy .shop-grid-stickers{
