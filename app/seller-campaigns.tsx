@@ -4,6 +4,8 @@ import Image from 'next/image';
 import {ArrowUpRight,Plus,Zap,SlidersHorizontal,LayoutGrid,Store,Users,Image as ImageIcon,Bookmark,ShoppingBag,UserPlus,UserCheck} from 'lucide-react';
 import {useProfileEditorClose,type ProfileEditorHandle} from './profile-editor-close';
 import type {DiscoveryPiece} from './discovery-engine';
+import type {AuctionSchedule} from './auction-timing';
+import {AuctionAction} from './auction-action';
 import type {HomeMode} from './mixed-home';
 
 export type Placement=HomeMode|'Collections';
@@ -30,7 +32,7 @@ export function campaignSlots<T>(items:T[],campaigns:SellerCampaign[],first=4,in
  for(let i=first-1;i<items.length-1&&next<campaigns.length;i+=interval)slots.set(i,campaigns[next++]);
  return slots;
 }
-type ShopCampaignActions={prices:Record<number,number>;saved:number[];cart:number[];following:string[];onSave:(id:number)=>void;onQuickAction:(id:number)=>void;onFollowStore:(name:string)=>void};
+type ShopCampaignActions={auctionSchedules:Record<number,AuctionSchedule>;now:number;prices:Record<number,number>;saved:number[];cart:number[];following:string[];onSave:(id:number)=>void;onQuickAction:(id:number)=>void;onFollowStore:(name:string)=>void};
 export function CampaignCard({campaign:c,products,onProduct,onStore,onCollection,format,preview=false,showAll=false,shopActions}:{campaign:SellerCampaign;products:DiscoveryPiece[];onProduct?:(id:number)=>void;onStore?:(name:string)=>void;onCollection?:(campaign:SellerCampaign)=>void;format?:CampaignFormat;preview?:boolean;showAll?:boolean;shopActions?:ShopCampaignActions}){
  const f=format||c.format,items=c.items.map(id=>products.find(p=>p.id===id)).filter((p):p is DiscoveryPiece=>!!p),cover=items[0]||products.find(p=>p.store===c.store);
  const shopping=!!shopActions&&!preview,collection=f==='Collection'||f==='Collaboration';
@@ -50,7 +52,7 @@ export function CampaignCard({campaign:c,products,onProduct,onStore,onCollection
    <div className="campaign-product-picture"><button type="button" className="campaign-product-image" onClick={()=>onProduct?.(p.id)} aria-label={'View '+p.name}><Image src={'/art/'+p.art+'.svg'} alt={p.name+' illustration'} fill sizes="(max-width:719px) 43vw, 180px"/></button><button type="button" className="campaign-product-save" aria-label={(saved?'Unsave ':'Save ')+p.name} aria-pressed={saved} onClick={()=>shopActions.onSave(p.id)}><Bookmark size={16} fill={saved?'currentColor':'none'}/></button></div>
    <button type="button" className="campaign-product-name" onClick={()=>onProduct?.(p.id)} title={p.name}>{p.name}</button>
    <strong className="campaign-product-price">{priceLabel(p)}</strong>
-   <button type="button" className="campaign-product-action" data-fixed={fixed} disabled={inBag} onClick={()=>shopActions.onQuickAction(p.id)}>{fixed&&<ShoppingBag size={14}/>}<span>{inBag?'In bag':p.method==='Auction'?'Place demo bid':p.method==='Offer'?'Make an offer':'Add to bag'}</span></button>
+   {p.method==='Auction'?<AuctionAction className="campaign-product-action" schedule={shopActions.auctionSchedules[p.id]} now={shopActions.now} onClick={()=>shopActions.onQuickAction(p.id)}/>:<button type="button" className="campaign-product-action" data-fixed={fixed} disabled={inBag} onClick={()=>shopActions.onQuickAction(p.id)}>{fixed&&<ShoppingBag size={14}/>}<span>{inBag?'In bag':p.method==='Offer'?'Make an offer':'Add to bag'}</span></button>}
   </article>})}</div>:<div className="seller-campaign-items">{(showAll?items:items.slice(0,3)).map(p=><button key={p.id} disabled={preview} onClick={()=>onProduct?.(p.id)}><span><Image src={'/art/'+p.art+'.svg'} alt={p.name+' illustration'} fill sizes="160px"/></span><strong>{p.name}</strong><small>₾{p.price} · Listed price</small></button>)}</div>)}
  <button className="seller-campaign-cta" disabled={preview} onClick={()=>f==='Compact'&&items.length===1?onProduct?.(items[0].id):(f==='Collection'||f==='Collaboration')&&onCollection?onCollection(c):onStore?.(c.store)}>{showAll?'Visit store':f==='Collaboration'?'Explore the pieces':f==='Collection'?'Explore collection':f==='Compact'&&items.length===1?'View piece':'Visit store'} <ArrowUpRight size={16}/></button>
  </article>

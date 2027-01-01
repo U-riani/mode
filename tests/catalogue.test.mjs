@@ -113,3 +113,32 @@ test('fictional store ratings are stable, varied, and restricted to known demo s
  assert.equal(demoStoreRatings['VOID Studio'],4.9);
  assert.equal(demoStoreRatings['Unknown store'],undefined);
 });
+
+import {auctionState,auctionCountdown,canBid,demoAuctionSchedules} from '../app/auction-timing.ts';
+test('auction timing transitions at the scheduled start and end, never on card open',()=>{
+ const schedule={startsAt:100000,endsAt:1000000};
+ assert.deepEqual(auctionState(undefined,1),{phase:'loading',seconds:0});
+ assert.deepEqual(auctionState(schedule,99001),{phase:'upcoming',seconds:1});
+ assert.equal(auctionState(schedule,100000).phase,'live');
+ assert.equal(auctionState(schedule,400000).phase,'ending');
+ assert.deepEqual(auctionState(schedule,1000000),{phase:'ended',seconds:0});
+ assert.equal(canBid(schedule,99999),false);
+ assert.equal(canBid(schedule,100000),true);
+ assert.equal(canBid(schedule,999999),true);
+ assert.equal(canBid(schedule,1000000),false);
+});
+test('auction countdown uses compact days, hours and minute-second formats',()=>{
+ assert.equal(auctionCountdown(223200),'2d 14h');
+ assert.equal(auctionCountdown(16320),'4h 32m');
+ assert.equal(auctionCountdown(504),'08:24');
+ assert.equal(auctionCountdown(0),'00:00');
+});
+test('demo auctions receive independent stable schedules with all lifecycle states',()=>{
+ const products=Array.from({length:9},(_,id)=>({id,method:id===8?'Fixed':'Auction'})),now=1000000000;
+ const schedules=demoAuctionSchedules(products,now);
+ assert.equal(Object.keys(schedules).length,8);
+ assert.deepEqual(schedules,demoAuctionSchedules(products,now));
+ assert.equal(schedules[8],undefined);
+ assert.equal(new Set(Object.values(schedules).map(s=>s.endsAt)).size,8);
+ assert.deepEqual(new Set(Object.values(schedules).map(s=>auctionState(s,now).phase)),new Set(['live','upcoming','ending','ended']));
+});

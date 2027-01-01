@@ -1,8 +1,10 @@
 'use client';
 import {useState,useRef,useEffect,useLayoutEffect,type PointerEvent} from 'react';
 import Image from 'next/image';
-import {Heart,ChevronLeft,ChevronRight,ChevronUp,Ellipsis,LayoutGrid,PanelsTopLeft,List,Flag,EyeOff,ArrowUpRight,Bookmark,MessageCircle,Send,Share2,UserPlus,UserCheck,UserRound} from 'lucide-react';
+import {Heart,ChevronLeft,ChevronRight,ChevronUp,Ellipsis,LayoutGrid,PanelsTopLeft,List,Flag,EyeOff,ArrowUpRight,Bookmark,MessageCircle,Send,Share2,UserPlus,UserCheck,UserRound,ShoppingBag,Handshake} from 'lucide-react';
 import type {DiscoveryPiece} from './discovery-engine';
+import type {AuctionSchedule} from './auction-timing';
+import {AuctionAction} from './auction-action';
 import type {CatalogueItem} from './catalogue';
 import {CroppedPhoto,type AvatarCrop} from './profile-photo';
 export type ShopLayout='grid'|'gallery'|'compact';
@@ -10,7 +12,7 @@ export function ShopLayoutControls({value,onChange,label='Product layout'}:{valu
  const choices=[['grid','Grid',LayoutGrid],['gallery','Gallery',PanelsTopLeft],['compact','Compact',List]] as const;
  return <div className="shop-layout-controls" role="group" aria-label={label}>{choices.map(([id,label,Icon])=><button type="button" key={id} title={label} aria-label={label+' layout'} aria-pressed={value===id} onClick={()=>onChange(id)}><Icon size={17}/></button>)}</div>;
 }
-type Props={layout:ShopLayout;piece:DiscoveryPiece&CatalogueItem;price:number;saved:boolean;liked:boolean;followed:boolean;own:boolean;avatar?:string;avatarCrop?:AvatarCrop;commentCount:number;onLike:()=>void;onFollow:()=>void;onProfile:()=>void;onComments:()=>void;onMessage:()=>void;onShare:()=>void;condition:string;size?:string;onSave:()=>void;onOpen:(index:number)=>void;onStore:()=>void;onDescription:()=>void;onReport:()=>void;onHide:()=>void;onAction:()=>void};
+type Props={auctionSchedule?:AuctionSchedule;now:number;layout:ShopLayout;piece:DiscoveryPiece&CatalogueItem;price:number;saved:boolean;liked:boolean;followed:boolean;own:boolean;avatar?:string;avatarCrop?:AvatarCrop;commentCount:number;onLike:()=>void;onFollow:()=>void;onProfile:()=>void;onComments:()=>void;onMessage:()=>void;onShare:()=>void;condition:string;size?:string;onSave:()=>void;onOpen:(index:number)=>void;onStore:()=>void;onDescription:()=>void;onReport:()=>void;onHide:()=>void;onAction:()=>void};
 function ShopImage({art,label,name,first}:{art:string;label:string;name:string;first:boolean}){
  const [status,setStatus]=useState<'loading'|'loaded'|'error'>('loading');
  return <span className="shop-image" data-image-status={status}><span className="shop-image-placeholder" aria-hidden="true">mode.</span><Image src={'/art/'+art+'.svg'} alt={name+' — '+label} fill sizes="(max-width:720px) 96vw, (max-width:1200px) 46vw, 360px" loading={first?'lazy':'lazy'} onLoad={()=>setStatus('loaded')} onError={()=>setStatus('error')}/>{status==='error'&&<span className="shop-image-error">Image unavailable</span>}</span>;
@@ -35,7 +37,7 @@ function GridStoreName({name,onStore}:{name:string;onStore:()=>void}){
   {(overflow||expanded)&&<button type="button" className="shop-grid-store-toggle" aria-expanded={expanded} aria-label={(expanded?'Collapse':'Show full')+' store name: '+name} onClick={()=>setExpanded(v=>!v)}>{expanded?<ChevronUp size={16} aria-hidden="true"/>:<Ellipsis size={17} aria-hidden="true"/>}</button>}
  </div>;
 }
-export function ShopProductCard({layout,piece,price,saved,liked,followed,own,avatar,avatarCrop,commentCount,condition,size,onLike,onFollow,onProfile,onComments,onMessage,onShare,onSave,onOpen,onStore,onDescription,onReport,onHide,onAction}:Props){
+export function ShopProductCard({auctionSchedule,now,layout,piece,price,saved,liked,followed,own,avatar,avatarCrop,commentCount,condition,size,onLike,onFollow,onProfile,onComments,onMessage,onShare,onSave,onOpen,onStore,onDescription,onReport,onHide,onAction}:Props){
  const media=piece.media?.length?piece.media:[{art:piece.art,label:'Product illustration'}];
  const [index,setIndex]=useState(0),[menuOpen,setMenuOpen]=useState(false),[savePulse,setSavePulse]=useState(0),[likePulse,setLikePulse]=useState(0),[avatarFailed,setAvatarFailed]=useState(false);
  useEffect(()=>setAvatarFailed(false),[avatar]);
@@ -85,7 +87,7 @@ export function ShopProductCard({layout,piece,price,saved,liked,followed,own,ava
    <button type="button" className="shop-card-title" onClick={()=>onOpen(active)} title={piece.name}><span data-shop-natural="title">{piece.name}</span></button>
    <div className="shop-grid-price-slot"><div className="shop-grid-price-content" data-shop-natural="price"><strong>₾{new Intl.NumberFormat('en-GE',{maximumFractionDigits:2}).format(price)}</strong><div className="shop-grid-stickers" aria-label="Product attributes">{[size,condition].filter(Boolean).map((value,i)=><span key={i} className="shop-meta-sticker">{value}</span>)}</div></div></div>
    <div className="shop-grid-description-slot">{layout==='gallery'&&description?.trim()&&<div className="shop-card-description" data-shop-natural="description"><p>{description}</p><button type="button" onClick={onDescription} aria-label={'Read full description of '+piece.name}>… more</button></div>}</div>
-   <button type="button" className="shop-card-action" onClick={onAction}>{auction?'Place demo bid':offer?'Make an offer':'Add to bag'}<ArrowUpRight size={14}/></button>
+   {auction?<AuctionAction schedule={auctionSchedule} now={now} onClick={onAction}/>:<button type="button" className="shop-card-action" onClick={onAction}><span className="shop-method-action-label">{offer?<Handshake size={14}/>:<ShoppingBag size={14}/>}<span>{offer?'Make an offer':'Add to bag'}</span></span><ArrowUpRight size={14}/></button>}
   </div>;
  // Keyed sections preserve media and menu instances when the reading order changes.
  const sections=layout==='grid'?[seller,mediaSection,actions,copy]:layout==='compact'?[mediaSection,seller,copy,actions]:[seller,mediaSection,actions,copy];

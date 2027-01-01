@@ -1100,3 +1100,57 @@
  .site .canvas-store-grid[data-store-layout=compact] .store-showcase-copy{gap:1px}
  .site .canvas-store-grid[data-store-layout=compact] .store-showcase-actions .store-discovery-visit{height:28px;min-height:28px}
 }
+
+/* Auction clocks live inside the existing commerce action, never in a new
+   product-card row. Both auction status and countdown use the shared clock. */
+.site .shop-method-action-label,.site .auction-action-label{
+ display:inline-flex;align-items:center;gap:3px;min-width:0;white-space:nowrap
+}
+.site .shop-method-action-label svg,.site .auction-action-label svg{flex:none}
+.site button.auction-card-action{
+ display:flex;align-items:center;justify-content:space-between;gap:3px;
+ min-width:0;white-space:nowrap;font-variant-numeric:tabular-nums
+}
+.site .auction-card-action[data-auction-phase=live],
+.site .auction-card-action[data-auction-phase=ending]{
+ background:var(--accent);color:var(--on);border-color:var(--accent)
+}
+.site .auction-card-action[data-auction-phase=upcoming],
+.site .auction-card-action[data-auction-phase=ended],
+.site .auction-card-action[data-auction-phase=loading]{
+ background:var(--panel);color:var(--ink);border-color:var(--line)
+}
+.site .auction-action-time{
+ display:inline-flex;align-items:center;justify-content:center;flex:none;gap:2px;
+ padding:3px 4px;border-radius:4px;background:var(--ink);color:var(--panel);
+ font-size:10px;line-height:1.1;font-weight:700;white-space:nowrap;
+ font-variant-numeric:tabular-nums
+}
+.site .auction-action-time svg{flex:none}
+.site .auction-card-action[data-auction-phase=upcoming] .auction-action-time{
+ background:var(--bg);color:var(--ink);border:1px solid var(--line)
+}
+.site .auction-card-action[data-auction-phase=ending] .auction-action-time{
+ background:#b91c1c;color:#fff
+}
+.site .room-clock[data-auction-phase=ending]{color:#b91c1c}
+.site .shop-product-grid[data-shop-layout=grid] .shop-grid-copy .auction-card-action{
+ height:40px;min-height:40px;padding-inline:4px;font-size:11px;gap:2px
+}
+.site .shop-product-grid[data-shop-layout=compact] .shop-grid-copy .auction-card-action{
+ height:36px;min-height:36px;padding-inline:5px;font-size:11px;gap:2px
+}
+.site .shop-card-action .auction-action-label svg{width:12px;height:12px}
+.site .shop-card-action .auction-action-time svg{width:10px;height:10px}
+.site .shop-card-action .auction-action-label>span{overflow:hidden;text-overflow:ellipsis}
+.site .campaign-product-action.auction-card-action{height:36px;min-height:36px;padding-inline:4px;gap:2px;font-size:10px}
+@container(max-width:155px){
+ .site .shop-card-action .auction-action-time{padding:3px 3px;font-size:9px;gap:1px}
+ .site .shop-card-action .auction-action-label{gap:2px}
+ .site .shop-card-action .auction-action-label svg{width:10px;height:10px}
+ .site .shop-card-action .auction-action-time svg{display:none}
+}
+@media(max-width:360px){
+ .site .shop-product-grid[data-shop-layout=grid] .shop-card-action .auction-action-label{font-size:10px}
+ .site .campaign-product-action.auction-card-action .auction-action-time svg{display:none}
+}
