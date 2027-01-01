@@ -1,6 +1,6 @@
 'use client';
 import {useCallback,useRef} from 'react';
-import {shopRowHeights,galleryMediaBudget} from './shop-grid-rows';
+import {shopRowHeights} from './shop-grid-rows';
 
 const fields=['title','price','description'] as const;
 function connectGrid(grid:HTMLDivElement){
@@ -8,7 +8,6 @@ function connectGrid(grid:HTMLDivElement){
  const observed=new Set<Element>();
  const cards=()=>Array.from(grid.children).filter((el):el is HTMLElement=>el instanceof HTMLElement&&el.classList.contains('canvas-catalog-item'));
  const site=grid.closest('.site');
- const nav=()=>site?.querySelector<HTMLElement>('.canvas-navigation')||null;
  const dock=()=>site?.querySelector<HTMLElement>('.bottom')||null;
  const filter=()=>site?.querySelector<HTMLElement>('.floating-filters')||null;
  const setVar=(el:HTMLElement,key:string,value:number)=>{
@@ -17,21 +16,19 @@ function connectGrid(grid:HTMLDivElement){
  const measure=()=>{
   frame=null;if(disposed||!grid.clientWidth)return;
   if(grid.dataset.shopLayout==='gallery'){
-   const n=nav(),d=dock(),f=filter();
-   const sticky=n&&['sticky','fixed'].includes(getComputedStyle(n).position);
-   const branch=n?.querySelector<HTMLElement>('.wn-branch');
-   const top=sticky&&n?n.offsetHeight+Math.max(0,branch?.offsetHeight||0):0;
+   const d=dock(),f=filter();
    const fixedDock=d&&getComputedStyle(d).position==='fixed'&&site?.getAttribute('data-dock')==='bottom';
    const bottom=(fixedDock&&d?d.offsetHeight:0)+(f&&getComputedStyle(f).position==='fixed'?f.offsetHeight+10:0);
-   const viewport=window.visualViewport?.height||window.innerHeight;
-   // Measure non-media content only; changing image height cannot change this budget.
+   // CSS uses a stable small viewport and a fixed navigation allowance.
+   // Only measure actual card chrome and bottom controls, not the animated
+   // navigation or the browser toolbar. Scrolling cannot resize the photo.
    for(const item of cards()){
     const card=item.querySelector<HTMLElement>('.shop-card');if(!card)continue;
     // Seller identity now overlays the photo and consumes no separate row.
     const chrome=['.shop-social-actions','.shop-card-copy'].reduce((sum,selector)=>sum+(card.querySelector<HTMLElement>(selector)?.offsetHeight||0),0);
     const style=getComputedStyle(card),px=(value:string)=>parseFloat(value)||0;
     const frame=px(style.paddingTop)+px(style.paddingBottom)+px(style.borderTopWidth)+px(style.borderBottomWidth);
-    setVar(card,'--shop-gallery-media-limit',galleryMediaBudget(viewport,top,bottom,chrome+frame+px(style.rowGap)*2));
+    setVar(card,'--shop-gallery-chrome',bottom+chrome+frame+px(style.rowGap)*2+16);
    }
    return;
   }
@@ -55,7 +52,7 @@ function connectGrid(grid:HTMLDivElement){
  const resize=typeof ResizeObserver==='undefined'?null:new ResizeObserver(schedule);
  const sync=()=>{
   const current=new Set<Element>([grid,...grid.querySelectorAll('[data-shop-natural],.shop-card-copy,.shop-seller-header,.shop-social-actions')]);
-  for(const el of [nav(),dock(),filter()])if(el)current.add(el);
+  for(const el of [dock(),filter()])if(el)current.add(el);
   for(const el of observed)if(!current.has(el)){resize?.unobserve(el);observed.delete(el)}
   for(const el of current)if(!observed.has(el)){resize?.observe(el);observed.add(el)}
   schedule();
@@ -63,10 +60,9 @@ function connectGrid(grid:HTMLDivElement){
  const mutation=new MutationObserver(sync);
  mutation.observe(grid,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['data-shop-layout']});
  window.addEventListener('resize',schedule);
- window.visualViewport?.addEventListener('resize',schedule);
  sync();
  if(frame!==null)cancelAnimationFrame(frame);measure();
- return ()=>{disposed=true;mutation.disconnect();resize?.disconnect();window.removeEventListener('resize',schedule);window.visualViewport?.removeEventListener('resize',schedule);if(frame!==null)cancelAnimationFrame(frame)};
+ return ()=>{disposed=true;mutation.disconnect();resize?.disconnect();window.removeEventListener('resize',schedule);if(frame!==null)cancelAnimationFrame(frame)};
 }
 /** Callback ref also handles grids remounted by store/section navigation. */
 export function useShopGridAlignment(){

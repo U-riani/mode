@@ -437,7 +437,7 @@
  border-top:1px solid var(--line);padding:4px 2px 0
 }
 .site .shop-product-grid[data-shop-layout=gallery] .shop-media-rail{
- width:100%;aspect-ratio:4/5;max-height:var(--shop-gallery-media-limit,max(120px,calc(100dvh - 310px)))
+ width:100%;aspect-ratio:4/5
 }
 .site .shop-product-grid[data-shop-layout=gallery] .shop-social-actions,
 .site .shop-product-grid[data-shop-layout=gallery] .shop-social-actions > .shop-card-menu,
@@ -1180,7 +1180,10 @@
 }
 .site .shop-product-grid[data-shop-layout=gallery] .shop-media-rail{
  width:100%;aspect-ratio:4/5;
- max-height:var(--shop-gallery-media-limit,max(120px,calc(100dvh - 260px)));
+ /* Reserve a constant menu allowance regardless of expanded/collapsed/
+    hidden state. svh also stays fixed when mobile browser bars hide. */
+ max-height:max(120px,calc(100vh - var(--shop-gallery-nav-reserve,172px) - var(--shop-gallery-chrome,180px)));
+ max-height:max(120px,calc(100svh - var(--shop-gallery-nav-reserve,172px) - var(--shop-gallery-chrome,180px)));
  border-radius:inherit
 }
 .site .shop-product-grid[data-shop-layout=gallery] .shop-image img{object-fit:contain}
