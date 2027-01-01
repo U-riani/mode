@@ -27,9 +27,11 @@ function connectGrid(grid:HTMLDivElement){
    // Measure non-media content only; changing image height cannot change this budget.
    for(const item of cards()){
     const card=item.querySelector<HTMLElement>('.shop-card');if(!card)continue;
-    const chrome=['.shop-seller-header','.shop-social-actions','.shop-card-copy'].reduce((sum,selector)=>sum+(card.querySelector<HTMLElement>(selector)?.offsetHeight||0),0);
-    const gap=parseFloat(getComputedStyle(card).rowGap)||0;
-    setVar(card,'--shop-gallery-media-limit',galleryMediaBudget(viewport,top,bottom,chrome+gap*3));
+    // Seller identity now overlays the photo and consumes no separate row.
+    const chrome=['.shop-social-actions','.shop-card-copy'].reduce((sum,selector)=>sum+(card.querySelector<HTMLElement>(selector)?.offsetHeight||0),0);
+    const style=getComputedStyle(card),px=(value:string)=>parseFloat(value)||0;
+    const frame=px(style.paddingTop)+px(style.paddingBottom)+px(style.borderTopWidth)+px(style.borderBottomWidth);
+    setVar(card,'--shop-gallery-media-limit',galleryMediaBudget(viewport,top,bottom,chrome+frame+px(style.rowGap)*2));
    }
    return;
   }

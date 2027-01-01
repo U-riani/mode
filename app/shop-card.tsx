@@ -3,7 +3,7 @@ import {useState,useRef,useEffect,useLayoutEffect,type PointerEvent} from 'react
 import Image from 'next/image';
 import {Heart,ChevronLeft,ChevronRight,ChevronUp,Ellipsis,LayoutGrid,PanelsTopLeft,List,Flag,EyeOff,ArrowUpRight,Bookmark,MessageCircle,Send,Share2,UserPlus,UserCheck,UserRound,ShoppingBag,Handshake} from 'lucide-react';
 import type {DiscoveryPiece} from './discovery-engine';
-import type {AuctionSchedule} from './auction-timing';
+import {auctionState,type AuctionSchedule} from './auction-timing';
 import {AuctionAction} from './auction-action';
 import type {CatalogueItem} from './catalogue';
 import {CroppedPhoto,type AvatarCrop} from './profile-photo';
@@ -53,6 +53,9 @@ export function ShopProductCard({auctionSchedule,now,layout,piece,price,saved,li
  const track=(e:PointerEvent)=>{const start=pointer.current;if(start&&Math.abs(e.clientX-start.x)>12)swiped.current=true};
  const finish=()=>{pointer.current=null};
  const auction=piece.method==='Auction',offer=piece.method==='Offer';
+ const gallery=layout==='gallery',auctionPhase=auction?auctionState(auctionSchedule,now).phase:undefined;
+ const priceLabel=auction?(auctionPhase==='upcoming'?'Starting price':auctionPhase==='ended'?'Final price':'Current bid'):offer?'Asking price':'';
+ const formattedPrice='₾'+new Intl.NumberFormat('en-GE',{maximumFractionDigits:2}).format(price);
  const description=piece.description;
  const action=(fn:()=>void)=>{if(menu.current)menu.current.open=false;fn()};
  useEffect(()=>{
@@ -67,13 +70,13 @@ export function ShopProductCard({auctionSchedule,now,layout,piece,price,saved,li
    {!own&&<button type="button" className="shop-seller-follow" aria-label={(followed?'Unfollow ':'Follow ')+'@'+piece.seller} aria-pressed={followed} title={followed?'Following':'Follow'} onClick={onFollow}><span className="shop-follow-mark">{followed?<UserCheck size={17}/>:<UserPlus size={17}/>}</span></button>}
   </div>;
  const imageContent=<>
-   <div ref={rail} className="shop-media-rail" aria-label={piece.name+' images'} onKeyDown={e=>{if(layout==='grid'&&(e.key==='ArrowLeft'||e.key==='ArrowRight')&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();const next=Math.max(0,Math.min(media.length-1,active+(e.key==='ArrowRight'?1:-1)));move(next);rail.current?.querySelectorAll<HTMLButtonElement>('.shop-media-slide')[next]?.focus({preventScroll:true})}}} onScroll={e=>{const el=e.currentTarget;if(el.clientWidth)setIndex(Math.round(el.scrollLeft/el.clientWidth))}} onPointerDown={begin} onPointerMove={track} onPointerUp={finish} onPointerCancel={()=>{swiped.current=true;finish()}}>
+   <div ref={rail} className="shop-media-rail" aria-label={piece.name+' images'} onKeyDown={e=>{if(layout!=='compact'&&(e.key==='ArrowLeft'||e.key==='ArrowRight')&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();const next=Math.max(0,Math.min(media.length-1,active+(e.key==='ArrowRight'?1:-1)));move(next);rail.current?.querySelectorAll<HTMLButtonElement>('.shop-media-slide')[next]?.focus({preventScroll:true})}}} onScroll={e=>{const el=e.currentTarget;if(el.clientWidth)setIndex(Math.round(el.scrollLeft/el.clientWidth))}} onPointerDown={begin} onPointerMove={track} onPointerUp={finish} onPointerCancel={()=>{swiped.current=true;finish()}}>
     {media.map((item,i)=><button type="button" className="shop-media-slide" key={item.art} aria-label={'Open '+piece.name+', '+item.label} onClick={e=>{if(!swiped.current||e.detail===0)onOpen(i);swiped.current=false}}><ShopImage {...item} name={piece.name} first={i===0}/></button>)}
    </div>
-   {media.length>1&&<><button type="button" className="shop-image-prev" disabled={active===0} aria-label="Previous product image" onClick={()=>move(active-1)}><ChevronLeft size={17}/></button><button type="button" className="shop-image-next" disabled={active===media.length-1} aria-label="Next product image" onClick={()=>move(active+1)}><ChevronRight size={17}/></button>{layout==='grid'?<><div className="shop-image-bars" aria-hidden="true">{media.map((item,i)=><i key={item.art} data-current={active===i}/>)}</div><span className="shop-image-count" role="img" aria-label={'Product image '+(active+1)+' of '+media.length}>{active+1}/{media.length}</span></>:<div className="shop-image-dots" role="group" aria-label="Select product image">{media.map((item,i)=><button type="button" key={item.art} aria-label={item.label+' '+(i+1)+' of '+media.length} aria-current={active===i} onClick={()=>move(i)}><i/></button>)}</div>}</>}
+   {media.length>1&&<><button type="button" className="shop-image-prev" disabled={active===0} aria-label="Previous product image" onClick={()=>move(active-1)}><ChevronLeft size={17}/></button><button type="button" className="shop-image-next" disabled={active===media.length-1} aria-label="Next product image" onClick={()=>move(active+1)}><ChevronRight size={17}/></button>{layout!=='compact'?<><div className="shop-image-bars" aria-hidden="true">{media.map((item,i)=><i key={item.art} data-current={active===i}/>)}</div><span className="shop-image-count" role="img" aria-label={'Product image '+(active+1)+' of '+media.length}>{active+1}/{media.length}</span></>:<div className="shop-image-dots" role="group" aria-label="Select product image">{media.map((item,i)=><button type="button" key={item.art} aria-label={item.label+' '+(i+1)+' of '+media.length} aria-current={active===i} onClick={()=>move(i)}><i/></button>)}</div>}</>}
   </>;
  const mediaSection=<div key="media" className="shop-card-media">
-   {layout==='grid'?<><div className="shop-grid-image-frame">{imageContent}</div>{piece.store?.trim()&&<GridStoreName key={piece.store} name={piece.store} onStore={onStore}/>}</>:imageContent}
+   {layout==='grid'?<><div className="shop-grid-image-frame">{imageContent}</div>{piece.store?.trim()&&<GridStoreName key={piece.store} name={piece.store} onStore={onStore}/>}</>:gallery?<div className="shop-gallery-image-frame">{imageContent}{seller}</div>:imageContent}
   </div>;
  const actions=<div key="actions" className="shop-social-actions" role="group" aria-label={'Interactions for '+piece.name}>
    <button type="button" className="shop-social-like" aria-label={(liked?'Unlike ':'Like ')+piece.name} aria-pressed={liked} onClick={()=>{if(!liked)setLikePulse(v=>v+1);onLike()}}><span key={likePulse} data-pop={liked&&likePulse>0}><Heart size={21} fill={liked?'currentColor':'none'}/></span><small>{liked?'1':'0'}</small></button>
@@ -83,13 +86,24 @@ export function ShopProductCard({auctionSchedule,now,layout,piece,price,saved,li
    <button type="button" className="shop-social-save" aria-label={(saved?'Unsave ':'Save ')+piece.name} aria-pressed={saved} onClick={()=>{if(!saved)setSavePulse(v=>v+1);onSave()}}><span key={savePulse} data-pop={saved&&savePulse>0}><Bookmark size={21} fill={saved?'currentColor':'none'}/></span></button>
    <details ref={menu} className="shop-card-menu" onToggle={e=>setMenuOpen(e.currentTarget.open)}><summary aria-label={'Listing options for '+piece.name}><Ellipsis size={20}/></summary><div className="shop-card-menu-panel">{layout==='grid'&&description?.trim()&&<button type="button" onClick={()=>action(onDescription)}>Read description</button>}<button type="button" onClick={()=>action(onHide)}><EyeOff size={16}/> Hide listing</button><button type="button" onClick={()=>action(onReport)}><Flag size={16}/> Report listing</button></div></details>
   </div>;
+ const commerceAction=auction?<AuctionAction schedule={auctionSchedule} now={now} onClick={onAction}/>:<button type="button" className="shop-card-action" onClick={onAction}><span className="shop-method-action-label">{offer?<Handshake size={14}/>:<ShoppingBag size={14}/>}<span>{offer?'Make an offer':'Add to bag'}</span></span><ArrowUpRight size={14}/></button>;
+ const attributeStickers=<div className="shop-grid-stickers" aria-label="Product attributes">{[size,condition].filter(Boolean).map((value,i)=><span key={i} className="shop-meta-sticker">{value}</span>)}</div>;
+ const titleButton=<button type="button" className="shop-card-title" onClick={()=>onOpen(active)} title={piece.name}><span data-shop-natural="title">{piece.name}</span></button>;
+ const galleryCopy=<div key="copy" className="shop-card-copy shop-gallery-copy">
+   <div className="shop-gallery-info">
+    <div className="shop-gallery-name-and-attributes">{titleButton}{attributeStickers}</div>
+    <div className="shop-gallery-price"><strong>{formattedPrice}</strong>{priceLabel&&<small>{priceLabel}</small>}</div>
+   </div>
+   {description?.trim()&&<div className="shop-card-description" data-shop-natural="description"><p>{description}</p><button type="button" onClick={onDescription} aria-label={'Read full description of '+piece.name}>… more</button></div>}
+   {commerceAction}
+  </div>;
  const copy=<div key="copy" className="shop-card-copy shop-grid-copy">
    <button type="button" className="shop-card-title" onClick={()=>onOpen(active)} title={piece.name}><span data-shop-natural="title">{piece.name}</span></button>
    <div className="shop-grid-price-slot"><div className="shop-grid-price-content" data-shop-natural="price"><strong>₾{new Intl.NumberFormat('en-GE',{maximumFractionDigits:2}).format(price)}</strong><div className="shop-grid-stickers" aria-label="Product attributes">{[size,condition].filter(Boolean).map((value,i)=><span key={i} className="shop-meta-sticker">{value}</span>)}</div></div></div>
    <div className="shop-grid-description-slot">{layout==='gallery'&&description?.trim()&&<div className="shop-card-description" data-shop-natural="description"><p>{description}</p><button type="button" onClick={onDescription} aria-label={'Read full description of '+piece.name}>… more</button></div>}</div>
-   {auction?<AuctionAction schedule={auctionSchedule} now={now} onClick={onAction}/>:<button type="button" className="shop-card-action" onClick={onAction}><span className="shop-method-action-label">{offer?<Handshake size={14}/>:<ShoppingBag size={14}/>}<span>{offer?'Make an offer':'Add to bag'}</span></span><ArrowUpRight size={14}/></button>}
+   {commerceAction}
   </div>;
  // Keyed sections preserve media and menu instances when the reading order changes.
- const sections=layout==='grid'?[seller,mediaSection,actions,copy]:layout==='compact'?[mediaSection,seller,copy,actions]:[seller,mediaSection,actions,copy];
+ const sections=layout==='grid'?[seller,mediaSection,actions,copy]:layout==='compact'?[mediaSection,seller,copy,actions]:[mediaSection,actions,galleryCopy];
  return <div className="shop-card" data-method={piece.method} data-layout={layout}>{sections}</div>;
 }
