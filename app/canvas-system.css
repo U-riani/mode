@@ -462,7 +462,10 @@
 
 /* Compact right-column refinement; keep Gallery and Grid composition unchanged. */
 .site .shop-product-grid[data-shop-layout=compact] .shop-card{
- grid-template-rows:48px minmax(min-content,1fr) auto;row-gap:2px;align-content:stretch
+ grid-template-rows:48px minmax(min-content,1fr) auto;row-gap:2px;align-content:stretch;
+ /* Match Grid's theme-aware card shell without rearranging its content. */
+ box-sizing:border-box;padding:4px;border:1px solid var(--line);
+ border-radius:var(--radius);background:var(--panel);box-shadow:0 2px 6px rgb(0 0 0 / .07)
 }
 .site .shop-product-grid[data-shop-layout=compact] .shop-card-media{
  grid-column:1;grid-row:1/4;align-self:stretch
